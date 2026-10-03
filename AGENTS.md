@@ -1,33 +1,81 @@
 # Instruções do projeto (EDA-2)
 
-## Workflow de resumos de material de aula
+Disciplina **Estruturas de Dados 2** (EDA2/UnB, Prof. Maurício Serrano). O projeto guarda **resumos** do material de aula, **traços "passo a passo"** (foco da prova) e **pastas de exercícios** de código.
 
-- A pasta `material-base/` contém os PDFs das aulas (slides). Ela é constantemente atualizada pelo usuário: **sempre consultá-la** antes de gerar qualquer resumo, para saber quais materiais já existem e quais ainda não foram resumidos.
-- PDFs são lidos extraindo o texto com PyMuPDF (`fitz`) via Python. O modelo não lê PDF/imagem diretamente; extrair texto página a página para um arquivo temporário e, se necessário, extrair as imagens com `page.get_images(full=True)` + `Pixmap` para arquivos PNG.
+## Workflow geral
+
+- A pasta `material-base/` contém os materiais originais (PDF, ODP, ZIP) e é **constantemente atualizada** pelo usuário. **Sempre consultá-la** antes de gerar qualquer resumo, para saber o que já existe e o que ainda falta.
+- A prova do professor **não cobra código**: ele escolhe um algoritmo, dá valores e pede o **processo completo à mão** (como "debugar o código"). Por isso, os arquivos de `passo-a-passo/` são o material principal de estudo.
+- Responder sempre em **português (pt-BR)**.
+- **NUNCA implementar o código dos exercícios sem o usuário pedir.** Apenas descrever a ideia e criar a pasta.
+- **NUNCA commitar/pushar sem o usuário pedir.**
 
 ## Estrutura de pastas
 
 ```
-AGENTS.md            <- este arquivo
-material-base/       <- PDFs originais (nunca modificar)
+AGENTS.md            <- este arquivo (instruções do projeto)
+.gitignore           <- ignora binários compilados (*.exe, *.o, ...)
+material-base/       <- materiais originais das aulas (nunca modificar)
 resumos/
-  <N>-<nome>.md      <- um resumo em Markdown por material, com prefixo numérico na ordem de estudo
-  passo-a-passo/     <- traços (debug/execução passo a passo) para a prova, sem código, separados por módulo:
+  <N>-<nome>.md      <- um resumo por material, prefixo numérico na ordem de estudo
+  passo-a-passo/     <- traços (debug/execução passo a passo) para a prova, sem código
     1-Algoritmos-de-Busca/
     2-Algoritmos-de-Ordenação/
-  img/               <- imagens extraídas dos PDFs, referenciadas nos resumos
+  img/               <- imagens extraídas dos materiais, referenciadas nos resumos
   codigo/
     exercicio-N-<tema>/   <- uma pasta por exercício de fixação
 ```
 
-## Regras para gerar resumos
+## Como ler os materiais (ferramentas)
 
-1. Criar um arquivo `.md` em `resumos/` para cada material de `material-base/` ainda não resumido, usando o nome base do material com **prefixo numérico indicando a ordem de estudo** (ex.: `1-ICC2_12_Busca.md`, `2-Algoritmos de Ordenação 1.md`, `3-Algoritmos de Ordenação 2.md`, `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md`). Ao adicionar um novo resumo, escolher o próximo número livre respeitando a sequência de estudo (novos materiais entram no fim, salvo pedido do usuário).
-2. Resumo em português (pt-BR), detalhado, fiel ao conteúdo do PDF (terminologia, algoritmos, complexidades, exemplos).
-3. Incluir os algoritmos do PDF em blocos de código, mantendo a forma original dos slides.
-4. Se o PDF tiver figuras relevantes, extraí-las para `resumos/img/` com nomes descritivos e referenciá-las no Markdown com `![descricao](img/<arquivo>.png)`.
-5. Ao fim de cada "conteúdo" (seção principal do resumo), adicionar um bloco `## Exercício para fixar` com a **ideia** de um exercício de código.
-6. Para cada exercício, criar uma pasta em `resumos/codigo/exercicio-N-<tema>/` e referenciá-la no resumo como o local onde o código deve ser escrito.
-7. **NUNCA implementar o código dos exercícios sem o usuário pedir.** Apenas descrever a ideia e criar a pasta.
-8. Ao final da tarefa, informar ao usuário quais materiais ainda não foram resumidos, se houver.
-9. Os arquivos de `resumos/passo-a-passo/` são **só traço de execução** (estilo "debugar à mão"), **sem código**, com **pelo menos 2 exemplos** por algoritmo — usando os **valores dos exemplos do professor** quando existirem. Ficam separados por módulo em subpastas (`1-Algoritmos-de-Busca/`, `2-Algoritmos-de-Ordenação/`).
+- **PDF:** extrair texto com **PyMuPDF (`fitz`)** — o modelo **não lê PDF/imagem diretamente**. Extrair texto página a página para um arquivo temporário (UTF-8) e, se necessário, imagens com `page.get_images(full=True)` + `Pixmap` para PNG. Páginas podem ser renderizadas com `page.get_pixmap(dpi=150)`.
+- **ODP (LibreOffice Impress):** é um ZIP; ler `content.xml` e iterar `draw:page` (slides), extraindo `text:p` (textos) e as imagens de `Pictures/`.
+- **ZIP com HTML** (artigos antigos de algoritmos): extrair e converter com `html.parser`; links antigos podem estar mortos.
+- **Código que está em imagem** (screenshot de slide): usar **OCR** (`pytesseract` + Tesseract em `C:\Program Files\Tesseract-OCR\tesseract.exe`, com upscaling 3–6x).
+- **GIFs de execução** animam no preview de Markdown do VS Code — ótimos para incluir nos resumos.
+- Imagens extraídas vão para `resumos/img/` com **nomes descritivos** e são referenciadas com `![descricao](img/<arquivo>)`.
+- Traços devem ser **validados por simulação** (Python) antes de escrever no md.
+
+## Resumos (`resumos/`)
+
+1. Criar um arquivo `<N>-<nome>.md` para cada material de `material-base/` ainda não resumido, com **prefixo numérico indicando a ordem de estudo** (ex.: `1-ICC2_12_Busca.md`, `2-Algoritmos de Ordenação 1.md`, `3-Algoritmos de Ordenação 2.md`, `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md`). Novos resumos entram no fim (próximo número livre), salvo pedido do usuário.
+2. Conteúdo em pt-BR, detalhado e fiel ao material (terminologia, algoritmos, complexidades, exemplos).
+3. Incluir os algoritmos em blocos de código, mantendo a forma original dos slides; se o código estiver só em imagem, transcrever via OCR e/ou incluir a imagem.
+4. Ao fim de cada "conteúdo" (seção principal), adicionar `## Exercício para fixar` com a ideia e o caminho da pasta do código.
+5. Para cada exercício, criar a pasta `resumos/codigo/exercicio-N-<tema>/` e referenciá-la no resumo.
+6. Ao final da tarefa, informar quais materiais ainda não foram resumidos.
+
+## Traços passo a passo (`resumos/passo-a-passo/`)
+
+- Separados por módulo: `1-Algoritmos-de-Busca/` e `2-Algoritmos-de-Ordenação/`; um md por algoritmo, numerados.
+- **Só traço de execução (estilo debugar à mão), sem código**, com **pelo menos 2 exemplos** por algoritmo — usando os **valores dos exemplos do professor** quando existirem.
+- Formato estabelecido:
+  - No topo, bloco **"Fórmulas importantes"** **fora do traço** (fórmulas/regras de cada passo).
+  - Abaixo, os exemplos em blocos de código com o **estado do vetor a cada passo** (comparações, decisões, deslocamentos/trocas e inserções).
+- Convenções dos traços:
+  - `i`, `j` e números dentro de `V[...]` são **índices**; `c` e números depois do `=` são **valores**.
+  - Mostrar a checagem `j >= h` (Shell Sort) sempre que o `j` muda.
+  - Se valor e índice puderem se confundir, usar valores **×10** (didático) e anotar a convenção.
+  - O primeiro exemplo pode ser detalhado (derivação de subvetores etc.); os demais ficam compactos, no mesmo pique.
+
+## Exercícios (`resumos/codigo/`)
+
+- Uma pasta `exercicio-N-<tema>/` por exercício de fixação, referenciada no resumo correspondente.
+- Código só é escrito (ou ajustado) quando o usuário pedir; ao criar exemplos, preferir o estilo simples do usuário.
+
+## Git
+
+- Repositório privado: **https://github.com/IsaacLusca/EDA-2-Resumos** (remote `origin`, branch `main`).
+- Fluxo: `git add .` -> `git commit -m "..."` -> `git push` — **somente quando o usuário pedir**.
+- `.gitignore` ignora binários compilados; executáveis de teste não devem ser versionados.
+
+## Estado atual (out/2026)
+
+- Resumos prontos:
+  - `1-ICC2_12_Busca.md` — completo (sequencial, binária, interpolação, árvores, hashing)
+  - `2-Algoritmos de Ordenação 1.md` — selection, insertion, bubble
+  - `3-Algoritmos de Ordenação 2.md` — shell, bucket, quick
+  - `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + seção MSD complementar)
+- Passo-a-passo completos: 5 arquivos de busca e 11 de ordenação.
+- Exercícios 1–21 com pastas criadas; implementados pelo usuário até agora: `exercicio-2-busca-sequencial/`.
+- **Pendente de material:** Radix Sort MSD (o professor só forneceu LSD); Módulo 3 (Heap/AVL/Rubro-Negra) e Módulo 4 (Grafos) do plano de ensino.
