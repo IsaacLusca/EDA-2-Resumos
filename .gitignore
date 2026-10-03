@@ -1,0 +1,10 @@
+# Binarios compilados
+*.exe
+*.o
+*.obj
+*.out
+*.class
+
+# Sistema
+Thumbs.db
+.DS_Store
