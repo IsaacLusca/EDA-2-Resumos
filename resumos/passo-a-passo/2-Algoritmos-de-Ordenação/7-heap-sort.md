@@ -4,6 +4,13 @@
 
 **Índices (1-based):** filho esquerdo de `i` = `2i`, direito = `2i+1`, pai = `i/2`. Mostre o vetor e a árvore a cada passo.
 
+**Fórmulas importantes:**
+- Índices (1-based): pai de `i` = `i/2`; filho esquerdo = `2i`; filho direito = `2i+1`
+- **Build-Heap:** `Heapify(i)` para `i = n/2` até `1` (de baixo para cima); o maior entre pai/filhos sobe e o Heapify desce recursivamente
+- **Ordenação:** troca `A[1] ↔ A[i]` (raiz com a última), `heap-size--`, `Heapify(1)`; repete para `i = n..2`
+- **Inserção (subir):** coloca na próxima folha e **troca com o pai enquanto for maior**
+- Pior caso **O(n log n)**; in-place; **instável**
+
 ---
 
 ## Exemplo 1: `[4, 10, 3, 5, 1]`
@@ -79,3 +86,19 @@ i=2: troca A[1] <-> A[2]  ->  [1 | 2, 4, 6, 8]    (2 na posição final)
 
 FIM: [1, 2, 4, 6, 8]
 ```
+
+## Exemplo 3 (do material): INSERÇÃO no heap (o elemento "sobe")
+
+Heap `[20, 14, 17]` (árvore: 20 com filhos 14 e 17). Inserir `15`:
+
+```
+1) Coloca na PRÓXIMA folha livre (índice 4):   [20, 14, 17, 15]
+2) Compara com o pai (4/2 = índice 2 -> valor 14):
+      14 < 15 -> TROCA (o 15 sobe):            [20, 15, 17, 14]
+3) Compara com o novo pai (2/2 = índice 1 -> valor 20):
+      15 <= 20 -> PARA
+
+FIM: [20, 15, 17, 14]
+```
+
+> **Regra:** inserir = colocar na próxima folha + **trocar com o pai enquanto for maior** (é o inverso do Heapify, que desce).

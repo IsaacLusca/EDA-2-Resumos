@@ -2,6 +2,11 @@
 
 **Como funciona:** **divide** o vetor ao meio recursivamente até sobrar 1 elemento; depois **intercala (merge)** os pares de metades já ordenadas, comparando elemento a elemento (sempre sai o menor). Mostre a árvore de divisão e, de baixo para cima, **cada merge**.
 
+**Fórmulas importantes:**
+- **Dividir:** ao meio recursivamente até sobrar 1 elemento
+- **Intercalar (merge):** compara o início das duas metades; sai o **menor**; em empate sai primeiro o da **esquerda** (por isso é **estável**)
+- Recorrência: `T(n) = 2T(n/2) + n` → **O(n log n)** (pior caso garantido); usa **vetor auxiliar** O(n)
+
 ---
 
 ## Exemplo 1: `[5, 4, 1, 3, 2]`

@@ -8,3 +8,6 @@
 # Sistema
 Thumbs.db
 .DS_Store
+
+# Artefatos locais do MCP (logs/snapshots)
+.playwright-mcp/

@@ -4,6 +4,18 @@
 
 **Vetor do professor (N = 8):** `[12, 25, 33, 37, 48, 57, 86, 92]` (posições 1 a 8)
 
+**Fórmulas importantes:**
+- `i` percorre as posições na ordem; compara `V[i] == x`
+- Achei → retorna a **posição**; cheguei ao fim → **-1** (não encontrado)
+- **Tabela ordenada (parada antecipada):** se `V[i] > x`, **para** — x não existe adiante
+- **Sentinela:** copia `x` na posição extra `V[n+1]`; laço com 1 condição (`V[i] != x`); no fim: `i <= n` → achou; `i = n+1` → não achou
+- **Indexada:** tabela de índices com 1 entrada a cada `n/tam` elementos; acha o grupo (última chave ≤ x) e percorre **só ele**
+- Comparações: achou na posição k → k; não achou → n
+
+> **Perguntas do slide (respostas curtas):**
+> - *"O que muda na busca sequencial em lista encadeada?"* — continua **O(n)**, nó a nó; sem acesso aleatório (não há como fazer busca binária); inserção/remoção ficam mais baratas.
+> - *"Dificuldade do método"* (tabela ordenada) — **manter a tabela ordenada**: inserir/remover exige deslocar elementos (realocação).
+
 ---
 
 ## Exemplo 1: buscar `57` (encontrado)

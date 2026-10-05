@@ -2,6 +2,11 @@
 
 **Como funciona (MSD = Most Significant Digit):** ordena pelo **dígito mais significativo** primeiro (como ordenar nomes pela primeira letra); cada balde é **ordenado recursivamente** pelo próximo dígito; no fim, **concatena** os baldes na ordem 0..9. Cada nível mostra os baldes; a recursão só desce quando um balde tem 2+ elementos.
 
+**Fórmulas importantes:**
+- Começa pelo dígito **mais significativo**: distribui em baldes 0–9 e **ordena cada balde recursivamente** pelo dígito seguinte; concatena 0 → 9
+- Para a recursão quando o balde tem **≤ 1 elemento** (ou acabaram os dígitos)
+- Tempo **O(d(n + k))**; **não exige** ordenação estável
+
 ---
 
 ## Exemplo 1: `[170, 45, 75, 90, 802, 24, 2, 66]` (alinhado: 170, 045, 075, 090, 802, 024, 002, 066)

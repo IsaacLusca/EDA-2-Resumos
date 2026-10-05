@@ -2,6 +2,12 @@
 
 **Como funciona (árvore binária de busca):** compara a chave com a raiz; se for **menor**, desce pela **esquerda**; se for **maior**, pela **direita**; se **igual**, encontrou. Se chegar a um ponteiro vazio, não existe. Anote o **caminho** percorrido.
 
+**Fórmulas importantes:**
+- **BST:** `x < nó` → desce esquerda; `x > nó` → direita; `x == nó` → achou; ponteiro vazio → não achou
+- **AVL:** fator de equilíbrio `= He - Hd` deve ser **-1, 0 ou +1** em todo nó
+- **Árvore-B de ordem m:** nó com `k` chaves tem `k+1` filhos; todos os nós (menos a raiz) têm ≥ `m/2` filhos; todas as folhas no **mesmo nível**
+- Complexidade: BST **O(n)** (pior) / O(log n) (médio); **AVL** e **árvore-B: O(log n)** (pior caso)
+
 ---
 
 ## Exemplo 1: montar a árvore e buscar `40`
@@ -90,3 +96,38 @@ Solução: rebalancear (rotações) para voltar a O(log n).
 ```
 
 > **Ligação com a busca:** árvore balanceada (AVL) garante busca em **O(log n)**; árvore degenerada (lista) cai para **O(n)** — por isso a AVL se transforma após inserções/remoções.
+
+---
+
+## Exemplo 4: busca em ÁRVORE-B (ordem 5)
+
+**Construção resumida** (inserindo `10, 20, 30, ..., 110`, de 10 em 10; quando um nó enche, a chave do meio sobe):
+
+```
+               [30 | 60 | 90]
+          /         |      \        \
+     [10,20]   [40,50]   [70,80]   [100,110]
+
+(ordem 5: cada nó tem no máximo 4 chaves / 5 filhos; mínimo 2 chaves; folhas no MESMO nível)
+```
+
+**Busca por `80`:**
+
+```
+Nó raiz [30|60|90]:  80 > 30 -> avança
+                     80 > 60 -> avança
+                     80 < 90 -> desce no filho ENTRE 60 e 90 -> [70,80]
+Nó [70,80]:          80 == 80 -> ENCONTROU
+```
+
+**Busca por `85` (não existe):**
+
+```
+Nó raiz [30|60|90]:  85 > 30 -> avança
+                     85 > 60 -> avança
+                     85 < 90 -> desce no filho ENTRE 60 e 90 -> [70,80]
+Nó [70,80]:          85 > 70 -> avança
+                     85 > 80 -> desceria no filho APÓS o 80 (vazio) -> NÃO ENCONTRADO
+```
+
+**Dentro de um nó:** você compara com as chaves em ordem; a posição onde "parou" indica **qual filho** descer (ou que achou). Se o filho indicado for vazio → não existe.

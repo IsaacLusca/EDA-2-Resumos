@@ -2,6 +2,12 @@
 
 **Como funciona:** (1) **conta** quantas vezes cada valor aparece (`C`); (2) **soma acumulada** em `C` (quantos elementos são ≤ i); (3) **posiciona** os elementos de **trás para frente** (`j = n até 1`), colocando cada um em `B[C[valor]]` e decrementando o contador. Mostre `C` e `B` a cada etapa.
 
+**Fórmulas importantes:**
+- (1) Contagem: `C[V[j]]++` para todo j; (2) Acumulada: `C[i] += C[i-1]` (agora `C[i]` = quantos elementos são ≤ i)
+- (3) Posicionar de **trás para frente** (`j = n..1`): `B[C[V[j]]] = V[j]`; `C[V[j]]--`
+- Tempo **O(n + k)**; **não é** ordenação por comparação
+- **Estável** — por processar de trás para frente; se fosse `j = 1..n`, os iguais sairiam em ordem invertida (**perde a estabilidade**)
+
 ---
 
 ## Exemplo 1 (do professor): `A = [3, 6, 4, 1, 3, 4, 1, 4]`, `k = 6`

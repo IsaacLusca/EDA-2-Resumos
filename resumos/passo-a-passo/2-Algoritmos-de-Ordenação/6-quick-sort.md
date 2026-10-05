@@ -2,6 +2,13 @@
 
 **Como funciona (algoritmo do professor, em VB):** o **pivô é o elemento do meio** do intervalo; os ponteiros `i` (esquerda) e `j` (direita) avançam/recuam: `i` para onde `vetor(i) >= pivô` e `j` para onde `vetor(j) <= pivô`. Se `i <= j`, **troca** os dois e avança os ponteiros. Ao final da partição, **recursão** em `[inicio, j]` e `[i, final]`.
 
+**Fórmulas importantes:**
+- Pivô = `V[(inicio + final) / 2]` (elemento do **meio**)
+- `i` avança enquanto `V[i] < pivô`; `j` recua enquanto `pivô < V[j]`
+- Se `i <= j`: **troca** `V[i] ↔ V[j]`, depois `i++` e `j--`
+- Recursão: `QuickSort(inicio, j)` e `QuickSort(i, final)`; para quando `final <= inicio`
+- Caso médio **O(n log n)**; pior caso **O(n²)** (pivôs ruins); **instável**
+
 ---
 
 ## Exemplo 1: `[5, 4, 1, 3, 2]`

@@ -10,6 +10,13 @@ meio = inf + (sup - inf) * ( (x - V[inf]) / (V[sup] - V[inf]) )
 
 **Vetor (mesmo exemplo do professor, N = 8):** `[12, 25, 33, 37, 48, 57, 86, 92]`
 
+**Fórmulas importantes:**
+- **Mesmo esqueleto da binária:** `x == V[meio]` → achou; `x < V[meio]` → `sup = meio - 1`; `x > V[meio]` → `inf = meio + 1`; para quando `inf > sup`
+- Única diferença: `meio = inf + (sup - inf) × ((x - V[inf]) / (V[sup] - V[inf]))` — **parte inteira**
+- Se `x < V[inf]` → numerador negativo → a estimativa sai do intervalo → **x não existe** (conclui não encontrado)
+- Simétrico: se `x > V[sup]` (fração > 1) → também não existe
+- Complexidade: **O(log log n)** com chaves uniformes; degrada para ~**O(n)** com chaves aglomeradas
+
 ---
 
 ## Exemplo 1: buscar `57` (chaves uniformes — rápido)
@@ -70,3 +77,17 @@ V[7] = 16  ->  ENCONTROU na posição 7
 ```
 
 > **Lição (é o que o professor destaca):** com chaves **uniformemente distribuídas** a interpolação é excelente (O(log log n)); com chaves **aglomeradas** (ex.: muitos nomes começando com "S") ela degrada e pode ficar tão ruim quanto a busca sequencial.
+
+## Exemplo 4: chave MENOR que a faixa (`x < V[inf]`) — não existe
+
+Vetor `[12, 25, 33, 37, 48, 57, 86, 92]`, buscar `10` (menor que o primeiro elemento):
+
+```
+inf=1, sup=8:
+meio = 1 + (8-1) × ((10-12)/(92-12)) = 1 + 7 × (-2/80) = 1 - 0,175 = 0,825 -> parte inteira 0
+
+meio = 0 -> FORA do intervalo [1, 8] -> 10 é menor que TODOS os elementos -> NÃO EXISTE
+```
+
+**Regra prática:** se `x < V[inf]` → numerador **negativo** → a estimativa "sai" do intervalo → conclua **não encontrado** (não continue comparando fora do vetor).
+Simétrico: se `x > V[sup]` (ex.: buscar 99), a fração passa de 1 e a estimativa passa do `sup` → também não existe.

@@ -4,6 +4,15 @@
 
 **Vetor do professor (N = 8):** `[12, 25, 33, 37, 48, 57, 86, 92]` — o slide usa **inf = 1, sup = N = 8** e `meio = (inf + sup) / 2` (divisão inteira).
 
+**Fórmulas importantes:**
+- Início: `inf = 1`, `sup = N` (1-indexado, como no slide) — no código, `inf = 0`, `sup = n-1`
+- `meio = (inf + sup) / 2` — **divisão inteira** (trunca: `9/2 = 4`)
+- `x == V[meio]` → **achou** (retorna `meio`)
+- `x < V[meio]` → `sup = meio - 1` (descarta a metade direita)
+- `x > V[meio]` → `inf = meio + 1` (descarta a metade esquerda)
+- Para quando `inf > sup` → **não encontrado** (-1)
+- Complexidade: **O(log n)** — o intervalo cai pela metade a cada passo
+
 ---
 
 ## Exemplo 1 (do professor): buscar `25`

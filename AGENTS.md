@@ -76,6 +76,11 @@ resumos/
   - `2-Algoritmos de Ordenação 1.md` — selection, insertion, bubble
   - `3-Algoritmos de Ordenação 2.md` — shell, bucket, quick
   - `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + seção MSD complementar)
-- Passo-a-passo completos: 5 arquivos de busca e 11 de ordenação.
+  - `Prova 1.md` — questões da prova resolvidas (hashing com remoção; shell 16 simplificado)
+- Passo-a-passo: 5 arquivos de busca e 11 de ordenação, **todos com bloco "Fórmulas importantes"** e traços validados por simulação.
+  - Hashing: inserção com colisão, string, **busca+remoção (lápide)**, busca mal-sucedida, **hash duplo**, **encadeamento** e **dinâmico/extensível**.
+  - Interpolação: exemplo de chave **fora do intervalo** (`x < V[inf]`).
+  - Árvores: BST, fator AVL e **busca em árvore-B**.
+  - Heap: build, ordenação e **inserção (subir)**.
 - Exercícios 1–21 com pastas criadas; implementados pelo usuário até agora: `exercicio-2-busca-sequencial/`.
 - **Pendente de material:** Radix Sort MSD (o professor só forneceu LSD); Módulo 3 (Heap/AVL/Rubro-Negra) e Módulo 4 (Grafos) do plano de ensino.

@@ -2,6 +2,11 @@
 
 **Como funciona (LSD = Least Significant Digit):** ordena primeiro pelo **dígito menos significativo** (unidades), depois dezenas, centenas... Cada passagem usa uma ordenação **estável** (os baldes preservam a ordem de entrada). Mostre os **baldes** e a **lista após cada coleta**.
 
+**Fórmulas importantes:**
+- Para `d` = 1 até o nº de dígitos (do **menos** significativo ao mais): distribui em **baldes 0–9** pelo dígito `d` e **coleta na ordem 0 → 9**
+- A passagem tem de ser **estável** (senão a ordem conquistada nos dígitos anteriores se perde)
+- Tempo **O(d(n + k))**; **estável**; não é ordenação por comparação
+
 ---
 
 ## Exemplo 1 (do professor): `[329, 457, 657, 839, 436, 720, 355]`

@@ -2,6 +2,12 @@
 
 **Como funciona:** distribui os elementos em **baldes** por faixa de valor; ordena **cada balde** individualmente; e **concatena** os baldes na ordem. Mostre a distribuição, a ordenação de cada balde e a concatenação final.
 
+**Fórmulas importantes:**
+- Balde de cada valor: `balde = valor / faixa` (no exemplo: `valor // 10` → balde 0-9, 10-19, ...)
+- Depois: ordena cada balde (qualquer método) e **concatena na ordem dos baldes** (0 → último)
+- Caso médio **O(n + k)** (dados uniformes, k baldes); pior caso **O(n²)** (tudo num balde só)
+- Ótimo para **valores limitados** (ex.: idades)
+
 ---
 
 ## Exemplo 1 (do professor): `[29, 25, 3, 49, 9, 37, 21, 43]` (baldes de 0–9, 10–19, 20–29, 30–39, 40–49)
