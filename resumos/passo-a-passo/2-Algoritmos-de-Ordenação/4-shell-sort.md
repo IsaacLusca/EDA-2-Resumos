@@ -2,8 +2,6 @@
 
 **Como funciona:** é um Insertion Sort com **gaps** (saltos): em cada passagem, ordena por inserção os subvetores formados pelos elementos que distam `h` posições. O gap começa em `n/2` e **vai dividindo por 2** até `h = 1`. Mostre o vetor após cada valor de `h`.
 
-> **Formato do slide (execução):** o material do professor mostra a execução **simplificada** — uma tabela com o **vetor inicial e o vetor após cada gap** (ex.: `h = 4, 2, 1`), sem detalhar as comparações internas. Os traços abaixo detalham mais (para entender a mecânica), mas o formato do slide basta na prova.
-
 **Fórmulas importantes (mapeando o código):**
 - **Gaps:** `h = n/2`, depois `h = h/2`, até `h = 1` (ex.: n=8 → h = 4, 2, 1)
 - **Subvetores:** para um gap `h`, os grupos são as posições que distam `h` entre si:

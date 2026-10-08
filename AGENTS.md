@@ -4,7 +4,7 @@ Disciplina **Estruturas de Dados 2** (EDA2/UnB, Prof. Maurício Serrano). O proj
 
 ## Workflow geral
 
-- A pasta `material-base/` contém os materiais originais (PDF, ODP, ZIP) e é **constantemente atualizada** pelo usuário. **Sempre consultá-la** antes de gerar qualquer resumo, para saber o que já existe e o que ainda falta.
+- A pasta `material-base/` contém os materiais originais das aulas (PDF, ODP, ZIP), **organizados por módulo** (`1-Algoritmos-de-Busca/`, `2-Algoritmos-de-Ordenação/`, `3-Árvores/`; o plano de ensino fica na raiz). Ela é **constantemente atualizada** pelo usuário. **Sempre consultá-la** antes de gerar qualquer resumo, para saber o que já existe e o que ainda falta.
 - A prova do professor **não cobra código**: ele escolhe um algoritmo, dá valores e pede o **processo completo à mão** (como "debugar o código"). Por isso, os arquivos de `passo-a-passo/` são o material principal de estudo.
 - Responder sempre em **português (pt-BR)**.
 - **NUNCA implementar o código dos exercícios sem o usuário pedir.** Apenas descrever a ideia e criar a pasta.
@@ -15,12 +15,17 @@ Disciplina **Estruturas de Dados 2** (EDA2/UnB, Prof. Maurício Serrano). O proj
 ```
 AGENTS.md            <- este arquivo (instruções do projeto)
 .gitignore           <- ignora binários compilados (*.exe, *.o, ...)
-material-base/       <- materiais originais das aulas (nunca modificar)
+material-base/       <- materiais originais das aulas (conteúdo nunca modificado), por módulo:
+  1-Algoritmos-de-Busca/
+  2-Algoritmos-de-Ordenação/
+  3-Árvores/
+  Plano_de_Ensino... <- administrativo (raiz)
 resumos/
   <N>-<nome>.md      <- um resumo por material, prefixo numérico na ordem de estudo
   passo-a-passo/     <- traços (debug/execução passo a passo) para a prova, sem código
     1-Algoritmos-de-Busca/
     2-Algoritmos-de-Ordenação/
+    3-Árvores/
   img/               <- imagens extraídas dos materiais, referenciadas nos resumos
   codigo/
     exercicio-N-<tema>/   <- uma pasta por exercício de fixação
@@ -76,11 +81,14 @@ resumos/
   - `2-Algoritmos de Ordenação 1.md` — selection, insertion, bubble
   - `3-Algoritmos de Ordenação 2.md` — shell, bucket, quick
   - `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + seção MSD complementar)
+  - `8-Arvore AVL.md` — AVL (definição, FB, rotações, casos 1 e 2)
+  - `9-Árvore Vermelho e Preto.md` — rubro-negra (propriedades, rotações, inserção com casos 1–3, remoção resumida)
   - `Prova 1.md` — questões da prova resolvidas (hashing com remoção; shell 16 simplificado)
-- Passo-a-passo: 5 arquivos de busca e 11 de ordenação, **todos com bloco "Fórmulas importantes"** e traços validados por simulação.
+- Passo-a-passo: 5 arquivos de busca, 11 de ordenação e 2 de árvores (pasta `3-Árvores/`), **todos com bloco "Fórmulas importantes"** e traços validados por simulação.
   - Hashing: inserção com colisão, string, **busca+remoção (lápide)**, busca mal-sucedida, **hash duplo**, **encadeamento** e **dinâmico/extensível**.
   - Interpolação: exemplo de chave **fora do intervalo** (`x < V[inf]`).
-  - Árvores: BST, fator AVL e **busca em árvore-B**.
+  - Busca em árvores: BST, fator AVL e **busca em árvore-B**.
   - Heap: build, ordenação e **inserção (subir)**.
-- Exercícios 1–21 com pastas criadas; implementados pelo usuário até agora: `exercicio-2-busca-sequencial/`.
-- **Pendente de material:** Radix Sort MSD (o professor só forneceu LSD); Módulo 3 (Heap/AVL/Rubro-Negra) e Módulo 4 (Grafos) do plano de ensino.
+  - Árvores AVL: rotação simples (casos espelhados) e dupla. Rubro-negra: inserção com casos 1, 2 e 3 (incluindo espelhados).
+- Exercícios 1–23 com pastas criadas; implementados pelo usuário até agora: `exercicio-2-busca-sequencial/`.
+- **Pendente de material:** Radix Sort MSD (o professor só forneceu LSD); Módulo 4 (Grafos) do plano de ensino.
