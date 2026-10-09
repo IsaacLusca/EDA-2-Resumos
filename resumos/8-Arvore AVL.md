@@ -113,6 +113,58 @@ void rot_dir_esq(NODEPTR p){  /* caso 2 (direita-depois-esquerda) */
 ![Caso 2: antes (FB(raiz) = -2, FB(4) = 1)](img/avl-caso2-antes.png)
 ![Caso 2: depois da rotação dupla](img/avl-caso2-depois.png)
 
+### Exemplo da aula (professor): rotação simples que NÃO resolve
+
+> Notação usada na aula: cada nó anotado com as **alturas das subárvores** `(He|Hd)` **e o fator de balanceamento** (`FB = Hd − He`).
+
+Árvore desbalanceada (inserções `52, 18, 85, 61, 120, 74`):
+
+```
+                        52(1|3) FB=+2       <- DESBALANCEOU
+                      /            \
+        18(0|0) FB=0               85(2|1) FB=-1    <- sinais TROCADOS -> CASO 2
+                                  /            \
+                       61(0|1) FB=+1          120(0|0) FB=0
+                            \
+                             74(0|0) FB=0
+```
+
+Se fizer só a **rotação simples à esquerda no 52**, a árvore **continua desbalanceada** — o peso apenas "muda de lado" (era **+2 no 52**, passa a ser **−2 no 85**). Na aula, o professor mostrou essa tentativa errada e **apagou** — aqui deixamos registrada (a forma certa, que ele fez em seguida, vem logo abaixo):
+
+```
+                        85(3|1) FB=-2       <- não resolveu (o peso mudou de lado)
+                      /            \
+        52(1|2) FB=+1               120(0|0) FB=0
+        /          \
+ 18(0|0) FB=0     61(0|1) FB=+1
+                       \
+                        74(0|0) FB=0
+```
+
+Por isso, com **sinais trocados**, o professor diz que tem que **"tratar o meio"**: o nó do meio (**61**) **sobe** — *encurta* o ramo interno e *joga o peso para fora* — e depois rotaciona. É a **rotação dupla**:
+
+```
+PASSO 1: rotação à DIREITA no 85 (o meio, 61, sobe):
+
+                        52(1|3) FB=+2
+                      /            \
+        18(0|0) FB=0               61(0|2) FB=+2
+                                       \
+                                       85(1|1) FB=0
+                                      /            \
+                             74(0|0) FB=0        120(0|0) FB=0
+
+PASSO 2: rotação à ESQUERDA no 52 (61 vira a raiz):
+
+                        61(2|2) FB=0       <- BALANCEADA!
+                      /            \
+        52(1|0) FB=-1               85(1|1) FB=0
+        /                          /            \
+ 18(0|0) FB=0             74(0|0) FB=0        120(0|0) FB=0
+```
+
+> **Lição:** com sinais trocados, a rotação **simples não resolve** (o desbalanceamento "viaja" de um nó para o outro). A saída é a **rotação dupla** — o "tratar o meio".
+
 ---
 
 # 4. Resumo do procedimento
@@ -124,6 +176,10 @@ void rot_dir_esq(NODEPTR p){  /* caso 2 (direita-depois-esquerda) */
    - **mesmo sinal** → rotação **simples** (caso 1);
    - **sinais trocados** → rotação **dupla** (caso 2);
 5. A árvore resultante mantém o percurso em ordem e volta a ser AVL.
+
+**Atalho pelo desenho:** descendo pelo **lado pesado**, se o caminho for **reto** (**dir-dir** ou **esq-esq**) → **simples**; se for **zigue-zague** (**dir-esq** ou **esq-dir**) → **dupla**.
+
+**Por que o sinal decide?** Com o filho pesado para o **mesmo lado** do nó, os três nós ficam "**em linha**" — uma única rotação sobe o filho e acomoda tudo. Com o filho pesado para o **lado oposto** (zigue-zague), a rotação simples apenas **transfere o peso** (no exemplo da aula: era **+2 no 52** e passou para **−2 no 85**) — por isso a **dupla** é obrigatória ("tratar o meio").
 
 ## Exercício para fixar
 

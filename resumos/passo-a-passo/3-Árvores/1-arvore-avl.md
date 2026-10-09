@@ -7,8 +7,17 @@
 - AVL: **FB ∈ {−1, 0, +1}** em todo nó; se algum nó sair disso, a árvore **não é AVL**
 - **FB positivo → rotações à ESQUERDA; FB negativo → rotações à DIREITA**
 - **Caso 1 (simples):** nó com FB = ±2 e o filho **na direção da inserção** com FB de **mesmo sinal** → **1 rotação**
-- **Caso 2 (dupla):** sinais **trocados** → rotaciona **o filho** na direção apropriada e depois **o nó** na direção oposta
+- **Caso 2 (dupla):** sinais **trocados** → rotaciona **o filho** na direção apropriada e depois **o nó** na direção oposta — ideia do professor: **"tratar o meio"** (o nó do meio **sobe**, "encurta" o ramo interno e **joga o peso para fora**), e depois rotaciona
 - As rotações **preservam o percurso em ordem** (a árvore continua BST)
+
+**Como decidir entre SIMPLES e DUPLA (receita):**
+1. Subindo do nó inserido, ache o **primeiro nó com |FB| > 1** (o desbalanceado);
+2. Olhe o **filho na direção do peso** (FB = +2 → filho **direito**; FB = −2 → filho **esquerdo**) e compare os **sinais do FB**:
+   - **mesmo sinal** → **SIMPLES** (rotação na direção oposta ao peso: +2 → esquerda; −2 → direita);
+   - **sinais trocados** → **DUPLA** ("tratar o meio": rotaciona o filho para levantar o meio, depois o nó);
+3. **Atalho pelo desenho:** desça pelo **lado pesado** e olhe o formato do caminho:
+   - **reto** (**dir-dir** ou **esq-esq**) → **simples**;
+   - **zigue-zague** (**dir-esq** ou **esq-dir**) → **dupla**.
 
 ---
 
@@ -36,6 +45,13 @@ Insere 12:
 
 CASO 1 -> ROTAÇÃO À ESQUERDA no nó 8 (raiz)
 (código: q=10; temp=q->esq=9; q->esq=8; 8->dir=9; raiz=10)
+
+POR QUE AQUI BASTA UMA SIMPLES?
+  - o nó 8 ficou pesado à DIREITA (FB = +2);
+  - o filho NA DIREÇÃO DO PESO (o 10) TAMBÉM está pesado à direita: FB(10) = +1
+    -> MESMO sinal;
+  - o caminho do excesso é RETO (8 -dir-> 10 -dir-> 15): uma rotação (na direção
+    oposta ao peso, ou seja, à esquerda) sobe o 10 e equilibra de uma vez.
 
         10(FB=0)
       /         \
@@ -70,6 +86,13 @@ Insere 5:
 
 CASO 2 -> 1ª rotação: À ESQUERDA no nó 4  (o filho)
           2ª rotação: À DIREITA  no nó 8  (a raiz)
+
+POR QUE AQUI PRECISA DE DUPLA?
+  - o nó 8 está pesado à ESQUERDA (FB = -2), mas o filho 4 está pesado à DIREITA
+    (FB = +1) -> sinais TROCADOS;
+  - o caminho do excesso é um ZIGUE-ZAGUE (8 -esq-> 4 -dir-> 6);
+  - uma rotação simples só "transferiria" o peso de lado; a dupla sobe o nó do
+    MEIO (o 6) -> é o "tratar o meio".
 
         6(FB=0)
       /        \
@@ -112,5 +135,154 @@ CASO 1 -> ROTAÇÃO À DIREITA no nó 30
 
 FIM: balanceada
 ```
+
+## Exemplo 4 (do professor — rotação simples que NÃO resolveu: era CASO 2)
+
+> Aqui com a notação que o professor usou: cada nó anotado com as **alturas das subárvores** `(He|Hd)` **e o fator de balanceamento** (`FB = Hd − He`).
+
+Árvore desbalanceada (inserções `52, 18, 85, 61, 120, 74`):
+
+```
+                        52(1|3) FB=+2       <- DESBALANCEOU
+                      /            \
+        18(0|0) FB=0               85(2|1) FB=-1    <- sinais TROCADOS -> CASO 2
+                                  /            \
+                       61(0|1) FB=+1          120(0|0) FB=0
+                            \
+                             74(0|0) FB=0
+```
+
+**O professor fez uma ROTAÇÃO SIMPLES à esquerda no 52** — e ela **não resolveu** (na aula, ele mostrou essa tentativa errada e **apagou**; aqui fica registrada, e a forma certa vem abaixo):
+
+```
+                        85(3|1) FB=-2       <- não resolveu (o peso mudou de lado)
+                      /            \
+        52(1|2) FB=+1               120(0|0) FB=0
+        /          \
+ 18(0|0) FB=0     61(0|1) FB=+1
+                       \
+                        74(0|0) FB=0
+```
+
+> **Por quê?** Como o **filho (85) tem FB de sinal TROCADO** (−1 contra o +2 do 52), o caso era **CASO 2** — rotação **simples** não resolve: o peso apenas "muda de lado" (foi do 52 para o 85).
+
+**A forma de "acabar" (como o professor explicou): tratar o MEIO — encurtar e jogar o peso para fora, e depois rotacionar.** O "meio" aqui é o **61**: ele **sobe** e passa a ser a raiz da região — isso "encurta" o ramo interno (61–74) e joga o excesso para fora (120), permitindo a segunda rotação.
+
+```
+PASSO 1: rotação à DIREITA no 85 -> o meio (61) sobe:
+
+                        52(1|3) FB=+2
+                      /            \
+        18(0|0) FB=0               61(0|2) FB=+2
+                                       \
+                                       85(1|1) FB=0
+                                      /            \
+                             74(0|0) FB=0        120(0|0) FB=0
+
+PASSO 2: rotação à ESQUERDA no 52 -> o 61 vira a raiz:
+
+                        61(2|2) FB=0       <- BALANCEADA!
+                      /            \
+        52(1|0) FB=-1               85(1|1) FB=0
+        /                          /            \
+ 18(0|0) FB=0             74(0|0) FB=0        120(0|0) FB=0
+```
+
+FIM: todos com FB em {−1, 0, +1}. Isso é a **ROTAÇÃO DUPLA** (direita no filho, esquerda no nó) — o "tratar o meio".
+
+## Exemplo 5 — SIMULADO DE PROVA (do professor): inserir `7, 31, 14, 8, 13, 21`, remover o `14`, o `8` e o `7`
+
+> Notação da aula: `nó(He|Hd) FB=x` em cada nó; nas rotações ele escreve só **`rEsq→`** / **`rDir→`** e a árvore resultante vem na linha seguinte.
+
+```
+insere 7:
+    7(0|0) FB=0
+
+insere 31:
+    7(0|1) FB=+1
+       \
+        31(0|0) FB=0
+
+insere 14:  (zigue-zague: 7 -dir-> 31 -esq-> 14)
+        7(0|2) FB=+2       <- DESBALANCEOU
+           \
+            31(1|0) FB=-1  <- filho com sinal TROCADO -> DUPLA
+           /
+        14(0|0) FB=0
+
+    rDir(31) -> rEsq(7)
+        14(1|1) FB=0
+       /         \
+    7(0|0) FB=0   31(0|0) FB=0
+
+insere 8:  (balanceada)
+        14(2|1) FB=-1
+       /         \
+    7(0|1) FB=+1  31(0|0) FB=0
+       \
+        8(0|0) FB=0
+
+insere 13:
+        14(3|1) FB=-2
+       /         \
+    7(0|2) FB=+2   31(0|0) FB=0   <- DESBALANCEOU (primeiro nó subindo do 13)
+       \
+        8(0|1) FB=+1              <- filho com MESMO sinal -> SIMPLES
+           \
+            13(0|0) FB=0
+
+    rEsq(7)
+        14(2|1) FB=-1
+       /         \
+    8(1|1) FB=0   31(0|0) FB=0
+    /     \
+ 7(0|0)  13(0|0)
+
+insere 21:  (balanceada)
+        14(2|2) FB=0
+       /         \
+    8(1|1) FB=0   31(1|0) FB=-1
+    /     \       /
+ 7(0|0)  13(0|0) 21(0|0) FB=0
+
+========================================================
+REMOVER O 14:  (tem 2 filhos -> usa o PREDECESSOR)
+  predecessor = maior da subárvore esquerda = 13
+  -> copia o 13 no lugar do 14 e remove o nó 13 (que é folha)
+
+        13(2|2) FB=0
+       /          \
+    8(1|0) FB=-1  31(1|0) FB=-1
+    /             /
+ 7(0|0)        21(0|0) FB=0
+
+REMOVER O 8:  (tem 1 filho -> substitui pelo filho, o 7)
+
+        13(1|2) FB=+1
+       /          \
+    7(0|0) FB=0   31(1|0) FB=-1
+                 /
+              21(0|0) FB=0
+
+(até aqui, nenhuma rotação nas remoções)
+
+========================================================
+REMOVER O 7:  (é FOLHA -> sai direto, MAS desbalanceia o 13)
+
+        13(0|2) FB=+2      <- DESBALANCEOU (subindo do 7 removido)
+           \
+            31(1|0) FB=-1  <- filho com sinal TROCADO -> zigue-zague -> DUPLA
+           /
+        21(0|0) FB=0
+
+    rDir(31) -> rEsq(13)
+        21(1|1) FB=0
+       /          \
+    13(0|0) FB=0  31(0|0) FB=0
+
+FIM: balanceada de novo — repare que remover uma FOLHA exigiu rotação DUPLA!
+```
+
+> **Se o professor remover pelo SUCESSOR** (menor da direita = `21`), a raiz vira `21` com filhos `8` e `31` — também balanceada (FB(21) = −1). Os dois critérios valem; use o que ele usar em aula.
 
 > **Como traçar na prova:** a cada inserção, anote as **alturas** He/Hd de quem muda, marque o **primeiro nó** com |FB| > 1, compare o **sinal do FB do filho** com o do nó e escreva o caso + a rotação. Redesenhe a árvore após a rotação e confira o FB de todos.
