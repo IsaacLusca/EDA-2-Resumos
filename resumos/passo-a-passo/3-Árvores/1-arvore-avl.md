@@ -190,7 +190,7 @@ PASSO 2: rotação à ESQUERDA no 52 -> o 61 vira a raiz:
 
 FIM: todos com FB em {−1, 0, +1}. Isso é a **ROTAÇÃO DUPLA** (direita no filho, esquerda no nó) — o "tratar o meio".
 
-## Exemplo 5 — SIMULADO DE PROVA (do professor): inserir `7, 31, 14, 8, 13, 21`, remover o `14`, o `8` e o `7`
+## Exemplo 5 — SIMULADO DE PROVA (do professor): inserir `7, 31, 14, 8, 13, 21`; remover `14`, `8`, `7`; inserir `5, 8, 12, 22` em bloco
 
 > Notação da aula: `nó(He|Hd) FB=x` em cada nó; nas rotações ele escreve só **`rEsq→`** / **`rDir→`** e a árvore resultante vem na linha seguinte.
 
@@ -280,7 +280,67 @@ REMOVER O 7:  (é FOLHA -> sai direto, MAS desbalanceia o 13)
        /          \
     13(0|0) FB=0  31(0|0) FB=0
 
-FIM: balanceada de novo — repare que remover uma FOLHA exigiu rotação DUPLA!
+(repare: remover uma FOLHA exigiu rotação DUPLA!)
+
+========================================================
+INSERÇÕES EM BLOCO (do professor): `5, 8, 12, 22` de uma vez
+  (na aula ele não fez uma a uma; traçando uma a uma, veja que
+   8, 12 e 22 disparam ROTAÇÃO DUPLA cada uma!)
+
+insere 5:
+        21(2|1) FB=-1
+       /         \
+    13(1|0) FB=-1  31(0|0) FB=0
+    /
+   5(0|0) FB=0
+
+insere 8:  (zigue-zague em 13: 13 -esq-> 5 -dir-> 8)
+        21(2|1) FB=-1
+       /         \
+    13(0|2) FB=-2  31(0|0) FB=0     <- DESBALANCEOU
+    /
+   5(0|1) FB=+1                      <- filho com sinal TROCADO -> DUPLA
+
+    rEsq(5) -> rDir(13)
+        21(2|1) FB=-1
+       /         \
+    8(1|1) FB=0   31(0|0) FB=0
+    /     \
+ 5(0|0)  13(0|0)
+
+insere 12:  (zigue-zague em 21: 21 -esq-> 8 -dir-> 13)
+        21(3|1) FB=-2      <- DESBALANCEOU
+       /         \
+    8(1|2) FB=+1  31(0|0) FB=0      <- filho com sinal TROCADO -> DUPLA
+    /     \
+ 5(0|0)  13(1|0) FB=-1
+         /
+      12(0|0) FB=0
+
+    rEsq(8) -> rDir(21)
+        13(2|2) FB=0
+       /          \
+    8(1|1) FB=0   21(0|1) FB=+1
+    /     \          \
+ 5(0|0)  12(0|0)    31(0|0) FB=0
+
+insere 22:  (zigue-zague em 21: 21 -dir-> 31 -esq-> 22)
+        13(2|2) FB=0
+       /          \
+    8(1|1) FB=0   21(0|2) FB=+2     <- DESBALANCEOU
+    /     \          \
+ 5(0|0)  12(0|0)    31(1|0) FB=-1   <- filho com sinal TROCADO -> DUPLA
+                    /
+                 22(0|0) FB=0
+
+    rDir(31) -> rEsq(21)
+        13(2|2) FB=0
+       /          \
+    8(1|1) FB=0   22(1|1) FB=0
+    /     \       /        \
+ 5(0|0) 12(0|0) 21(0|0)  31(0|0)
+
+FIM: balanceada — as três últimas inserções precisaram de DUPLA!
 ```
 
 > **Se o professor remover pelo SUCESSOR** (menor da direita = `21`), a raiz vira `21` com filhos `8` e `31` — também balanceada (FB(21) = −1). Os dois critérios valem; use o que ele usar em aula.

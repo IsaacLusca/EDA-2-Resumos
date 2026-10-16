@@ -1,6 +1,6 @@
 # Árvore Rubro-Negra (Vermelho e Preto)
 
-> **Fonte:** `2-Árvore Vermelho e Preto.zip` — slides **"Árvore Rubro-Negra"** (Siang Wun Song, IME/USP, MAC 5710 — Estruturas de Dados, 2008; "parcialmente baseados no capítulo 13" do Cormen et al.) + página **"Red–black tree" da Wikipedia** (salva junto no material: imagens e casos de inserção/remoção).
+> **Fonte:** `2-Árvore Vermelho e Preto.zip` — slides **"Árvore Rubro-Negra"** (Siang Wun Song, IME/USP, MAC 5710 — Estruturas de Dados, 2008; "parcialmente baseados no capítulo 13" do Cormen et al.) + página **"Red–black tree" da Wikipedia** — **versão específica indicada pelo professor: 15/10/2019 (oldid 921353757)**, com as imagens e os casos de inserção/remoção detalhados.
 > **Escopo:** Módulo 3 — Árvores (item **3.3 Árvore Vermelho/Preto** do plano de ensino).
 
 ---
@@ -29,12 +29,16 @@ Cada nó tem os campos:
 - Quando um nó não tem filho, em vez de apontar para `nil` "de verdade", aponta para uma **folha fictícia** (todos os **nós internos** têm chaves; todas as **folhas são fictícias**);
 - Por economia, todos os `nil` apontam para **uma única folha sentinela** `nil[T]`.
 
-**As 5 propriedades da árvore rubro-negra:**
-1. Todo nó ou é **vermelho** ou é **preto**;
-2. A **raiz é preta**;
-3. Toda **folha (`nil`) é preta**;
-4. Se um nó é **vermelho**, então **ambos os filhos são pretos**;
-5. Para todo nó, **todos os caminhos** do nó até as folhas descendentes contêm o **mesmo número de nós pretos**.
+> **Recado do professor:** **`null` é "ruim"** — na estrutura, todo filho vazio vai para o **`nil`** (folha fictícia **PRETA**, o sentinela). **Na prova, escreva/desenhe os `nil`!** (É a regra 2: toda folha `nil` é preta.)
+
+**As 5 regras da árvore rubro-negra (DECORAR — ordem do professor):**
+1. Todo nó é **vermelho ou preto**;
+2. Toda folha **`nil` é preta**;
+3. A **raiz é preta**;
+4. **Vermelho não pode ter filho vermelho**;
+5. Para todo nó da árvore, a contagem de **nós pretos até a folha** tem que ser o **mesmo número** em todos os caminhos.
+
+> **O professor cobra essas regras de memória** — decore nesta sequência: **cor → folha `nil` preta → raiz preta → vermelho sem filho vermelho → mesma contagem de pretos** até qualquer folha.
 
 ![Exemplo de árvore rubro-negra (slide 5)](img/rb-arvore-exemplo.png)
 ![As 5 propriedades (slide 6)](img/rb-propriedades.png)
@@ -151,7 +155,25 @@ RB-insert-fixup(T, z):
 
 > **Invariantes do laço (slide 18):** (1) `z` é vermelho; (2) se `pai[z]` é a raiz, então é preto; (3) apenas **uma** propriedade (2 ou 4) pode estar violada. Se o **caso 2** ocorre, o **caso 3** ocorre em seguida e o laço **termina** (o pai de `z` fica preto).
 
-## 4.3 Complexidade
+## 4.3 Os casos da Wikipedia (a versão que o professor adicionou)
+
+> Página em inglês, versão **15/10/2019 (oldid 921353757)**. A numeração dela é **diferente** da dos slides/Cormen — mas os casos são os mesmos:
+
+| Caso (Wikipedia) | Situação | Ação | Equivale a |
+|---|---|---|---|
+| **1** | `N` é a **raiz** | repinta `N` de **preto** | (raiz preta) |
+| **2** | pai `P` **preto** | **nada** — árvore válida | — |
+| **3** | `P` vermelho e **tio `U` vermelho** | `P` e `U` → **preto**; avô `G` → **vermelho**; **reexecuta em `G`** (é o único caso que repete) | **Caso 1** |
+| **4** | `P` vermelho e **`U` preto**, com `N` **interno** | **rotaciona `P`** (esquerda/direita) para `N` virar externo; cai no caso 5 | **Caso 2** |
+| **5** | `N` **externo** (após o caso 4) | **rotaciona `G`** e troca as cores de `P` e `G` → termina | **Caso 3** |
+
+![Inserção — caso 3 da Wikipedia (tio vermelho)](img/rb-wiki-insert-caso3.png)
+![Inserção — caso 4 da Wikipedia (rotação no pai)](img/rb-wiki-insert-caso4.png)
+![Inserção — caso 5 da Wikipedia (rotação no avô)](img/rb-wiki-insert-caso5.png)
+
+> **Observações da página:** as propriedades **1 e 3 valem sempre**; a **2** é corrigida no caso 1; a **4** só é ameaçada ao **adicionar um nó vermelho, repintar ou rotacionar**; a **5** só é ameaçada ao **adicionar um nó preto, repintar ou rotacionar**. No código dela, o caso 3 é uma chamada **tail-recursive** (o único laço) — por isso o número de rotações é **constante**.
+
+## 4.4 Complexidade
 
 - A altura é **O(log n)**; `RB-insert` sem o fixup é **O(log n)**;
 - O laço do fixup **só repete no caso 1** (e o `z` sobe 2 níveis por vez) → no máximo **O(log n)** iterações;
@@ -162,14 +184,27 @@ RB-insert-fixup(T, z):
 # 5. Remoção
 
 - `RB-delete` remove **como numa BST comum** (nó com 2 filhos → copia predecessor/sucessor e remove o outro);
-- No fim chama **`RB-delete-fixup`**, que muda cores e faz rotações — **mais complexo que a inserção: são 4 casos**;
-- Também é **O(log n)**. (O professor **omite os detalhes** — "consultar o Cormen".)
+- No fim chama **`RB-delete-fixup`**, que muda cores e faz rotações — **mais complexo que a inserção** (os slides do professor falam em **4 casos**, omitindo detalhes; a Wikipedia detalha **6 casos**, incluindo o trivial da raiz);
+- Também é **O(log n)**.
 
-**Resumo da remoção (pela Wikipedia, que veio junto no material):**
+## 5.1 Remoção na Wikipedia (versão do professor: 15/10/2019, oldid 921353757)
 
-- Se o nó removido `M` é **vermelho** → basta substituí-lo pelo filho (que é preto);
-- Se `M` é **preto** e o filho `C` é **vermelho** → repinta `C` de **preto** (mantém a propriedade 5);
-- Se `M` e `C` são **ambos pretos** → é o **caso complexo**: relabela `C` (na nova posição) como `N`; o irmão como `S`; o pai como `P`. Aplica-se um dos casos (2 a 6 nas figuras da Wikipedia) com recolorações e rotações até restabelecer as propriedades:
+Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` na nova posição; `P` = pai; `S` = irmão ("sibling"); `SL`/`SR` = filhos do irmão.
+
+- **`M` vermelho** → basta substituí-lo pelo filho (`C`, preto) — nada viola;
+- **`M` preto e `C` vermelho** → **repinta `C` de preto** (mantém a regra 5);
+- **`M` e `C` pretos** → o caso complexo (`C` é folha): aplica-se:
+
+| Caso | Situação | Ação |
+|---|---|---|
+| **1** | `N` é a **nova raiz** | termina |
+| **2** | irmão **`S` vermelho** | troca cores de `P` e `S` e faz **rotação à esquerda em `P`** (`S` vira o "avô" de `N`) — **não termina**, vira o 3/4/5/6 |
+| **3** | `P`, `S` e filhos de `S` **pretos** | **repinta `S` de vermelho** — o problema **sobe** para `P` (repete) |
+| **4** | `S` e filhos pretos, mas **`P` vermelho** | **troca as cores de `S` e `P`** → termina |
+| **5** | `S` preto, **`SL` vermelho** e `SR` preto (N filho esquerdo) | **rotação à direita em `S`** + troca cores → vira o caso 6 |
+| **6** | `S` preto, **`SR` vermelho** (N filho esquerdo) | **rotação à esquerda em `P`** + troca cores de `P`/`S` + `SR` vira preto → termina |
+
+> (Para `N` como filho direito, tudo é **espelhado**.)
 
 ![Remoção — caso 2 (Wikipedia)](img/rb-wiki-delete-caso2.png)
 ![Remoção — caso 3 (Wikipedia)](img/rb-wiki-delete-caso3.png)
