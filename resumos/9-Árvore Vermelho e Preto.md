@@ -40,6 +40,17 @@ Cada nó tem os campos:
 
 > **O professor cobra essas regras de memória** — decore nesta sequência: **cor → folha `nil` preta → raiz preta → vermelho sem filho vermelho → mesma contagem de pretos** até qualquer folha.
 
+**Checklist para conferir a árvore (o que o professor pede na prova):**
+1. só há nós **vermelhos ou pretos**? (regra 1)
+2. todo **`nil`** está **preto**? (regra 2)
+3. a **raiz** é **preta**? (regra 3)
+4. algum **vermelho** tem **filho vermelho**? (regra 4)
+5. contando os **pretos** (incluindo o `nil`) da raiz até cada folha, todos os caminhos dão o **mesmo número**? (regra 5)
+
+**O que cada operação pode quebrar:**
+- **Inserção** (o nó entra vermelho): **regra 4** (pai vermelho) e, se for a raiz, **regra 3** — os casos 1/2/3 consertam a regra 4 **sem** mudar a altura negra (regra 5);
+- **Remoção**: **regra 5** (saiu um nó preto) e, se um filho vermelho sobe no lugar, **regra 4** — os casos 1–6 devolvem **1 preto** ao caminho (e o repintar do filho vermelho conserta as duas).
+
 ![Exemplo de árvore rubro-negra (slide 5)](img/rb-arvore-exemplo.png)
 ![As 5 propriedades (slide 6)](img/rb-propriedades.png)
 
@@ -107,7 +118,7 @@ RB-insert(T, z):
 ```
 
 - O nó novo **entra vermelho** (substitui um `nil` preto);
-- Após a inserção, **antes do fixup**, apenas as propriedades **2** (se `z` é a raiz) e **4** (se o pai de `z` é vermelho) podem estar violadas.
+- Após a inserção, **antes do fixup**, apenas as propriedades **3** (se `z` é a raiz) e **4** (se o pai de `z` é vermelho) podem estar violadas.
 
 ## 4.2 RB-insert-fixup e os 3 casos
 
@@ -153,7 +164,7 @@ RB-insert-fixup(T, z):
 
 ![Árvore final do exemplo (slide 22)](img/rb-exemplo-final.png)
 
-> **Invariantes do laço (slide 18):** (1) `z` é vermelho; (2) se `pai[z]` é a raiz, então é preto; (3) apenas **uma** propriedade (2 ou 4) pode estar violada. Se o **caso 2** ocorre, o **caso 3** ocorre em seguida e o laço **termina** (o pai de `z` fica preto).
+> **Invariantes do laço (slide 18):** (1) `z` é vermelho; (2) se `pai[z]` é a raiz, então é preto; (3) apenas **uma** propriedade (**3** ou 4) pode estar violada. Se o **caso 2** ocorre, o **caso 3** ocorre em seguida e o laço **termina** (o pai de `z` fica preto).
 
 ## 4.3 Os casos da Wikipedia (a versão que o professor adicionou)
 
@@ -171,7 +182,7 @@ RB-insert-fixup(T, z):
 ![Inserção — caso 4 da Wikipedia (rotação no pai)](img/rb-wiki-insert-caso4.png)
 ![Inserção — caso 5 da Wikipedia (rotação no avô)](img/rb-wiki-insert-caso5.png)
 
-> **Observações da página:** as propriedades **1 e 3 valem sempre**; a **2** é corrigida no caso 1; a **4** só é ameaçada ao **adicionar um nó vermelho, repintar ou rotacionar**; a **5** só é ameaçada ao **adicionar um nó preto, repintar ou rotacionar**. No código dela, o caso 3 é uma chamada **tail-recursive** (o único laço) — por isso o número de rotações é **constante**.
+> **Observações da página (traduzidas para a ordem do professor — na Wikipedia, raiz = 2 e folhas = 3):** as regras **1 e 2 valem sempre**; a **3** é corrigida quando `z` chega à raiz (caso 1) ou no fim (raiz pintada de preto); a **4** só é ameaçada ao **adicionar um nó vermelho, repintar ou rotacionar**; a **5** só é ameaçada ao **adicionar um nó preto, repintar ou rotacionar**. No código dela, o caso 3 é uma chamada **tail-recursive** (o único laço) — por isso o número de rotações é **constante**.
 
 ## 4.4 Complexidade
 
@@ -192,7 +203,7 @@ RB-insert-fixup(T, z):
 Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` na nova posição; `P` = pai; `S` = irmão ("sibling"); `SL`/`SR` = filhos do irmão.
 
 - **`M` vermelho** → basta substituí-lo pelo filho (`C`, preto) — nada viola;
-- **`M` preto e `C` vermelho** → **repinta `C` de preto** (mantém a regra 5);
+- **`M` preto e `C` vermelho** → **repinta `C` de preto** (restaura as regras 4 e 5);
 - **`M` e `C` pretos** → o caso complexo (`C` é folha): aplica-se:
 
 | Caso | Situação | Ação |
@@ -211,6 +222,8 @@ Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` 
 ![Remoção — caso 4 (Wikipedia)](img/rb-wiki-delete-caso4.png)
 ![Remoção — caso 5 (Wikipedia)](img/rb-wiki-delete-caso5.png)
 ![Remoção — caso 6 (Wikipedia)](img/rb-wiki-delete-caso6.png)
+
+> **Traços prontos para a prova:** `passo-a-passo/3-Árvores/2-arvore-rubro-negra.md` — casos simples (M vermelho; M preto + C vermelho), caso 1, R1/R2 (casos 2+4 espelhados e não espelhados), R3 (casos 3+6) e R4/R5 (casos 5+6 não espelhados e espelhados), com as árvores redesenhadas a cada passo.
 
 > **Exemplo de rubro-negra (Wikipedia):**
 ![Exemplo de árvore rubro-negra (Wikipedia)](img/rb-wiki-exemplo.png)
