@@ -190,9 +190,10 @@ PASSO 2: rotação à ESQUERDA no 52 -> o 61 vira a raiz:
 
 FIM: todos com FB em {−1, 0, +1}. Isso é a **ROTAÇÃO DUPLA** (direita no filho, esquerda no nó) — o "tratar o meio".
 
-## Exemplo 5 — SIMULADO DE PROVA (do professor): inserir `7, 31, 14, 8, 13, 21`; remover `14`, `8`, `7`; inserir `5, 8, 12, 22` em bloco
+## Exemplo 5 — exemplo completo do professor: inserir `7, 31, 14, 8, 13, 21`; remover `14`, `8`; inserir `23, 58, 24`; inserir em bloco `5, 8, 17, 22`; remover `31`, `24`; mostrar em ordem
 
 > Notação da aula: `nó(He|Hd) FB=x` em cada nó; nas rotações ele escreve só **`rEsq→`** / **`rDir→`** e a árvore resultante vem na linha seguinte.
+> **Convenção das remoções:** usamos o **predecessor** (maior da subárvore esquerda). No `rem 14`, o predecessor é o `13`.
 
 ```
 insere 7:
@@ -200,14 +201,14 @@ insere 7:
 
 insere 31:
     7(0|1) FB=+1
-       \
-        31(0|0) FB=0
+      \
+       31(0|0) FB=0
 
 insere 14:  (zigue-zague: 7 -dir-> 31 -esq-> 14)
         7(0|2) FB=+2       <- DESBALANCEOU
-           \
-            31(1|0) FB=-1  <- filho com sinal TROCADO -> DUPLA
-           /
+          \
+           31(1|0) FB=-1  <- filho com sinal TROCADO -> DUPLA
+          /
         14(0|0) FB=0
 
     rDir(31) -> rEsq(7)
@@ -236,7 +237,7 @@ insere 13:
        /         \
     8(1|1) FB=0   31(0|0) FB=0
     /     \
- 7(0|0)  13(0|0)
+ 7(0|0)  13(0|0) FB=0
 
 insere 21:  (balanceada)
         14(2|2) FB=0
@@ -251,98 +252,134 @@ REMOVER O 14:  (tem 2 filhos -> usa o PREDECESSOR)
   -> copia o 13 no lugar do 14 e remove o nó 13 (que é folha)
 
         13(2|2) FB=0
-       /          \
+       /         \
     8(1|0) FB=-1  31(1|0) FB=-1
     /             /
- 7(0|0)        21(0|0) FB=0
+ 7(0|0) FB=0    21(0|0) FB=0
 
 REMOVER O 8:  (tem 1 filho -> substitui pelo filho, o 7)
 
         13(1|2) FB=+1
-       /          \
+       /         \
     7(0|0) FB=0   31(1|0) FB=-1
-                 /
-              21(0|0) FB=0
+                  /
+               21(0|0) FB=0
 
-(até aqui, nenhuma rotação nas remoções)
-
-========================================================
-REMOVER O 7:  (é FOLHA -> sai direto, MAS desbalanceia o 13)
-
-        13(0|2) FB=+2      <- DESBALANCEOU (subindo do 7 removido)
-           \
-            31(1|0) FB=-1  <- filho com sinal TROCADO -> zigue-zague -> DUPLA
-           /
-        21(0|0) FB=0
-
-    rDir(31) -> rEsq(13)
-        21(1|1) FB=0
-       /          \
-    13(0|0) FB=0  31(0|0) FB=0
-
-(repare: remover uma FOLHA exigiu rotação DUPLA!)
-
-========================================================
-INSERÇÕES EM BLOCO (do professor): `5, 8, 12, 22` de uma vez
-  (na aula ele não fez uma a uma; traçando uma a uma, veja que
-   8, 12 e 22 disparam ROTAÇÃO DUPLA cada uma!)
-
-insere 5:
-        21(2|1) FB=-1
+insere 23:  (23 > 13 -> 31 -> 21; vira filho direito do 21)
+        13(1|2) FB=+1
        /         \
-    13(1|0) FB=-1  31(0|0) FB=0
-    /
-   5(0|0) FB=0
+    7(0|0) FB=0   31(1|0) FB=-1
+                  /
+               21(0|1) FB=+1
+                  \
+                  23(0|0) FB=0
 
-insere 8:  (zigue-zague em 13: 13 -esq-> 5 -dir-> 8)
-        21(2|1) FB=-1
+    (subindo do 23: o primeiro |FB| > 1 é o 31 com FB=-2; filho 21 com FB=+1 -> sinais TROCADOS -> DUPLA)
+    rEsq(21) -> rDir(31)
+        13(1|2) FB=+1
        /         \
-    13(0|2) FB=-2  31(0|0) FB=0     <- DESBALANCEOU
-    /
-   5(0|1) FB=+1                      <- filho com sinal TROCADO -> DUPLA
+    7(0|0) FB=0   23(1|1) FB=0
+                  /        \
+               21(0|0)   31(0|0) FB=0
 
-    rEsq(5) -> rDir(13)
-        21(2|1) FB=-1
+insere 58:  (58 > 13 -> 23 -> 31 -> direita do 31)
+        13(1|3) FB=+2
        /         \
-    8(1|1) FB=0   31(0|0) FB=0
-    /     \
- 5(0|0)  13(0|0)
+    7(0|0) FB=0   23(1|2) FB=+1
+                  /        \
+               21(0|0)   31(0|1) FB=+1
+                            \
+                            58(0|0) FB=0
 
-insere 12:  (zigue-zague em 21: 21 -esq-> 8 -dir-> 13)
-        21(3|1) FB=-2      <- DESBALANCEOU
+    (subindo do 58: o 13 fica com FB=+2; filho 23 com FB=+1 -> MESMO sinal -> SIMPLES)
+    rEsq(13)
+        23(2|2) FB=0
        /         \
-    8(1|2) FB=+1  31(0|0) FB=0      <- filho com sinal TROCADO -> DUPLA
-    /     \
- 5(0|0)  13(1|0) FB=-1
-         /
-      12(0|0) FB=0
+    13(1|1) FB=0  31(0|1) FB=+1
+    /     \         \
+ 7(0|0)  21(0|0)    58(0|0) FB=0
 
-    rEsq(8) -> rDir(21)
-        13(2|2) FB=0
-       /          \
-    8(1|1) FB=0   21(0|1) FB=+1
-    /     \          \
- 5(0|0)  12(0|0)    31(0|0) FB=0
-
-insere 22:  (zigue-zague em 21: 21 -dir-> 31 -esq-> 22)
-        13(2|2) FB=0
-       /          \
-    8(1|1) FB=0   21(0|2) FB=+2     <- DESBALANCEOU
-    /     \          \
- 5(0|0)  12(0|0)    31(1|0) FB=-1   <- filho com sinal TROCADO -> DUPLA
-                    /
-                 22(0|0) FB=0
-
-    rDir(31) -> rEsq(21)
-        13(2|2) FB=0
-       /          \
-    8(1|1) FB=0   22(1|1) FB=0
+insere 24:  (24 > 23 -> 31 -> esquerda do 31)
+        23(2|2) FB=0
+       /         \
+    13(1|1) FB=0  31(1|1) FB=0
     /     \       /        \
- 5(0|0) 12(0|0) 21(0|0)  31(0|0)
+ 7(0|0)  21(0|0) 24(0|0)  58(0|0) FB=0
 
-FIM: balanceada — as três últimas inserções precisaram de DUPLA!
+========================================================
+INSERÇÕES EM BLOCO (do professor): `5, 8, 17, 22` de uma vez
+  (na aula ele não fez uma a uma; traçando uma a uma:)
+
+insere 5:  (5 < 23 -> 13 -> 7 -> esquerda do 7)
+        23(3|2) FB=-1
+       /         \
+    13(2|1) FB=-1 31(1|1) FB=0
+    /     \       /        \
+ 7(1|0)  21(0|0) 24(0|0)  58(0|0) FB=0
+ /
+5(0|0) FB=0
+
+insere 8:  (8 < 23 -> 13 -> 7 -> direita do 7)
+        23(3|2) FB=-1
+       /         \
+    13(2|1) FB=-1 31(1|1) FB=0
+    /     \       /        \
+ 7(1|1)  21(0|0) 24(0|0)  58(0|0) FB=0
+ /     \
+5(0|0) 8(0|0) FB=0
+
+insere 17:  (17 < 23 -> 13 -> 21 -> esquerda do 21)
+        23(3|2) FB=-1
+       /         \
+    13(2|2) FB=0  31(1|1) FB=0
+    /     \       /        \
+ 7(1|1)  21(1|0) FB=-1 24(0|0) 58(0|0) FB=0
+ /     \  /
+5(0|0) 8 17(0|0) FB=0
+
+insere 22:  (22 < 23 -> 13 -> 21 -> direita do 21)
+        23(3|2) FB=-1
+       /         \
+    13(2|2) FB=0  31(1|1) FB=0
+    /     \       /        \
+ 7(1|1)  21(1|1) FB=0 24(0|0) 58(0|0) FB=0
+ /     \  /     \
+5(0|0) 8 17(0|0) 22(0|0) FB=0
+
+========================================================
+REMOVER O 31:  (tem 2 filhos -> PREDECESSOR = 24)
+  predecessor = maior da subárvore esquerda = 24
+  -> copia o 24 no lugar do 31 e remove o nó 24 (que é folha)
+
+        23(3|2) FB=-1
+       /         \
+    13(2|2) FB=0  24(0|1) FB=+1
+    /     \       /        \
+ 7(1|1)  21(1|1) FB=0 nil  58(0|0) FB=0
+ /     \  /     \
+5(0|0) 8 17(0|0) 22(0|0)
+
+REMOVER O 24:  (tem 1 filho -> sobe o 58)
+        23(3|2) FB=-1
+       /         \
+    13(2|2) FB=0  58(0|0) FB=0
+    /     \
+ 7(1|1)  21(1|1) FB=0
+ /     \  /     \
+5(0|0) 8 17(0|0) 22(0|0)
+
+    (subindo do 24 removido: o 23 fica com FB=-2; filho 13 com FB=0 -> MESMO sinal -> SIMPLES)
+    rDir(23)
+        13(2|3) FB=+1
+       /         \
+    7(1|1) FB=0   23(2|1) FB=-1
+    /     \       /        \
+ 5(0|0)  8(0|0) 21(1|1) FB=0 58(0|0) FB=0
+                 /     \
+              17(0|0) 22(0|0) FB=0
+
+FIM: todos os FB em {−1, 0, +1}.
+EM ORDEM: 5, 7, 8, 13, 17, 21, 22, 23, 58
 ```
-
-> **Se o professor remover pelo SUCESSOR** (menor da direita = `21`), a raiz vira `21` com filhos `8` e `31` — também balanceada (FB(21) = −1). Os dois critérios valem; use o que ele usar em aula.
 
 > **Como traçar na prova:** a cada inserção, anote as **alturas** He/Hd de quem muda, marque o **primeiro nó** com |FB| > 1, compare o **sinal do FB do filho** com o do nó e escreva o caso + a rotação. Redesenhe a árvore após a rotação e confira o FB de todos.
