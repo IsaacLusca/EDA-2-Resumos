@@ -48,8 +48,8 @@ Cada nó tem os campos:
 5. contando os **pretos** (incluindo o `nil`) da raiz até cada folha, todos os caminhos dão o **mesmo número**? (regra 5)
 
 **O que cada operação pode quebrar:**
-- **Inserção** (o nó entra vermelho): **regra 4** (pai vermelho) e, se for a raiz, **regra 3** — os casos 1/2/3 consertam a regra 4 **sem** mudar a altura negra (regra 5);
-- **Remoção**: **regra 5** (saiu um nó preto) e, se um filho vermelho sobe no lugar, **regra 4** — os casos 1–6 devolvem **1 preto** ao caminho (e o repintar do filho vermelho conserta as duas).
+- **Inserção** (o nó entra vermelho): **regra 4** (pai vermelho) e, se for a raiz, **regra 3** — os casos 3/4/5 consertam a regra 4 **sem** mudar a altura negra (regra 5);
+- **Remoção**: **regra 5** (saiu um nó preto) e, se um filho vermelho sobe no lugar, **regra 4** — os casos 1-rem…6-rem devolvem **1 preto** ao caminho (e o repintar do filho vermelho conserta as duas).
 
 ![Exemplo de árvore rubro-negra (slide 5)](img/rb-arvore-exemplo.png)
 ![As 5 propriedades (slide 6)](img/rb-propriedades.png)
@@ -120,24 +120,24 @@ RB-insert(T, z):
 - O nó novo **entra vermelho** (substitui um `nil` preto);
 - Após a inserção, **antes do fixup**, apenas as propriedades **3** (se `z` é a raiz) e **4** (se o pai de `z` é vermelho) podem estar violadas.
 
-## 4.2 RB-insert-fixup e os 3 casos
+## 4.2 RB-insert-fixup (casos 3, 4 e 5)
 
 ```
 RB-insert-fixup(T, z):
 1: while cor[pai[z]] = VERMELHO do
 2:    if pai[z] = left[pai[pai[z]]] then      // pai é filho ESQUERDO
 3:       y ← right[pai[pai[z]]]               // y = tio
-4:       if cor[y] = VERMELHO then            // CASO 1
+4:       if cor[y] = VERMELHO then            // CASO 3 (tio vermelho)
 5:          cor[pai[z]] ← PRETO
 6:          cor[y] ← PRETO
 7:          cor[pai[pai[z]]] ← VERMELHO
 8:          z ← pai[pai[z]]                   // sobe o z (2 níveis)
 9:       else
-10:         if z = right[pai[z]] then         // CASO 2
+10:         if z = right[pai[z]] then         // CASO 4 (interno)
 11:            z ← pai[z]
 12:            left-rotate(T, z)
 13:         end if
-14:         cor[pai[z]] ← PRETO               // CASO 3
+14:         cor[pai[z]] ← PRETO               // CASO 5 (externo)
 15:         cor[pai[pai[z]]] ← VERMELHO
 16:         right-rotate(T, pai[pai[z]])
 17:      end if
@@ -148,35 +148,35 @@ RB-insert-fixup(T, z):
 22: cor[T] ← PRETO                             // raiz sempre preta
 ```
 
-**Os três casos (quando `z` e o pai são vermelhos):**
+**Os casos com pai vermelho (numeração da Wikipedia):** casos **1** (`z` é a raiz → pinta de preto) e **2** (pai preto → nada) são triviais.
 
 | Caso | Situação | Solução |
 |---|---|---|
-| **1** | o **tio `y` é vermelho** | pinta **pai e tio de preto**, **avô de vermelho** e **sobe `z` para o avô** (pode repetir até a raiz) |
-| **2** | tio **preto** e `z` é **filho direito** (interno) | `left-rotate` no **pai** → transforma no caso 3 |
-| **3** | tio **preto** e `z` é **filho esquerdo** (externo) | pinta **pai de preto** e **avô de vermelho**; `right-rotate` no **avô** → **termina** |
+| **3** | o **tio `y` é vermelho** | pinta **pai e tio de preto**, **avô de vermelho** e **sobe `z` para o avô** (pode repetir até a raiz) |
+| **4** | tio **preto** e `z` é **filho direito** (interno) | `left-rotate` no **pai** → transforma no caso 5 |
+| **5** | tio **preto** e `z` é **filho esquerdo** (externo) | pinta **pai de preto** e **avô de vermelho**; `right-rotate` no **avô** → **termina** |
 
-![Caso 1: tio vermelho](img/rb-caso1.png)
-![Caso 2: tio preto, z filho direito → left-rotate](img/rb-caso2.png)
-![Caso 3: tio preto, z filho esquerdo → right-rotate no avô](img/rb-caso3.png)
+![Caso 3: tio vermelho](img/rb-caso1.png)
+![Caso 4: tio preto, z filho direito → left-rotate](img/rb-caso2.png)
+![Caso 5: tio preto, z filho esquerdo → right-rotate no avô](img/rb-caso3.png)
 
-**Exemplo completo do material (inserir o `4`):** o caso 1 sobe o `z`, depois cai no caso 2 (rotação) e termina no caso 3 (rotação + recoloração):
+**Exemplo completo do material (inserir o `4`):** o caso 3 sobe o `z`, depois cai no caso 4 (rotação) e termina no caso 5 (rotação + recoloração):
 
 ![Árvore final do exemplo (slide 22)](img/rb-exemplo-final.png)
 
-> **Invariantes do laço (slide 18):** (1) `z` é vermelho; (2) se `pai[z]` é a raiz, então é preto; (3) apenas **uma** propriedade (**3** ou 4) pode estar violada. Se o **caso 2** ocorre, o **caso 3** ocorre em seguida e o laço **termina** (o pai de `z` fica preto).
+> **Invariantes do laço (slide 18):** (1) `z` é vermelho; (2) se `pai[z]` é a raiz, então é preto; (3) apenas **uma** propriedade (**3** ou 4) pode estar violada. Se o **caso 4** ocorre, o **caso 5** ocorre em seguida e o laço **termina** (o pai de `z` fica preto).
 
 ## 4.3 Os casos da Wikipedia (a versão que o professor adicionou)
 
-> Página em inglês, versão **15/10/2019 (oldid 921353757)**. A numeração dela é **diferente** da dos slides/Cormen — mas os casos são os mesmos:
+> Página em inglês, versão **15/10/2019 (oldid 921353757)**. Usamos a numeração dela (1–5); a versão compacta do Cormen chama os casos 3/4/5 de 1/2/3.
 
-| Caso (Wikipedia) | Situação | Ação | Equivale a |
+| Caso (Wikipedia) | Situação | Ação | Equivale a (compacto) |
 |---|---|---|---|
-| **1** | `N` é a **raiz** | repinta `N` de **preto** | (raiz preta) |
+| **1** | `N` é a **raiz** | repinta `N` de **preto** | — |
 | **2** | pai `P` **preto** | **nada** — árvore válida | — |
-| **3** | `P` vermelho e **tio `U` vermelho** | `P` e `U` → **preto**; avô `G` → **vermelho**; **reexecuta em `G`** (é o único caso que repete) | **Caso 1** |
-| **4** | `P` vermelho e **`U` preto**, com `N` **interno** | **rotaciona `P`** (esquerda/direita) para `N` virar externo; cai no caso 5 | **Caso 2** |
-| **5** | `N` **externo** (após o caso 4) | **rotaciona `G`** e troca as cores de `P` e `G` → termina | **Caso 3** |
+| **3** | `P` vermelho e **tio `U` vermelho** | `P` e `U` → **preto**; avô `G` → **vermelho**; **reexecuta em `G`** (é o único caso que repete) | compacto 1 |
+| **4** | `P` vermelho e **`U` preto**, com `N` **interno** | **rotaciona `P`** (esquerda/direita) para `N` virar externo; cai no caso 5 | compacto 2 |
+| **5** | `N` **externo** (após o caso 4) | **rotaciona `G`** e troca as cores de `P` e `G` → termina | compacto 3 |
 
 ![Inserção — caso 3 da Wikipedia (tio vermelho)](img/rb-wiki-insert-caso3.png)
 ![Inserção — caso 4 da Wikipedia (rotação no pai)](img/rb-wiki-insert-caso4.png)
@@ -187,7 +187,7 @@ RB-insert-fixup(T, z):
 ## 4.4 Complexidade
 
 - A altura é **O(log n)**; `RB-insert` sem o fixup é **O(log n)**;
-- O laço do fixup **só repete no caso 1** (e o `z` sobe 2 níveis por vez) → no máximo **O(log n)** iterações;
+- O laço do fixup **só repete no caso 3** (e o `z` sobe 2 níveis por vez) → no máximo **O(log n)** iterações;
 - Logo, **inserção é O(log n)**.
 
 ---
@@ -195,7 +195,7 @@ RB-insert-fixup(T, z):
 # 5. Remoção
 
 - `RB-delete` remove **como numa BST comum** (nó com 2 filhos → copia predecessor/sucessor e remove o outro);
-- No fim chama **`RB-delete-fixup`**, que muda cores e faz rotações — **mais complexo que a inserção** (os slides do professor falam em **4 casos**, omitindo detalhes; a Wikipedia detalha **6 casos**, incluindo o trivial da raiz);
+- No fim chama **`RB-delete-fixup`**, que muda cores e faz rotações — **mais complexo que a inserção**; a Wikipedia (versão do professor) detalha **6 casos** (**1-rem … 6-rem**), incluindo o trivial da raiz;
 - Também é **O(log n)**.
 
 ## 5.1 Remoção na Wikipedia (versão do professor: 15/10/2019, oldid 921353757)
@@ -206,16 +206,18 @@ Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` 
 - **`M` preto e `C` vermelho** → **repinta `C` de preto** (restaura as regras 4 e 5);
 - **`M` e `C` pretos** → o caso complexo (`C` é folha): aplica-se:
 
-| Caso | Situação | Ação |
+| Caso (rem) | Situação | Ação |
 |---|---|---|
-| **1** | `N` é a **nova raiz** | termina |
-| **2** | irmão **`S` vermelho** | troca cores de `P` e `S` e faz **rotação à esquerda em `P`** (`S` vira o "avô" de `N`) — **não termina**, vira o 3/4/5/6 |
-| **3** | `P`, `S` e filhos de `S` **pretos** | **repinta `S` de vermelho** — o problema **sobe** para `P` (repete) |
-| **4** | `S` e filhos pretos, mas **`P` vermelho** | **troca as cores de `S` e `P`** → termina |
-| **5** | `S` preto, **`SL` vermelho** e `SR` preto (N filho esquerdo) | **rotação à direita em `S`** + troca cores → vira o caso 6 |
-| **6** | `S` preto, **`SR` vermelho** (N filho esquerdo) | **rotação à esquerda em `P`** + troca cores de `P`/`S` + `SR` vira preto → termina |
+| **1-rem** | `N` é a **nova raiz** | termina |
+| **2-rem** | irmão **`S` vermelho** | troca cores de `P` e `S` e faz **rotação à esquerda em `P`** (`S` vira o "avô" de `N`) — **não termina**, vira o 3-rem/4-rem/5-rem/6-rem |
+| **3-rem** | `P`, `S` e filhos de `S` **pretos** | **repinta `S` de vermelho** — o problema **sobe** para `P` (repete) |
+| **4-rem** | `S` e filhos pretos, mas **`P` vermelho** | **troca as cores de `S` e `P`** → termina |
+| **5-rem** | `S` preto, **`SL` vermelho** e `SR` preto (N filho esquerdo) | **rotação à direita em `S`** + troca cores → vira o caso 6-rem |
+| **6-rem** | `S` preto, **`SR` vermelho** (N filho esquerdo) | **rotação à esquerda em `P`** + troca cores de `P`/`S` + `SR` vira preto → termina |
 
 > (Para `N` como filho direito, tudo é **espelhado**.)
+
+> **Numeração:** **1-rem … 6-rem** (para não confundir com os casos 1–5 da inserção). O professor usa **letras** na remoção: **A** = M preto com filho/sucessor vermelho, **B** = M vermelho (não confirmado), **C** = M e C pretos (o caso complexo, que a Wikipedia subdivide em 1-rem…6-rem).
 
 ![Remoção — caso 2 (Wikipedia)](img/rb-wiki-delete-caso2.png)
 ![Remoção — caso 3 (Wikipedia)](img/rb-wiki-delete-caso3.png)
@@ -223,7 +225,7 @@ Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` 
 ![Remoção — caso 5 (Wikipedia)](img/rb-wiki-delete-caso5.png)
 ![Remoção — caso 6 (Wikipedia)](img/rb-wiki-delete-caso6.png)
 
-> **Traços prontos para a prova:** `passo-a-passo/3-Árvores/2-arvore-rubro-negra.md` — casos simples (M vermelho; M preto + C vermelho), caso 1, R1/R2 (casos 2+4 espelhados e não espelhados), R3 (casos 3+6) e R4/R5 (casos 5+6 não espelhados e espelhados), com as árvores redesenhadas a cada passo.
+> **Traços prontos para a prova:** `passo-a-passo/3-Árvores/2-arvore-rubro-negra.md` — exemplo consolidado (inserção 1–5 + remoção: simples, 1-rem…6-rem), casos simples (M vermelho; M preto + C vermelho), R1/R2 (2-rem+4-rem espelhados e não espelhados), R3 (3-rem+6-rem) e R4/R5 (5-rem+6-rem não espelhados e espelhados), com as árvores redesenhadas a cada passo.
 
 > **Exemplo de rubro-negra (Wikipedia):**
 ![Exemplo de árvore rubro-negra (Wikipedia)](img/rb-wiki-exemplo.png)
@@ -233,14 +235,16 @@ Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` 
 # 6. Resumo rápido (inserção)
 
 1. Insere como BST, **vermelho**;
-2. **Enquanto pai de `z` for vermelho:**
-   - **tio vermelho** → caso 1: recolore (pai e tio pretos, avô vermelho) e sobe `z`;
-   - **tio preto + `z` interno** → caso 2: rotação no pai (vira caso 3);
-   - **tio preto + `z` externo** → caso 3: recolore e rotaciona o avô (fim);
-3. **Raiz sempre preta** no final.
+2. Se `z` é a **raiz** → **caso 1**: pinta de preto;
+3. Se o **pai é preto** → **caso 2**: nada a fazer;
+4. **Enquanto pai de `z` for vermelho:**
+   - **tio vermelho** → caso 3: recolore (pai e tio pretos, avô vermelho) e sobe `z`;
+   - **tio preto + `z` interno** → caso 4: rotação no pai (vira caso 5);
+   - **tio preto + `z` externo** → caso 5: recolore e rotaciona o avô (fim);
+5. **Raiz sempre preta** no final.
 
 ## Exercício para fixar
 
-**Ideia:** insira em sequência `7, 3, 18, 10, 22, 8, 11` em uma árvore rubro-negra e trace **passo a passo**: para cada inserção, diga o **caso** (1, 2 ou 3, ou espelhado), as **recolorações** e as **rotações** (left/right-rotate), mostrando a árvore e as cores ao fim de cada correção. Depois (opcional) implemente no diretório abaixo e imprima a árvore com cores a cada passo.
+**Ideia:** insira em sequência `7, 3, 18, 10, 22, 8, 11` em uma árvore rubro-negra e trace **passo a passo**: para cada inserção, diga o **caso** (1–5, ou espelhado), as **recolorações** e as **rotações** (left/right-rotate), mostrando a árvore e as cores ao fim de cada correção. Depois (opcional) implemente no diretório abaixo e imprima a árvore com cores a cada passo.
 
 **Onde escrever o código:** `resumos/codigo/exercicio-23-arvore-rubro-negra/`

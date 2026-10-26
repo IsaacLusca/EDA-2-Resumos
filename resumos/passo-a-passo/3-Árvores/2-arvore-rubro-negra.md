@@ -1,17 +1,19 @@
 # Árvore Rubro-Negra — passo a passo
 
-**Como funciona:** insere como BST, **sempre vermelho**; depois o **fixup** conserta as violações comparando o **tio** e aplicando **recolorações** (caso 1) e **rotações** (casos 2 e 3). No fim, a **raiz é pintada de preto**.
+**Como funciona:** insere como BST, **sempre vermelho**; depois o **fixup** conserta as violações comparando o **tio** e aplicando **recolorações** (caso 3) e **rotações** (casos 4 e 5). No fim, a **raiz é pintada de preto**.
 
 **Fórmulas importantes:**
 - **As 5 regras (DECORAR — ordem do professor):** (1) todo nó é **vermelho ou preto**; (2) toda folha **`nil` é preta**; (3) a **raiz é preta**; (4) **vermelho não pode ter filho vermelho**; (5) todo caminho de um nó até as folhas tem o **mesmo nº de nós pretos**
 - O nó novo entra **VERMELHO** → só as propriedades **3** (se for raiz) e **4** (pai vermelho) podem violar
-- **Caso 1:** tio **VERMELHO** → pai e tio viram **preto**, avô vira **vermelho**, `z` **sobe para o avô**
-- **Caso 2:** tio **PRETO** e `z` é **filho interno** (direito, se o pai é filho esquerdo) → **left-rotate no pai** → vira caso 3
-- **Caso 3:** tio **PRETO** e `z` é **filho externo** → pai vira **preto**, avô vira **vermelho** → **right-rotate no avô** → **termina**
-- Se o pai for **filho direito**, tudo é **espelhado** (trocando left ↔ right)
+- **Caso 1:** `z` é a **raiz** → pinta de **preto** (primeira inserção)
+- **Caso 2:** o **pai é preto** → nada a fazer (a árvore já está válida)
+- **Caso 3:** tio **VERMELHO** → pai e tio viram **preto**, avô vira **vermelho**, `z` **sobe para o avô**
+- **Caso 4:** tio **PRETO** e `z` é **filho interno** (direito, se o pai é filho esquerdo) → **rotação no pai** → vira caso 5
+- **Caso 5:** tio **PRETO** e `z` é **filho externo** → pai vira **preto**, avô vira **vermelho** → **rotação no avô** → **termina**
+- Se o pai for **filho direito**, os casos 3/4/5 são **espelhados** (trocando left ↔ right)
 - As rotações **preservam o percurso em ordem**
-- **Numeração da Wikipedia** (página extra do professor, versão **15/10/2019, oldid 921353757**): caso **3** = nosso **caso 1** (tio vermelho); caso **4** = **caso 2** (rotação no pai); caso **5** = **caso 3** (rotação no avô). Detalhes no resumo `9-Árvore Vermelho e Preto.md` (seção 4.3)
-- **Remoção (Wikipedia):** se a cor que saiu é **vermelha** → nada; se o substituto (`C`) é **vermelho** → pinta de **preto**; se ambos **pretos** → marque **`N`** (o "buraco", muitas vezes o `nil`) e aplique os casos **1–6**: **2** = irmão `S` vermelho (troca cores + rotação em `P`); **3** = `P`, `S` e filhos pretos (`S` vermelho, o problema **sobe**); **4** = `P` vermelho (troca cores `S`/`P`); **5** = `S` preto com `SL` vermelho → rotação em `S` vira 6; **6** = `S` preto com `SR` vermelho → rotação em `P`. Para `N` à direita, tudo **espelhado** (detalhes na seção de remoção abaixo)
+- **Numeração:** a mesma da Wikipedia (1–5). A versão compacta do Cormen chama os casos 3/4/5 de 1/2/3 (e não separa 1/2). Detalhes no resumo `9-Árvore Vermelho e Preto.md` (seções 4.2 e 4.3)
+- **Remoção (Wikipedia):** se a cor que saiu é **vermelha** → nada; se o substituto (`C`) é **vermelho** → pinta de **preto**; se ambos **pretos** → marque **`N`** (o "buraco", muitas vezes o `nil`) e aplique os casos **1-rem … 6-rem**: **2-rem** = irmão `S` vermelho (troca cores + rotação em `P`); **3-rem** = `P`, `S` e filhos pretos (`S` vermelho, o problema **sobe**); **4-rem** = `P` vermelho (troca cores `S`/`P`); **5-rem** = `S` preto com `SL` vermelho → rotação em `S` vira 6-rem; **6-rem** = `S` preto com `SR` vermelho → rotação em `P`. Para `N` à direita, tudo **espelhado** (detalhes na seção de remoção abaixo)
 - **`nil` no lugar de `null`:** o professor comentou que **`null` é "ruim"** — na estrutura, todo filho vazio aponta para o **`nil`**, uma **folha fictícia PRETA** (e única, o nó **sentinela**). É a regra 2 (toda folha `nil` é preta). **Na prova, escreva/desenhe os `nil`!** (nos exemplos abaixo, **todas** as árvores mostram os `nil`)
 
 ---
@@ -30,20 +32,20 @@
 | Operação | Regra que pode quebrar | Por quê | O que fazer |
 |---|---|---|---|
 | Inserir nó **vermelho** | **3**, se ele for a raiz | raiz vermelha | pintar a raiz de preto |
-| Inserir nó **vermelho** | **4**, se o pai é vermelho | vermelho com filho vermelho | **casos 1/2/3** (o tio manda) |
+| Inserir nó **vermelho** | **4**, se o pai é vermelho | vermelho com filho vermelho | **casos 3/4/5** (o tio manda) |
 | Remover nó **vermelho** | nenhuma | a altura negra não muda | nada |
 | Remover **preto** com filho **vermelho** `C` | **5** (+ **4** se o pai é vermelho) | `C` vermelho sobe e falta 1 preto | **repintar `C` de preto** |
-| Remover **preto** com filho **preto/nil** | **5** | falta 1 preto no caminho de `N` | **casos 1–6** (só o 3 repete) |
+| Remover **preto** com filho **preto/nil** | **5** | falta 1 preto no caminho de `N` | **casos 1-rem…6-rem** (só o 3-rem repete) |
 
 **Como contar a altura negra (regra 5):** desça da raiz até cada `nil` e conte os **nós pretos** (incluindo o `nil` final). Todos os caminhos devem dar o **mesmo número** — é essa conta que os casos de remoção tentam acertar de novo.
 
 **Leitura dos casos pela regra:**
-- **Inserção:** os casos 1/2/3 matam o **vermelho-vermelho** (regra 4) **sem** mudar a altura negra (regra 5); no fim, a raiz é pintada de preto (regra 3);
-- **Remoção:** os casos 1–6 devolvem **1 preto** ao caminho de `N` (regra 5) — o caso 4 troca cores `S`/`P`, os casos 5/6 rotacionam e o 3 só sobe o problema.
+- **Inserção:** os casos 3/4/5 matam o **vermelho-vermelho** (regra 4) **sem** mudar a altura negra (regra 5); no fim, a raiz é pintada de preto (regra 3);
+- **Remoção:** os casos 1-rem…6-rem devolvem **1 preto** ao caminho de `N` (regra 5) — o 4-rem troca cores `S`/`P`, os 5-rem/6-rem rotacionam e o 3-rem só sobe o problema.
 
 ---
 
-## Exemplo 1 (do professor — CASOS 1 → 2 → 3): inserir `4`
+## Exemplo 1 (do professor — CASOS 3 → 4 → 5): inserir `4`
 
 Árvore inicial (construída inserindo `11, 2, 14, 1, 7, 15, 5, 8`):
 
@@ -74,7 +76,7 @@ Insere 4 (filho esquerdo de 5, VERMELHO):
            /  \
          nil  nil
 
-z = 4; pai 5(V) e tio 8(V) -> CASO 1 (tio vermelho)
+z = 4; pai 5(V) e tio 8(V) -> CASO 3 (tio vermelho)
   pai 5 -> PRETO, tio 8 -> PRETO, avô 7 -> VERMELHO; z sobe para 7
 
                  11(P)
@@ -89,7 +91,7 @@ z = 4; pai 5(V) e tio 8(V) -> CASO 1 (tio vermelho)
            /  \
          nil  nil
 
-z = 7; pai 2(V), tio 14(P) -> CASO 2 (tio preto, z é filho DIREITO)
+z = 7; pai 2(V), tio 14(P) -> CASO 4 (tio preto, z é filho DIREITO/INTERNO)
   left-rotate no pai 2
 
                  11(P)
@@ -104,7 +106,7 @@ nil nil 4(V) nil
        /  \
      nil  nil
 
-  (z agora é o 2, filho ESQUERDO) -> CASO 3 (tio preto, z filho externo)
+  (z agora é o 2, filho ESQUERDO) -> CASO 5 (tio preto, z filho externo)
   pai 7 -> PRETO, avô 11 -> VERMELHO; right-rotate no avô 11
 
                   7(P)
@@ -117,19 +119,19 @@ nil nil 4(V) nil
            /  \                 /   \
          nil  nil             nil   nil
 
-FIM: inserção concluída (nem precisou repintar a raiz — 7 já ficou preto no caso 3)
+FIM: inserção concluída (nem precisou repintar a raiz — 7 já ficou preto no caso 5)
 Checagem: 1 ok | 2 ok | 3 ok (7 preta) | 4 ok (nenhum vermelho com filho vermelho) | 5 ok (3 pretos em todos os caminhos, contando o nil)
 ```
 
-## Exemplo 2 (espelhado — CASO 3 direto): `[10, 20, 30]`
+## Exemplo 2 (espelhado — CASO 5 direto): `[10, 20, 30]`
 
 ```
-10 entra como raiz -> pintada de PRETO
+10 entra como raiz -> CASO 1: pinta de PRETO
        10(P)
       /     \
    nil(P)  nil(P)
 
-20 entra vermelho (filho direito de 10)
+20 entra vermelho (filho direito de 10) -> CASO 2 (pai preto): nada a fazer
        10(P)
       /     \
    nil(P)  20(V)
@@ -137,7 +139,7 @@ Checagem: 1 ok | 2 ok | 3 ok (7 preta) | 4 ok (nenhum vermelho com filho vermelh
        nil(P)  nil(P)
 
 30 entra vermelho (filho direito de 20):
-  z = 30; pai 20(V); tio = irmão esquerdo do pai = nil(P) -> CASO 3 ESPELHADO
+  z = 30; pai 20(V); tio = irmão esquerdo do pai = nil(P) -> CASO 5 ESPELHADO
   pai 20 -> PRETO, avô 10 -> VERMELHO; left-rotate no avô 10
 
        20(P)
@@ -155,19 +157,19 @@ Checagem: 1 ok | 2 ok | 3 ok (20 preta) | 4 ok | 5 ok (2 pretos em todos os cami
 ## Exemplo 3 (construção completa): `[41, 38, 31, 12, 19, 8]`
 
 ```
-41 entra como raiz -> pintada de PRETO
+41 entra como raiz -> CASO 1: pinta de PRETO
       41(P)
      /     \
   nil(P)  nil(P)
 
-38: filho esquerdo de 41 (pai preto, não viola)
+38: filho esquerdo de 41 -> CASO 2 (pai preto): nada
       41(P)
      /     \
   38(V)   nil(P)
   /   \
 nil   nil
 
-31: filho esquerdo de 38; pai 38(V), tio = 41(P) -> CASO 3
+31: filho esquerdo de 38; pai 38(V), tio = 41(P) -> CASO 5
     pai 38 -> PRETO, avô 41 -> VERMELHO; right-rotate no avô 41
       38(P)
      /     \
@@ -175,7 +177,7 @@ nil   nil
   /  \    /   \
 nil nil nil  nil
 
-12: filho esquerdo de 31; pai 31(V), tio 41(V) -> CASO 1
+12: filho esquerdo de 31; pai 31(V), tio 41(V) -> CASO 3
     pai 31 -> P, tio 41 -> P, avô 38 -> V; z sobe para 38;
     como 38 é a raiz, ela é repintada de PRETO
       38(P)
@@ -186,7 +188,7 @@ nil nil nil  nil
  /  \
 nil nil
 
-19: filho direito de 12; pai 12(V), tio 31(P) -> CASO 2
+19: filho direito de 12; pai 12(V), tio 31(P) -> CASO 4
     left-rotate no pai 12:
       38(P)
      /     \
@@ -198,7 +200,7 @@ nil nil
  / \
 nil nil
 
-    z = 12 agora é filho ESQUERDO -> CASO 3
+    z = 12 agora é filho ESQUERDO -> CASO 5
     pai 19 -> P, avô 31 -> V; right-rotate no avô 31:
       38(P)
      /     \
@@ -208,7 +210,7 @@ nil nil
  /  \  /  \
 nil nil nil nil
 
-8 (filho esquerdo de 12); pai 12(V), tio 31(V) -> CASO 1
+8 (filho esquerdo de 12); pai 12(V), tio 31(V) -> CASO 3
     pai 12 -> P, tio 31 -> P, avô 19 -> V; z sobe para 19;
     pai de 19 (38) é preto -> fim
       38(P)
@@ -238,14 +240,16 @@ Checagem: 1 ok | 2 ok | 3 ok (38 preta) | 4 ok (19(V) e 8(V) só têm filhos pre
 
 **Notação:** `M` = nó removido; `C` = filho que sobe; `N` = `C` na nova posição; `P` = pai; `S` = irmão ("sibling"); `SL`/`SR` = filhos de `S`.
 
-| Caso | Situação | Ação |
+| Caso (rem) | Situação | Ação |
 |---|---|---|
-| **1** | `N` é a nova **raiz** | termina |
-| **2** | irmão `S` **vermelho** | troca cores de `P` e `S` + **rotação em `P`**; continua |
-| **3** | `P`, `S` e filhos de `S` **pretos** | **`S` vira vermelho** — o problema **sobe para `P`** (repete) |
-| **4** | `S` e filhos pretos, **`P` vermelho** | troca cores de `S` e `P` → termina |
-| **5** | `S` preto, `SL` vermelho e `SR` preto | **rotação à direita em `S`** + troca cores → vira caso 6 |
-| **6** | `S` preto, `SR` vermelho | **rotação à esquerda em `P`** + troca cores → termina |
+| **1-rem** | `N` é a nova **raiz** | termina |
+| **2-rem** | irmão `S` **vermelho** | troca cores de `P` e `S` + **rotação em `P`**; continua |
+| **3-rem** | `P`, `S` e filhos de `S` **pretos** | **`S` vira vermelho** — o problema **sobe para `P`** (repete) |
+| **4-rem** | `S` e filhos pretos, **`P` vermelho** | troca cores de `S` e `P` → termina |
+| **5-rem** | `S` preto, `SL` vermelho e `SR` preto | **rotação à direita em `S`** + troca cores → vira caso 6-rem |
+| **6-rem** | `S` preto, `SR` vermelho | **rotação à esquerda em `P`** + troca cores → termina |
+
+> **Numeração:** os casos de remoção são **1-rem … 6-rem** (para não confundir com os casos 1–5 da inserção). O professor usa **letras** na remoção; pelo que vimos, **A** = M preto com filho/sucessor vermelho, **B** = M vermelho (não confirmado) e **C** = M e C pretos (o caso complexo, que a Wikipedia subdivide em 1-rem…6-rem). Nos exemplos abaixo, `CASO n` é sempre remoção (`n-rem`).
 
 > Para `N` **filho direito**, tudo é **espelhado** (troca left ↔ right).
 
@@ -479,8 +483,524 @@ FIM
 Checagem: 1 ok | 2 ok | 3 ok (2 preta) | 4 ok (nenhum vermelho) | 5 ok (3 pretos em todos os caminhos, contando o nil)
 ```
 
+## Exemplo consolidado (estilo do professor) — adição e remoção na mesma árvore
+
+> **Como o professor anota:** na **adição**, escreve `i<chave>` em cima do nó novo, mostra o nó entrando **vermelho** e indica o **caso** (1–5 da Wikipedia). Na **remoção**, marca **M** (nó removido), **C** (filho que sobe), **N** (posição), **P** (pai), **S** (irmão) e usa **letras** (A, C, ...) para o caso. Aqui usamos **1-rem … 6-rem** para os casos de remoção (e anotamos a letra do professor quando conhecida), com os `nil` desenhados.
+
+### Passo 1 — `i25`
+
+```
+i25
+árvore vazia
+25 entra VERMELHO:
+        i25
+       25(V)
+      /     \
+    nil     nil
+
+CASO 1 (N é a raiz): pinta 25 de PRETO
+       25(P)
+      /     \
+    nil     nil
+```
+
+### Passo 2 — `i40`
+
+```
+i40
+40 entra VERMELHO (filho direito de 25):
+       25(P)
+      /     \
+    nil     40(V)  <- i40
+           /    \
+         nil    nil
+
+CASO 2 (pai 25 é PRETO): nada a fazer — a árvore continua válida
+```
+
+### Passo 3 — remover `25` (**simples**; professor: caso A)
+
+```
+remove 25
+M = 25(P); C = 40(V) sobe no lugar (N = 40); P = nil
+       40(V)
+      /     \
+    nil     nil
+
+A cor que saiu (M) era PRETA e C é VERMELHO -> repinta C de PRETO
+SIMPLES (fora dos 6): repintura (M preto + C vermelho) — professor marca A
+       40(P)
+      /     \
+    nil     nil
+```
+
+> No mapeamento da Wikipedia, essa é a **repintura simples** (não é um dos casos 1-rem…6-rem).
+
+### Passo 4 — remover `40` (**caso 1-rem**; professor: caso C)
+
+```
+remove 40
+M = 40(P); C = N = nil
+N = nil vira a raiz (árvore vazia)
+CASO 1-REM (N é a nova raiz; Wikipedia caso 1): termina — professor marca C
+```
+
+### Passo 5 — `i77`
+
+```
+i77
+77 entra como raiz, VERMELHO:
+        i77
+       77(V)
+      /     \
+    nil     nil
+
+CASO 1 (N é a raiz): pinta 77 de PRETO
+       77(P)
+      /     \
+    nil     nil
+```
+
+### Passo 6 — `i13`
+
+```
+i13
+13 entra VERMELHO (filho esquerdo de 77):
+       77(P)
+      /     \
+   13(V)   nil
+   /  \
+ nil  nil
+
+CASO 2 (pai 77 é PRETO): nada a fazer
+```
+
+### Passo 7 — `i30` (casos 4 → 5; o professor marca **G, U, P, N**)
+
+```
+i30
+30 entra VERMELHO (filho direito de 13):
+       77(P)  <- G (avô)
+      /     \
+   13(V)   nil  <- U (tio, preto)
+     \
+     30(V)  <- N (novo, filho INTERNO)
+
+CASO 4 (tio U preto, N é filho INTERNO): left-rotate no pai P = 13
+       77(P)  <- G
+      /     \
+   30(V)   nil  <- U
+   /
+ 13(V)  <- N agora é 13 (filho EXTERNO)
+
+CASO 5 (tio U preto, N é filho EXTERNO): pai 30 -> PRETO, avô 77 -> VERMELHO; right-rotate no avô 77
+       30(P)
+      /     \
+   13(V)   77(V)
+   /  \    /  \
+ nil nil nil nil
+```
+
+### Passo 8 — `i40` (caso 3)
+
+```
+i40
+40 entra VERMELHO (filho esquerdo de 77):
+       30(P)
+      /     \
+   13(V)   77(V)
+           /
+         40(V)
+
+CASO 3 (tio 13 vermelho): pai 77 e tio 13 -> PRETO, avô 30 -> VERMELHO; z sobe para 30
+       30(V)
+      /     \
+   13(P)   77(P)
+           /
+         40(V)
+
+30 é a raiz -> pinta de PRETO:
+       30(P)
+      /     \
+   13(P)   77(P)
+           /
+         40(V)
+```
+
+### Passo 9 — remover `30` (**simples**; professor: caso A)
+
+```
+remove 30
+M = 30(P); tem 2 filhos -> SUCESSOR 40(V) ocupa o lugar; N = nil
+       40(P)
+      /     \
+   13(P)   77(P)
+   /  \    /  \
+ nil nil nil nil
+
+O sucessor 40 era VERMELHO e assume a cor do 30 (PRETO) -> nada a fazer
+SIMPLES (fora dos 6): o sucessor vermelho assume o preto do M — professor marca A
+```
+
+> A partir daqui, para não poluir, os `nil` que não participam do caso foram omitidos.
+
+### Passo 10 — remover `13` (**caso 3-rem**)
+
+```
+remove 13
+M = 13(P); N = nil (filho esquerdo do 40); P = 40(P); S = 77(P) (preto, filhos pretos)
+       40(P)
+      /     \
+    13(P)   77(P)
+
+CASO 3-REM (P, S e filhos pretos): S(77) -> VERMELHO; o problema sobe para P = 40
+Como 40 é a raiz, termina (caso 1-rem):
+       40(P)
+           \
+           77(V)
+```
+
+### Passo 11 — remover `77` (**simples**: M vermelho)
+
+```
+remove 77
+M = 77(V) -> nada a fazer (a altura negra não muda)
+       40(P)
+```
+
+### Passo 12 — `i91` (caso 2)
+
+```
+i91
+91 entra VERMELHO (filho direito de 40):
+       40(P)
+           \
+           91(V)
+
+CASO 2 (pai 40 é PRETO): nada a fazer
+```
+
+### Passo 13 — `i34` (caso 2)
+
+```
+i34
+34 entra VERMELHO (filho esquerdo de 40):
+       40(P)
+      /     \
+    34(V)   91(V)
+
+CASO 2 (pai 40 é PRETO): nada a fazer
+```
+
+### Passo 14 — `i78` (caso 3, espelhado)
+
+```
+i78
+78 entra VERMELHO (filho esquerdo de 91):
+       40(P)
+      /     \
+    34(V)   91(V)
+            /
+          78(V)
+
+P = 91(V); U = 34(V) (tio vermelho); G = 40(P)
+CASO 3 (tio vermelho): P(91) e U(34) -> PRETO, G(40) -> VERMELHO; z sobe para 40
+       40(V)
+      /     \
+    34(P)   91(P)
+            /
+          78(V)
+
+40 é a raiz -> pinta de PRETO:
+       40(P)
+      /     \
+    34(P)   91(P)
+            /
+          78(V)
+```
+
+### Passo 15 — `i97` (caso 2)
+
+```
+i97
+97 entra VERMELHO (filho direito de 91):
+       40(P)
+      /     \
+    34(P)   91(P)
+            /    \
+          78(V) 97(V)
+
+CASO 2 (pai 91 é PRETO): nada a fazer
+```
+
+### Passo 16 — `i44` (caso 3)
+
+```
+i44
+44 entra VERMELHO (filho esquerdo de 78):
+       40(P)
+      /     \
+    34(P)   91(P)
+            /    \
+          78(V) 97(V)
+          /
+        44(V)
+
+P = 78(V); U = 97(V) (tio vermelho); G = 91(P)
+CASO 3 (tio vermelho): P(78) e U(97) -> PRETO, G(91) -> VERMELHO; z sobe para 91
+       40(P)
+      /     \
+    34(P)   91(V)
+            /    \
+          78(P) 97(P)
+          /
+        44(V)
+
+pai de 91 (40) é preto -> fim
+```
+
+### Passo 17 — remover `34` (**caso 2-rem → 5-rem → 6-rem**)
+
+```
+remove 34
+M = 34(P); N = nil (filho esquerdo do 40); P = 40(P); S = 91(V) (irmão vermelho)
+       40(P)
+      /     \
+    34(P)   91(V)
+            /    \
+          78(P) 97(P)
+          /
+        44(V)
+
+CASO 2-REM (S vermelho): troca cores P/S (40 -> V, 91 -> P) + rotação ESQUERDA em 40:
+       91(P)
+      /     \
+    40(V)   97(P)
+      \
+      78(P)
+      /
+    44(V)
+
+Agora S = 78(P) (preto), com SL = 44(V) vermelho e SR = nil -> CASO 5-REM
+CASO 5-REM: rotação DIREITA em S(78) + troca cores (78 <-> 44):
+       91(P)
+      /     \
+    40(V)   97(P)
+      \
+      44(P)
+        \
+        78(V)
+
+Agora S = 44(P) com SR = 78(V) vermelho -> CASO 6-REM
+CASO 6-REM: rotação ESQUERDA em P(40) + cores (S herda a cor de P; P e SR pretos):
+       91(P)
+      /     \
+    44(V)   97(P)
+    /   \
+  40(P) 78(P)
+
+FIM
+```
+
+### Passo 18 — remover `40` (**caso 4-rem**)
+
+```
+remove 40
+M = 40(P); N = nil (filho esquerdo do 44); P = 44(V); S = 78(P) (preto, filhos pretos)
+       91(P)
+      /     \
+    44(V)   97(P)
+    /   \
+  40(P) 78(P)
+
+CASO 4-REM (S e filhos pretos, P vermelho): troca cores S/P (78 -> V, 44 -> P):
+       91(P)
+      /     \
+    44(P)   97(P)
+      \
+      78(V)
+
+FIM
+```
+
+### Passo 19 — remover `97` (**caso 5e → 6e**)
+
+```
+remove 97
+M = 97(P); N = nil (filho direito do 91); P = 91(P); S = 44(P) (irmão esquerdo, preto)
+       91(P)
+      /     \
+    44(P)   97(P)
+      \
+      78(V)
+
+CASO 5e (S preto, SR = 78 vermelho, SL = nil): rotação ESQUERDA em S(44) + troca cores (44 <-> 78):
+       91(P)
+      /     \
+    78(P)   nil(N)
+    /
+  44(V)
+
+Agora S = 78(P) com SL = 44(V) vermelho -> CASO 6e
+CASO 6e: rotação DIREITA em P(91) + cores (S herda a cor de P; P e SL pretos):
+       78(P)
+      /     \
+    44(P)   91(P)
+
+FIM
+```
+
+### Passo 20 — remover `91` (**caso 3e**)
+
+```
+remove 91
+M = 91(P); N = nil (filho direito do 78); P = 78(P); S = 44(P) (preto, filhos pretos)
+       78(P)
+      /     \
+    44(P)   91(P)
+
+CASO 3e (P, S e filhos pretos): S(44) -> VERMELHO; o problema sobe para P = 78
+Como 78 é a raiz, termina (caso 1):
+       78(P)
+      /
+    44(V)
+```
+
+### Passo 21 — `i90` (caso 2)
+
+```
+i90
+90 entra VERMELHO (filho direito de 78):
+       78(P)
+      /     \
+    44(V)   90(V)
+
+CASO 2 (pai 78 é PRETO): nada a fazer
+```
+
+### Passo 22 — `i72` (caso 3)
+
+```
+i72
+72 entra VERMELHO (filho direito de 44):
+       78(P)
+      /     \
+    44(V)   90(V)
+      \
+      72(V)
+
+P = 44(V); U = 90(V) (tio vermelho); G = 78(P)
+CASO 3: P(44) e U(90) -> PRETO, G(78) -> VERMELHO; z sobe para 78
+       78(V)
+      /     \
+    44(P)   90(P)
+      \
+      72(V)
+
+78 é a raiz -> pinta de PRETO:
+       78(P)
+      /     \
+    44(P)   90(P)
+      \
+      72(V)
+```
+
+### Passo 23 — `i68` (caso 4e → 5e)
+
+```
+i68
+68 entra VERMELHO (filho esquerdo de 72):
+       78(P)
+      /     \
+    44(P)   90(P)
+      \
+      72(V)
+      /
+    68(V)
+
+P = 72(V); U = nil (tio preto); G = 44(P); z = 68 é filho ESQUERDO de um pai DIREITO (INTERNO)
+CASO 4e: rotação DIREITA no pai 72; z vira 72 (agora filho DIREITO = EXTERNO):
+       78(P)
+      /     \
+    44(P)   90(P)
+      \
+      68(V)
+        \
+        72(V)
+
+CASO 5e: pai 68 -> PRETO, avô 44 -> VERMELHO; rotação ESQUERDA no avô 44:
+       78(P)
+      /     \
+    68(P)   90(P)
+    /   \
+  44(V) 72(V)
+
+FIM
+```
+
+### Passo 24 — `i25` (caso 3)
+
+```
+i25
+25 entra VERMELHO (filho esquerdo de 44):
+       78(P)
+      /     \
+    68(P)   90(P)
+    /   \
+  44(V) 72(V)
+  /
+25(V)
+
+P = 44(V); U = 72(V) (tio vermelho); G = 68(P)
+CASO 3: P(44) e U(72) -> PRETO, G(68) -> VERMELHO; z sobe para 68
+       78(P)
+      /     \
+    68(V)   90(P)
+    /   \
+  44(P) 72(P)
+  /
+25(V)
+
+pai de 68 (78) é preto -> fim
+```
+
+### Passo 25 — remover `90` (**caso 2e → 4e**)
+
+```
+remove 90
+M = 90(P); N = nil (filho direito do 78); P = 78(P); S = 68(V) (irmão esquerdo, vermelho)
+       78(P)
+      /     \
+    68(V)   90(P)
+    /   \
+  44(P) 72(P)
+  /
+25(V)
+
+CASO 2e (S vermelho): troca cores P/S (78 -> V, 68 -> P) + rotação DIREITA em 78:
+       68(P)
+      /     \
+    44(P)   78(V)
+    /       /
+  25(V)   72(P)
+
+Agora S = 72(P) (preto, filhos pretos) e P = 78(V) -> CASO 4e
+CASO 4e: troca cores S/P (72 -> V, 78 -> P):
+       68(P)
+      /     \
+    44(P)   78(P)
+    /       /
+  25(V)   72(V)
+
+FIM
+```
+
+> **Letras do professor:** **A** = M preto com filho/sucessor vermelho (passos 3 e 9); **B** = M vermelho (passo 11 — hipótese, não confirmado); **C** = M e C pretos (o caso complexo, subdividido em 1-rem…6-rem — o passo 4 é o 1-rem). A numeração **1-rem…6-rem** fica como principal.
+
+**Checagem final (passo 25):** 1 ok | 2 ok | 3 ok (68 preta) | 4 ok (25(V) e 72(V) só têm nil) | 5 ok (3 pretos em todos os caminhos, contando o nil).
+
 > **Observação:** `N` é o "buraco" deixado pela remoção; quando ele é `nil`, trate-o como **nó preto** (é o `nil` que você desenha na prova). Os `nil` que não participam do caso foram omitidos para não poluir.
 
-> **Como traçar a remoção:** identifique `M`/`C`; se a cor que saiu é preta, marque `N` e aplique os casos (2 → 3/4/5/6), mostrando `P`, `S`, `SL`, `SR`, as cores e as rotações. O **caso 3** é o único que **repete** (sobe o problema). (A tabela completa dos 6 casos está no resumo `9-Árvore Vermelho e Preto.md`, seção 5.1.)
+> **Como traçar a remoção:** identifique `M`/`C`; se a cor que saiu é preta, marque `N` e aplique os casos (2-rem → 3-rem/4-rem/5-rem/6-rem), mostrando `P`, `S`, `SL`, `SR`, as cores e as rotações. O **caso 3-rem** é o único que **repete** (sobe o problema). (A tabela completa dos 6 casos está no resumo `9-Árvore Vermelho e Preto.md`, seção 5.1.)
 
-> **Como traçar na prova:** a cada inserção anote `z`, o **pai**, o **avô** e o **tio**; escreva o caso (1, 2 ou 3 — ou espelhado), as **recolorações** e as **rotações**; redesenhe a árvore com as cores **e os `nil`**. Lembre: **raiz preta** no final.
+> **Como traçar na prova:** a cada inserção anote `z`, o **pai**, o **avô** e o **tio**; escreva o caso (1–5 — ou espelhado), as **recolorações** e as **rotações**; redesenhe a árvore com as cores **e os `nil`**. Lembre: **raiz preta** no final.
