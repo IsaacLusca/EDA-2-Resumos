@@ -195,191 +195,125 @@ FIM: todos com FB em {−1, 0, +1}. Isso é a **ROTAÇÃO DUPLA** (direita no fi
 > Notação da aula: `nó(He|Hd) FB=x` em cada nó; nas rotações ele escreve só **`rEsq→`** / **`rDir→`** e a árvore resultante vem na linha seguinte.
 > **Convenção das remoções:** usamos o **predecessor** (maior da subárvore esquerda). No `rem 14`, o predecessor é o `13`.
 
-```
-insere 7:
-    7(0|0) FB=0
+> **Como ler as figuras:** o círculo tem só a chave. Ao lado das linhas (perto do nó) ficam as **alturas das subárvores** — esquerda e direita; acima do nó, **`Hd − He = FB`** (altura direita menos esquerda). **Vermelho** = nó desbalanceado; **laranja** = filho na direção do peso; **verde** = nova raiz local após a rotação.
 
-insere 31:
-    7(0|1) FB=+1
-      \
-       31(0|0) FB=0
+### Passo 1 — `i7`
 
-insere 14:  (zigue-zague: 7 -dir-> 31 -esq-> 14)
-        7(0|2) FB=+2       <- DESBALANCEOU
-          \
-           31(1|0) FB=-1  <- filho com sinal TROCADO -> DUPLA
-          /
-        14(0|0) FB=0
+7 entra como raiz.
 
-    rDir(31) -> rEsq(7)
-        14(1|1) FB=0
-       /         \
-    7(0|0) FB=0   31(0|0) FB=0
+![i7](../../img/avl/avl-ex5-01-i7.svg)
 
-insere 8:  (balanceada)
-        14(2|1) FB=-1
-       /         \
-    7(0|1) FB=+1  31(0|0) FB=0
-       \
-        8(0|0) FB=0
+### Passo 2 — `i31`
 
-insere 13:
-        14(3|1) FB=-2
-       /         \
-    7(0|2) FB=+2   31(0|0) FB=0   <- DESBALANCEOU (primeiro nó subindo do 13)
-       \
-        8(0|1) FB=+1              <- filho com MESMO sinal -> SIMPLES
-           \
-            13(0|0) FB=0
+31 entra à direita do 7; balanceada.
 
-    rEsq(7)
-        14(2|1) FB=-1
-       /         \
-    8(1|1) FB=0   31(0|0) FB=0
-    /     \
- 7(0|0)  13(0|0) FB=0
+![i31](../../img/avl/avl-ex5-02-i31.svg)
 
-insere 21:  (balanceada)
-        14(2|2) FB=0
-       /         \
-    8(1|1) FB=0   31(1|0) FB=-1
-    /     \       /
- 7(0|0)  13(0|0) 21(0|0) FB=0
+### Passo 3 — `i14` (dupla)
 
-========================================================
-REMOVER O 14:  (tem 2 filhos -> usa o PREDECESSOR)
-  predecessor = maior da subárvore esquerda = 13
-  -> copia o 13 no lugar do 14 e remove o nó 13 (que é folha)
+14 entra como filho esquerdo do 31 (zigue-zague). O 7 fica com **FB=+2** e o filho 31 com **FB=−1** (sinais trocados) → **dupla**.
 
-        13(2|2) FB=0
-       /         \
-    8(1|0) FB=-1  31(1|0) FB=-1
-    /             /
- 7(0|0) FB=0    21(0|0) FB=0
+| antes | depois |
+|---|---|
+| ![i14 antes](../../img/avl/avl-ex5-03-i14-antes.svg) | ![i14 depois](../../img/avl/avl-ex5-04-i14-depois.svg) |
 
-REMOVER O 8:  (tem 1 filho -> substitui pelo filho, o 7)
+### Passo 4 — `i8`
 
-        13(1|2) FB=+1
-       /         \
-    7(0|0) FB=0   31(1|0) FB=-1
-                  /
-               21(0|0) FB=0
+8 entra à direita do 7; balanceada.
 
-insere 23:  (23 > 13 -> 31 -> 21; vira filho direito do 21)
-        13(1|2) FB=+1
-       /         \
-    7(0|0) FB=0   31(1|0) FB=-1
-                  /
-               21(0|1) FB=+1
-                  \
-                  23(0|0) FB=0
+![i8](../../img/avl/avl-ex5-05-i8.svg)
 
-    (subindo do 23: o primeiro |FB| > 1 é o 31 com FB=-2; filho 21 com FB=+1 -> sinais TROCADOS -> DUPLA)
-    rEsq(21) -> rDir(31)
-        13(1|2) FB=+1
-       /         \
-    7(0|0) FB=0   23(1|1) FB=0
-                  /        \
-               21(0|0)   31(0|0) FB=0
+### Passo 5 — `i13` (simples)
 
-insere 58:  (58 > 13 -> 23 -> 31 -> direita do 31)
-        13(1|3) FB=+2
-       /         \
-    7(0|0) FB=0   23(1|2) FB=+1
-                  /        \
-               21(0|0)   31(0|1) FB=+1
-                            \
-                            58(0|0) FB=0
+13 entra à direita do 8; o 7 fica com **FB=+2** e o filho 8 com **FB=+1** (mesmo sinal) → **simples** (`rEsq(7)`).
 
-    (subindo do 58: o 13 fica com FB=+2; filho 23 com FB=+1 -> MESMO sinal -> SIMPLES)
-    rEsq(13)
-        23(2|2) FB=0
-       /         \
-    13(1|1) FB=0  31(0|1) FB=+1
-    /     \         \
- 7(0|0)  21(0|0)    58(0|0) FB=0
+| antes | depois |
+|---|---|
+| ![i13 antes](../../img/avl/avl-ex5-06-i13-antes.svg) | ![i13 depois](../../img/avl/avl-ex5-07-i13-depois.svg) |
 
-insere 24:  (24 > 23 -> 31 -> esquerda do 31)
-        23(2|2) FB=0
-       /         \
-    13(1|1) FB=0  31(1|1) FB=0
-    /     \       /        \
- 7(0|0)  21(0|0) 24(0|0)  58(0|0) FB=0
+### Passo 6 — `i21`
 
-========================================================
-INSERÇÕES EM BLOCO (do professor): `5, 8, 17, 22` de uma vez
-  (na aula ele não fez uma a uma; traçando uma a uma:)
+21 entra à esquerda do 31; balanceada.
 
-insere 5:  (5 < 23 -> 13 -> 7 -> esquerda do 7)
-        23(3|2) FB=-1
-       /         \
-    13(2|1) FB=-1 31(1|1) FB=0
-    /     \       /        \
- 7(1|0)  21(0|0) 24(0|0)  58(0|0) FB=0
- /
-5(0|0) FB=0
+![i21](../../img/avl/avl-ex5-08-i21.svg)
 
-insere 8:  (8 < 23 -> 13 -> 7 -> direita do 7)
-        23(3|2) FB=-1
-       /         \
-    13(2|1) FB=-1 31(1|1) FB=0
-    /     \       /        \
- 7(1|1)  21(0|0) 24(0|0)  58(0|0) FB=0
- /     \
-5(0|0) 8(0|0) FB=0
+### Passo 7 — remover `14`
 
-insere 17:  (17 < 23 -> 13 -> 21 -> esquerda do 21)
-        23(3|2) FB=-1
-       /         \
-    13(2|2) FB=0  31(1|1) FB=0
-    /     \       /        \
- 7(1|1)  21(1|0) FB=-1 24(0|0) 58(0|0) FB=0
- /     \  /
-5(0|0) 8 17(0|0) FB=0
+2 filhos → **predecessor 13**; copia o 13 e remove o nó 13 (folha). Sem rotação.
 
-insere 22:  (22 < 23 -> 13 -> 21 -> direita do 21)
-        23(3|2) FB=-1
-       /         \
-    13(2|2) FB=0  31(1|1) FB=0
-    /     \       /        \
- 7(1|1)  21(1|1) FB=0 24(0|0) 58(0|0) FB=0
- /     \  /     \
-5(0|0) 8 17(0|0) 22(0|0) FB=0
+![rem14](../../img/avl/avl-ex5-09-rem14.svg)
 
-========================================================
-REMOVER O 31:  (tem 2 filhos -> PREDECESSOR = 24)
-  predecessor = maior da subárvore esquerda = 24
-  -> copia o 24 no lugar do 31 e remove o nó 24 (que é folha)
+### Passo 8 — remover `8`
 
-        23(3|2) FB=-1
-       /         \
-    13(2|2) FB=0  24(0|1) FB=+1
-    /     \       /        \
- 7(1|1)  21(1|1) FB=0 nil  58(0|0) FB=0
- /     \  /     \
-5(0|0) 8 17(0|0) 22(0|0)
+8 tem 1 filho → o 7 sobe. Sem rotação.
 
-REMOVER O 24:  (tem 1 filho -> sobe o 58)
-        23(3|2) FB=-1
-       /         \
-    13(2|2) FB=0  58(0|0) FB=0
-    /     \
- 7(1|1)  21(1|1) FB=0
- /     \  /     \
-5(0|0) 8 17(0|0) 22(0|0)
+![rem8](../../img/avl/avl-ex5-10-rem8.svg)
 
-    (subindo do 24 removido: o 23 fica com FB=-2; filho 13 com FB=0 -> MESMO sinal -> SIMPLES)
-    rDir(23)
-        13(2|3) FB=+1
-       /         \
-    7(1|1) FB=0   23(2|1) FB=-1
-    /     \       /        \
- 5(0|0)  8(0|0) 21(1|1) FB=0 58(0|0) FB=0
-                 /     \
-              17(0|0) 22(0|0) FB=0
+### Passo 9 — `i23` (dupla)
 
-FIM: todos os FB em {−1, 0, +1}.
-EM ORDEM: 5, 7, 8, 13, 17, 21, 22, 23, 58
-```
+23 entra à direita do 21; o 31 fica com **FB=−2** e o filho 21 com **FB=+1** (sinais trocados) → **dupla** (`rEsq(21)` + `rDir(31)`).
+
+| antes | depois |
+|---|---|
+| ![i23 antes](../../img/avl/avl-ex5-11-i23-antes.svg) | ![i23 depois](../../img/avl/avl-ex5-12-i23-depois.svg) |
+
+### Passo 10 — `i58` (simples)
+
+58 entra à direita do 31; o 13 fica com **FB=+2** e o filho 23 com **FB=+1** (mesmo sinal) → **simples** (`rEsq(13)`).
+
+| antes | depois |
+|---|---|
+| ![i58 antes](../../img/avl/avl-ex5-13-i58-antes.svg) | ![i58 depois](../../img/avl/avl-ex5-14-i58-depois.svg) |
+
+### Passo 11 — `i24`
+
+24 entra à esquerda do 31; balanceada.
+
+![i24](../../img/avl/avl-ex5-15-i24.svg)
+
+### Passo 12 — `i5`
+
+5 entra à esquerda do 7; balanceada.
+
+![i5](../../img/avl/avl-ex5-16-i5.svg)
+
+### Passo 13 — `i8` (2ª vez)
+
+8 entra à direita do 7; balanceada.
+
+![i8 (2ª vez)](../../img/avl/avl-ex5-17-i8b.svg)
+
+### Passo 14 — `i17`
+
+17 entra à esquerda do 21; balanceada.
+
+![i17](../../img/avl/avl-ex5-18-i17.svg)
+
+### Passo 15 — `i22`
+
+22 entra à direita do 21; balanceada.
+
+![i22](../../img/avl/avl-ex5-19-i22.svg)
+
+### Passo 16 — remover `31`
+
+2 filhos → **predecessor 24**; copia o 24 e remove o nó 24 (folha). Sem rotação.
+
+![rem31](../../img/avl/avl-ex5-20-rem31.svg)
+
+### Passo 17 — remover `24` (simples)
+
+24 tem 1 filho → o 58 sobe; o 23 fica com **FB=−2** e o filho 13 com **FB=0** (mesmo sinal) → **simples** (`rDir(23)`).
+
+| antes | depois |
+|---|---|
+| ![rem24 antes](../../img/avl/avl-ex5-21-rem24-antes.svg) | ![rem24 depois](../../img/avl/avl-ex5-22-rem24-depois.svg) |
+
+### Fim
+
+![FIM](../../img/avl/avl-ex5-23-final.svg)
+
+**Em ordem:** `5, 7, 8, 13, 17, 21, 22, 23, 58`
+
 
 > **Como traçar na prova:** a cada inserção, anote as **alturas** He/Hd de quem muda, marque o **primeiro nó** com |FB| > 1, compare o **sinal do FB do filho** com o do nó e escreva o caso + a rotação. Redesenhe a árvore após a rotação e confira o FB de todos.
