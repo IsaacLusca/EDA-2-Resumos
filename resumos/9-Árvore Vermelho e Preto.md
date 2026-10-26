@@ -178,6 +178,8 @@ RB-insert-fixup(T, z):
 | **4** | `P` vermelho e **`U` preto**, com `N` **interno** | **rotaciona `P`** (esquerda/direita) para `N` virar externo; cai no caso 5 | compacto 2 |
 | **5** | `N` **externo** (após o caso 4) | **rotaciona `G`** e troca as cores de `P` e `G` → termina | compacto 3 |
 
+> Na inserção, `N` é o **nó recém-inserido** (o `z`); na remoção, `N` é o **substituto** (o `C` na nova posição, muitas vezes o `nil`).
+
 ![Inserção — caso 3 da Wikipedia (tio vermelho)](img/rb-wiki-insert-caso3.png)
 ![Inserção — caso 4 da Wikipedia (rotação no pai)](img/rb-wiki-insert-caso4.png)
 ![Inserção — caso 5 da Wikipedia (rotação no avô)](img/rb-wiki-insert-caso5.png)

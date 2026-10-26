@@ -13,6 +13,7 @@
 - Se o pai for **filho direito**, os casos 3/4/5 são **espelhados** (trocando left ↔ right)
 - As rotações **preservam o percurso em ordem**
 - **Numeração:** a mesma da Wikipedia (1–5). A versão compacta do Cormen chama os casos 3/4/5 de 1/2/3 (e não separa 1/2). Detalhes no resumo `9-Árvore Vermelho e Preto.md` (seções 4.2 e 4.3)
+- **`N` na inserção** = o **nó recém-inserido** (o `z` do CLRS); **`N` na remoção** = o nó que ficou no lugar do removido (o `C`; muitas vezes o `nil`). O removido é `M`.
 - **Remoção (Wikipedia):** se a cor que saiu é **vermelha** → nada; se o substituto (`C`) é **vermelho** → pinta de **preto**; se ambos **pretos** → marque **`N`** (o "buraco", muitas vezes o `nil`) e aplique os casos **1-rem … 6-rem**: **2-rem** = irmão `S` vermelho (troca cores + rotação em `P`); **3-rem** = `P`, `S` e filhos pretos (`S` vermelho, o problema **sobe**); **4-rem** = `P` vermelho (troca cores `S`/`P`); **5-rem** = `S` preto com `SL` vermelho → rotação em `S` vira 6-rem; **6-rem** = `S` preto com `SR` vermelho → rotação em `P`. Para `N` à direita, tudo **espelhado** (detalhes na seção de remoção abaixo)
 - **`nil` no lugar de `null`:** o professor comentou que **`null` é "ruim"** — na estrutura, todo filho vazio aponta para o **`nil`**, uma **folha fictícia PRETA** (e única, o nó **sentinela**). É a regra 2 (toda folha `nil` é preta). **Na prova, escreva/desenhe os `nil`!** (nos exemplos abaixo, **todas** as árvores mostram os `nil`)
 
@@ -999,7 +1000,189 @@ FIM
 
 **Checagem final (passo 25):** 1 ok | 2 ok | 3 ok (68 preta) | 4 ok (25(V) e 72(V) só têm nil) | 5 ok (3 pretos em todos os caminhos, contando o nil).
 
-> **Observação:** `N` é o "buraco" deixado pela remoção; quando ele é `nil`, trate-o como **nó preto** (é o `nil` que você desenha na prova). Os `nil` que não participam do caso foram omitidos para não poluir.
+## Exemplo do professor — trace gráfico: `i25, i40, r25, r40, i77, i13, i30, i42, r30, r77, i50, i22, i33, i48, i49, r13, r22, r42`
+
+> **Como ler:** cada operação mostra o estado **passo a passo**: primeiro o nó entrando **vermelho**; depois cada caso aplicado (3, 4, 5, 6, 1...). Círculo = chave; **vermelho/preto** = cor; **`nil`** = folha preta; **borda azul** = nó recém-inserido; **borda laranja** = nós do caso atual. **Aqui as remoções usam predecessor** (como no exemplo do professor); o exemplo consolidado acima usa sucessor.
+
+### Passo 1 — `i25`
+
+**insere 25 (vermelho) — raiz**
+
+![insere 25](../../img/rb/rb-prof-01-i25-insere.svg)
+
+**CASO 1: raiz preta**
+
+![caso 1](../../img/rb/rb-prof-02-i25-caso1.svg)
+
+### Passo 2 — `i40`
+
+**insere 40 (vermelho) — CASO 2: pai 25 preto (nada)**
+
+![insere 40](../../img/rb/rb-prof-03-i40-insere.svg)
+
+### Passo 3 — `r25`
+
+**remove 25; N = 40 — M preto + C vermelho**
+
+![remove 25](../../img/rb/rb-prof-04-r25-remove.svg)
+
+**SIMPLES: repinta C de preto**
+
+![repinta 40](../../img/rb/rb-prof-05-r25-repinta.svg)
+
+### Passo 4 — `r40`
+
+**CASO 1-REM: N = nil é a nova raiz**
+
+![remove 40](../../img/rb/rb-prof-06-r40-remove.svg)
+
+### Passo 5 — `i77`
+
+**insere 77 (vermelho) — raiz**
+
+![insere 77](../../img/rb/rb-prof-07-i77-insere.svg)
+
+**CASO 1: raiz preta**
+
+![caso 1](../../img/rb/rb-prof-08-i77-caso1.svg)
+
+### Passo 6 — `i13`
+
+**insere 13 (vermelho) — CASO 2: pai 77 preto (nada)**
+
+![insere 13](../../img/rb/rb-prof-09-i13-insere.svg)
+
+### Passo 7 — `i30`
+
+**insere 30 (vermelho); pai 13 vermelho**
+
+![insere 30](../../img/rb/rb-prof-10-i30-insere.svg)
+
+**CASO 4 (interno): rotação no pai**
+
+![caso 4](../../img/rb/rb-prof-11-i30-caso4.svg)
+
+**CASO 5 (externo): rotação no avô**
+
+![caso 5](../../img/rb/rb-prof-12-i30-caso5.svg)
+
+### Passo 8 — `i42`
+
+**insere 42 (vermelho); pai 77 vermelho**
+
+![insere 42](../../img/rb/rb-prof-13-i42-insere.svg)
+
+**CASO 3 (espelhado, tio vermelho): pai/tio → PRETO, avô → VERMELHO**
+
+![caso 3](../../img/rb/rb-prof-14-i42-caso3e.svg)
+
+**CASO 1: raiz preta**
+
+![caso 1](../../img/rb/rb-prof-15-i42-caso1.svg)
+
+### Passo 9 — `r30`
+
+**remove 30 — predecessor 13 ocupa; N = nil**
+
+![remove 30](../../img/rb/rb-prof-16-r30-remove.svg)
+
+**CASO 5-REM: rotação em S (77)**
+
+![caso 5-rem](../../img/rb/rb-prof-17-r30-caso5.svg)
+
+**CASO 6-REM: rotação em P (13)**
+
+![caso 6-rem](../../img/rb/rb-prof-18-r30-caso6.svg)
+
+### Passo 10 — `r77`
+
+**remove 77; N = nil**
+
+![remove 77](../../img/rb/rb-prof-19-r77-remove.svg)
+
+**CASO 3-REM (espelhado): S vermelho → problema sobe → 1-REM (raiz)**
+
+![caso 3-rem](../../img/rb/rb-prof-20-r77-caso3e.svg)
+
+### Passo 11 — `i50`
+
+**insere 50 (vermelho) — CASO 2: pai 42 preto (nada)**
+
+![insere 50](../../img/rb/rb-prof-21-i50-insere.svg)
+
+### Passo 12 — `i22`
+
+**insere 22 (vermelho); pai 13 vermelho**
+
+![insere 22](../../img/rb/rb-prof-22-i22-insere.svg)
+
+**CASO 3 (tio vermelho): pai/tio → PRETO, avô → VERMELHO**
+
+![caso 3](../../img/rb/rb-prof-23-i22-caso3.svg)
+
+**CASO 1: raiz preta**
+
+![caso 1](../../img/rb/rb-prof-24-i22-caso1.svg)
+
+### Passo 13 — `i33`
+
+**insere 33 (vermelho); pai 22 vermelho**
+
+![insere 33](../../img/rb/rb-prof-25-i33-insere.svg)
+
+**CASO 5 (espelhado, externo): rotação no avô**
+
+![caso 5](../../img/rb/rb-prof-26-i33-caso5e.svg)
+
+### Passo 14 — `i48`
+
+**insere 48 (vermelho) — CASO 2: pai 50 preto (nada)**
+
+![insere 48](../../img/rb/rb-prof-27-i48-insere.svg)
+
+### Passo 15 — `i49`
+
+**insere 49 (vermelho); pai 48 vermelho**
+
+![insere 49](../../img/rb/rb-prof-28-i49-insere.svg)
+
+**CASO 4 (interno): rotação no pai**
+
+![caso 4](../../img/rb/rb-prof-29-i49-caso4.svg)
+
+**CASO 5 (externo): rotação no avô**
+
+![caso 5](../../img/rb/rb-prof-30-i49-caso5.svg)
+
+### Passo 16 — `r13`
+
+**remove 13; N = nil — SIMPLES: a cor que saiu era vermelha (sem fixup)**
+
+![remove 13](../../img/rb/rb-prof-31-r13-remove.svg)
+
+### Passo 17 — `r22`
+
+**remove 22; N = 33 — M preto + C vermelho**
+
+![remove 22](../../img/rb/rb-prof-32-r22-remove.svg)
+
+**SIMPLES: repinta C de preto**
+
+![repinta 33](../../img/rb/rb-prof-33-r22-repinta.svg)
+
+### Passo 18 — `r42`
+
+**remove 42 — predecessor 33 ocupa; N = nil**
+
+![remove 42](../../img/rb/rb-prof-34-r42-remove.svg)
+
+**CASO 6-REM: rotação em P (33)**
+
+![caso 6-rem](../../img/rb/rb-prof-35-r42-caso6.svg)
+
+**Em ordem:** `33, 48, 49, 50`
+
+> **Observação:** `N` é o "buraco" deixado pela remoção; quando ele é `nil`, trate-o como **nó preto** (é o `nil` que você desenha na prova). Nos exemplos de remoção acima, os `nil` que não participam do caso foram omitidos; nas figuras do exemplo do professor, **todos** os `nil` aparecem (bolinhas pretas).
 
 > **Como traçar a remoção:** identifique `M`/`C`; se a cor que saiu é preta, marque `N` e aplique os casos (2-rem → 3-rem/4-rem/5-rem/6-rem), mostrando `P`, `S`, `SL`, `SR`, as cores e as rotações. O **caso 3-rem** é o único que **repete** (sobe o problema). (A tabela completa dos 6 casos está no resumo `9-Árvore Vermelho e Preto.md`, seção 5.1.)
 
