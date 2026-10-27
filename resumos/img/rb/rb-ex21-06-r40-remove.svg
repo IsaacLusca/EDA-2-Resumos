@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="334.4" height="211" viewBox="0 0 334.4 211">
+<rect x="0" y="0" width="334.4" height="211" fill="#ffffff"/>
+<rect x="1" y="1" width="332.4" height="209" rx="10" fill="none" stroke="#e0e0e0"/>
+<text x="45" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#222">r40 — remove</text>
+<text x="45" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555">CASO 1-REM: N = nil é a nova raiz</text>
+<circle cx="81" cy="135" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="81" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="323" viewBox="0 0 402 323">
+<rect x="0" y="0" width="402" height="323" fill="#ffffff"/>
+<rect x="1" y="1" width="400" height="321" rx="10" fill="none" stroke="#e0e0e0"/>
+<text x="45" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#222">i25 — insere</text>
+<text x="45" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555">insere 25 (vermelho) — raiz</text>
+<line x1="196" y1="161" x2="81" y2="237" stroke="#aaa" stroke-width="1.8"/>
+<line x1="196" y1="161" x2="311" y2="237" stroke="#aaa" stroke-width="1.8"/>
+<circle cx="81" cy="247" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="81" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<circle cx="196" cy="135" r="26" fill="#e53935" stroke="#1565c0" stroke-width="3.5"/>
+<text x="196" y="141" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">25</text>
+<circle cx="311" cy="247" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="311" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+</svg>
