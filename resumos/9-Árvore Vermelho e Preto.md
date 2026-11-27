@@ -211,15 +211,15 @@ Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` 
 | Caso (rem) | Situação | Ação |
 |---|---|---|
 | **1-rem** | `N` é a **nova raiz** | termina |
-| **2-rem** | irmão **`S` vermelho** | troca cores de `P` e `S` e faz **rotação à esquerda em `P`** (`S` vira o "avô" de `N`) — **não termina**, vira o 3-rem/4-rem/5-rem/6-rem |
-| **3-rem** | `P`, `S` e filhos de `S` **pretos** | **repinta `S` de vermelho** — o problema **sobe** para `P` (repete) |
+| **2-rem** | irmão **`S` vermelho** | troca cores de `P` e `S` e faz **rotação à esquerda em `P`** (`S` vira o "avô" de `N`) — **não termina**, vira o **4-rem/5-rem/6-rem** (o `P` fica vermelho, então o 3-rem não se aplica) |
+| **3-rem** | `P`, `S` e filhos de `S` **pretos** | **repinta `S` de vermelho** — o problema **sobe** para `P` (recomeça no **caso 1** com `P`) |
 | **4-rem** | `S` e filhos pretos, mas **`P` vermelho** | **troca as cores de `S` e `P`** → termina |
-| **5-rem** | `S` preto, **`SL` vermelho** e `SR` preto (N filho esquerdo) | **rotação à direita em `S`** + troca cores → vira o caso 6-rem |
+| **5-rem** | `S` preto, **`SL` vermelho** e `SR` preto (N filho esquerdo) | **rotação à direita em `S`** + troca cores de `S` com o novo pai (`SL`) → vira o caso 6-rem |
 | **6-rem** | `S` preto, **`SR` vermelho** (N filho esquerdo) | **rotação à esquerda em `P`** + troca cores de `P`/`S` + `SR` vira preto → termina |
 
 > (Para `N` como filho direito, tudo é **espelhado**.)
 
-> **Numeração:** **1-rem … 6-rem** (para não confundir com os casos 1–5 da inserção). O professor usa **letras** na remoção: **A** = M preto com filho/sucessor vermelho, **B** = M vermelho (não confirmado), **C** = M e C pretos (o caso complexo, que a Wikipedia subdivide em 1-rem…6-rem).
+> **Numeração:** **1-rem … 6-rem** é a da Wikipedia (para não confundir com os casos 1–5 da inserção). O professor usa **letras** na remoção; vimos **A** = M preto com filho/sucessor vermelho e **C** = o caso complexo (ex.: N é a raiz); **B** não foi confirmado. Na prova, o seguro é seguir a numeração da Wikipedia.
 
 ![Remoção — caso 2 (Wikipedia)](img/rb-wiki-delete-caso2.png)
 ![Remoção — caso 3 (Wikipedia)](img/rb-wiki-delete-caso3.png)

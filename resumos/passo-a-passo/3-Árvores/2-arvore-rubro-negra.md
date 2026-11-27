@@ -244,13 +244,13 @@ Checagem: 1 ok | 2 ok | 3 ok (38 preta) | 4 ok (19(V) e 8(V) só têm filhos pre
 | Caso (rem) | Situação | Ação |
 |---|---|---|
 | **1-rem** | `N` é a nova **raiz** | termina |
-| **2-rem** | irmão `S` **vermelho** | troca cores de `P` e `S` + **rotação em `P`**; continua |
-| **3-rem** | `P`, `S` e filhos de `S` **pretos** | **`S` vira vermelho** — o problema **sobe para `P`** (repete) |
+| **2-rem** | irmão `S` **vermelho** | troca cores de `P` e `S` + **rotação em `P`**; continua (vai para **4-rem/5-rem/6-rem**) |
+| **3-rem** | `P`, `S` e filhos de `S` **pretos** | **`S` vira vermelho** — o problema **sobe para `P`** (recomeça no **caso 1** com `P`) |
 | **4-rem** | `S` e filhos pretos, **`P` vermelho** | troca cores de `S` e `P` → termina |
-| **5-rem** | `S` preto, `SL` vermelho e `SR` preto | **rotação à direita em `S`** + troca cores → vira caso 6-rem |
-| **6-rem** | `S` preto, `SR` vermelho | **rotação à esquerda em `P`** + troca cores → termina |
+| **5-rem** | `S` preto, `SL` vermelho e `SR` preto (N filho esquerdo) | **rotação à direita em `S`** + troca cores de `S` com o novo pai (`SL`) → vira caso 6-rem |
+| **6-rem** | `S` preto, `SR` vermelho (N filho esquerdo) | **rotação à esquerda em `P`** + troca cores `P`/`S` + `SR` vira preto → termina |
 
-> **Numeração:** os casos de remoção são **1-rem … 6-rem** (para não confundir com os casos 1–5 da inserção). O professor usa **letras** na remoção; pelo que vimos, **A** = M preto com filho/sucessor vermelho, **B** = M vermelho (não confirmado) e **C** = M e C pretos (o caso complexo, que a Wikipedia subdivide em 1-rem…6-rem). Nos exemplos abaixo, `CASO n` é sempre remoção (`n-rem`).
+> **Numeração:** os casos de remoção **1-rem … 6-rem** são os da Wikipedia (para não confundir com os casos 1–5 da inserção). O professor usa **letras** na remoção; vimos **A** = M preto com filho/sucessor vermelho e **C** = o caso complexo (ex.: N é a raiz); **B** não foi confirmado. Na prova, o seguro é seguir a numeração da Wikipedia. Nos exemplos abaixo, `CASO n` é sempre remoção (`n-rem`).
 
 > Para `N` **filho direito**, tudo é **espelhado** (troca left ↔ right).
 
@@ -1184,6 +1184,6 @@ FIM
 
 > **Observação:** `N` é o "buraco" deixado pela remoção; quando ele é `nil`, trate-o como **nó preto** (é o `nil` que você desenha na prova). Nos exemplos de remoção acima, os `nil` que não participam do caso foram omitidos; nas figuras do exemplo do professor, **todos** os `nil` aparecem (bolinhas pretas).
 
-> **Como traçar a remoção:** identifique `M`/`C`; se a cor que saiu é preta, marque `N` e aplique os casos (2-rem → 3-rem/4-rem/5-rem/6-rem), mostrando `P`, `S`, `SL`, `SR`, as cores e as rotações. O **caso 3-rem** é o único que **repete** (sobe o problema). (A tabela completa dos 6 casos está no resumo `9-Árvore Vermelho e Preto.md`, seção 5.1.)
+> **Como traçar a remoção:** identifique `M`/`C`; se a cor que saiu é preta, marque `N` e aplique os casos (2-rem → 4-rem/5-rem/6-rem; 3-rem sobe), mostrando `P`, `S`, `SL`, `SR`, as cores e as rotações. O **caso 3-rem** é o único que **repete** (sobe o problema). (A tabela completa dos 6 casos está no resumo `9-Árvore Vermelho e Preto.md`, seção 5.1.)
 
 > **Como traçar na prova:** a cada inserção anote `z`, o **pai**, o **avô** e o **tio**; escreva o caso (1–5 — ou espelhado), as **recolorações** e as **rotações**; redesenhe a árvore com as cores **e os `nil`**. Lembre: **raiz preta** no final.

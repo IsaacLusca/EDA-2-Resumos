@@ -1,94 +1,231 @@
 # Instruções do projeto (EDA-2)
 
-Disciplina **Estruturas de Dados 2** (EDA2/UnB, Prof. Maurício Serrano). O projeto guarda **resumos** do material de aula, **traços "passo a passo"** (foco da prova) e **pastas de exercícios** de código.
+Disciplina **Estruturas de Dados 2** (EDA2/UnB, Prof. Maurício Serrano). O repositório guarda **resumos** do material de aula, **traços "passo a passo"** (foco da prova), **figuras SVG** das árvores e **pastas de exercícios** de código.
 
-## Workflow geral
+> **Este é o arquivo que os agentes leem (`AGENTS.md`).** Leia inteiro antes de alterar qualquer coisa. Mantenha a seção **"Estado atual"** e o **"Fluxo desta conversa"** atualizados ao terminar uma tarefa.
 
-- A pasta `material-base/` contém os materiais originais das aulas (PDF, ODP, ZIP), **organizados por módulo** (`1-Algoritmos-de-Busca/`, `2-Algoritmos-de-Ordenação/`, `3-Árvores/`; o plano de ensino fica na raiz). Ela é **constantemente atualizada** pelo usuário. **Sempre consultá-la** antes de gerar qualquer resumo, para saber o que já existe e o que ainda falta.
-- A prova do professor **não cobra código**: ele escolhe um algoritmo, dá valores e pede o **processo completo à mão** (como "debugar o código"). Por isso, os arquivos de `passo-a-passo/` são o material principal de estudo.
+---
+
+## 0. Regras de ouro
+
 - Responder sempre em **português (pt-BR)**.
+- A prova **não cobra código**: o professor escolhe um algoritmo, dá valores e pede o **processo completo à mão** (como "debugar o código"). O material principal são os `passo-a-passo/`.
 - **NUNCA implementar o código dos exercícios sem o usuário pedir.** Apenas descrever a ideia e criar a pasta.
-- **NUNCA commitar/pushar sem o usuário pedir.**
+- **NUNCA commitar/pushar sem o usuário pedir.** Quando ele pedir, seguir o fluxo da seção 9.
+- **Nada inventado.** Casos, traços e figuras devem ser fiéis ao material do professor. Na dúvida, **perguntar** em vez de supor.
+- **Sempre validar os traços por simulação** (Python) antes de escrever no `.md`: AVL confere `FB`; rubro-negra confere as 5 regras após cada operação.
+- Consultar `material-base/` antes de criar/alterar conteúdo; ele é **constantemente atualizado** pelo usuário.
+- Ao terminar, informar: o que mudou, o que foi validado, o que ficou pendente e se falta material.
 
-## Estrutura de pastas
+---
+
+## 1. Mapa do repositório
 
 ```
-AGENTS.md            <- este arquivo (instruções do projeto)
-.gitignore           <- ignora binários compilados (*.exe, *.o, ...)
-material-base/       <- materiais originais das aulas (conteúdo nunca modificado), por módulo:
+AGENTS.md                 <- este arquivo (instruções dos agentes)
+.gitignore                <- ignora binários compilados e logs locais do MCP
+material-base/            <- materiais originais (não modificar), por módulo:
   1-Algoritmos-de-Busca/
   2-Algoritmos-de-Ordenação/
-  3-Árvores/
-  Plano_de_Ensino... <- administrativo (raiz)
+  3-Árvores/              <- AVL, rubro-negra (PDF, ZIP, Wikipedia + figuras)
+  Plano_de_Ensino...pdf
 resumos/
-  <N>-<nome>.md      <- um resumo por material, prefixo numérico na ordem de estudo
-  passo-a-passo/     <- traços (debug/execução passo a passo) para a prova, sem código
+  <N>-<nome>.md           <- um resumo por material, prefixo na ordem de estudo
+  passo-a-passo/
     1-Algoritmos-de-Busca/
     2-Algoritmos-de-Ordenação/
     3-Árvores/
-  img/               <- imagens extraídas dos materiais, referenciadas nos resumos
+      1-arvore-avl.md
+      2-arvore-rubro-negra.md       <- consolidação (texto) + exemplo do professor (figuras)
+      2.1-arvore-rubro-negra.md     <- exercício completo (todos os casos, figuras)
+  img/
+    avl/                  <- SVGs do Exemplo 5 do AVL (avl-ex5-*)
+    rb/                   <- SVGs do RB (rb-prof-*, rb-ex21-*)
+    *.png/.gif/.jpg       <- figuras extraídas dos materiais
   codigo/
     exercicio-N-<tema>/   <- uma pasta por exercício de fixação
 ```
 
-## Como ler os materiais (ferramentas)
+---
 
-- **PDF:** extrair texto com **PyMuPDF (`fitz`)** — o modelo **não lê PDF/imagem diretamente**. Extrair texto página a página para um arquivo temporário (UTF-8) e, se necessário, imagens com `page.get_images(full=True)` + `Pixmap` para PNG. Páginas podem ser renderizadas com `page.get_pixmap(dpi=150)`.
-- **ODP (LibreOffice Impress):** é um ZIP; ler `content.xml` e iterar `draw:page` (slides), extraindo `text:p` (textos) e as imagens de `Pictures/`.
-- **ZIP com HTML** (artigos antigos de algoritmos): extrair e converter com `html.parser`; links antigos podem estar mortos.
-- **Código que está em imagem** (screenshot de slide): usar **OCR** (`pytesseract` + Tesseract em `C:\Program Files\Tesseract-OCR\tesseract.exe`, com upscaling 3–6x).
-- **GIFs de execução** animam no preview de Markdown do VS Code — ótimos para incluir nos resumos.
-- Imagens extraídas vão para `resumos/img/` com **nomes descritivos** e são referenciadas com `![descricao](img/<arquivo>)`.
-- Traços devem ser **validados por simulação** (Python) antes de escrever no md.
+## 2. Fontes e ferramentas
 
-## Resumos (`resumos/`)
+- **Materiais:** `material-base/` por módulo; o plano de ensino fica na raiz. Não alterar os originais.
+- **Rubro-Negra:** a referência dos casos é a **Wikipedia em inglês, versão 15/10/2019 (oldid 921353757)**, salva em `material-base/3-Árvores/Red–black tree - Wikipedia.htm`. Os slides `08rb.pdf` só citam "4 casos" (Cormen) e omitem detalhes — **para RB, não usar os slides como base dos casos**.
+- **AVL:** `material-base/3-Árvores/Arvore AVL.pdf`; convenção dos exemplos: **`FB = Hd − He`** (altura direita menos esquerda), `nil = 0`, folha = 1, nó = `1 + max(He, Hd)`.
+- **Ferramentas:** PyMuPDF (`fitz`) para PDF; ODP é ZIP (`content.xml`); OCR com `pytesseract` + Tesseract (`C:\Program Files\Tesseract-OCR\tesseract.exe`, upscaling 3–6x); Pillow disponível. **Não há Graphviz nem Mermaid** no ambiente: as figuras são **SVG geradas por Python**. Para conferir visualmente, usar **Edge headless** (`msedge --headless=new --screenshot=...`); o Playwright pode dar timeout para `file://`.
+- **Imagens:** vão para `resumos/img/` (ou subpastas `avl/` e `rb/`) com nomes descritivos; nos `.md` de `resumos/` usar `img/...`; nos de `resumos/passo-a-passo/3-Árvores/` usar `../../img/...`.
 
-1. Criar um arquivo `<N>-<nome>.md` para cada material de `material-base/` ainda não resumido, com **prefixo numérico indicando a ordem de estudo** (ex.: `1-ICC2_12_Busca.md`, `2-Algoritmos de Ordenação 1.md`, `3-Algoritmos de Ordenação 2.md`, `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md`). Novos resumos entram no fim (próximo número livre), salvo pedido do usuário.
-2. Conteúdo em pt-BR, detalhado e fiel ao material (terminologia, algoritmos, complexidades, exemplos).
+---
+
+## 3. Resumos (`resumos/`)
+
+1. Um arquivo `<N>-<nome>.md` por material ainda não resumido, com prefixo numérico na ordem de estudo. Novos resumos entram no fim (próximo número livre), salvo pedido do usuário.
+2. Conteúdo em pt-BR, detalhado e fiel (terminologia, algoritmos, complexidades, exemplos).
 3. Incluir os algoritmos em blocos de código, mantendo a forma original dos slides; se o código estiver só em imagem, transcrever via OCR e/ou incluir a imagem.
 4. Ao fim de cada "conteúdo" (seção principal), adicionar `## Exercício para fixar` com a ideia e o caminho da pasta do código.
-5. Para cada exercício, criar a pasta `resumos/codigo/exercicio-N-<tema>/` e referenciá-la no resumo.
-6. Ao final da tarefa, informar quais materiais ainda não foram resumidos.
+5. Para cada exercício, criar `resumos/codigo/exercicio-N-<tema>/` e referenciá-la no resumo.
+6. Ao final, informar quais materiais ainda não foram resumidos.
 
-## Traços passo a passo (`resumos/passo-a-passo/`)
+---
 
-- Separados por módulo: `1-Algoritmos-de-Busca/` e `2-Algoritmos-de-Ordenação/`; um md por algoritmo, numerados.
-- **Só traço de execução (estilo debugar à mão), sem código**, com **pelo menos 2 exemplos** por algoritmo — usando os **valores dos exemplos do professor** quando existirem.
-- Formato estabelecido:
-  - No topo, bloco **"Fórmulas importantes"** **fora do traço** (fórmulas/regras de cada passo).
-  - Abaixo, os exemplos em blocos de código com o **estado do vetor a cada passo** (comparações, decisões, deslocamentos/trocas e inserções).
-- Convenções dos traços:
+## 4. Traços passo a passo (`resumos/passo-a-passo/`)
+
+- Separados por módulo; um `.md` por algoritmo, numerados.
+- **Só traço de execução (estilo debugar à mão), sem código**, com **pelo menos 2 exemplos** por algoritmo — usando os valores do professor quando existirem.
+- Formato:
+  - No topo, bloco **"Fórmulas importantes"** fora do traço.
+  - Abaixo, os exemplos com o **estado a cada passo** (comparações, decisões, deslocamentos/trocas, rotações).
+- Convenções dos traços de vetor:
   - `i`, `j` e números dentro de `V[...]` são **índices**; `c` e números depois do `=` são **valores**.
   - Mostrar a checagem `j >= h` (Shell Sort) sempre que o `j` muda.
   - Se valor e índice puderem se confundir, usar valores **×10** (didático) e anotar a convenção.
-  - O primeiro exemplo pode ser detalhado (derivação de subvetores etc.); os demais ficam compactos, no mesmo pique.
+  - O primeiro exemplo pode ser detalhado; os demais ficam compactos, no mesmo pique.
 
-## Exercícios (`resumos/codigo/`)
+### Arquivos de árvores (estado atual)
 
-- Uma pasta `exercicio-N-<tema>/` por exercício de fixação, referenciada no resumo correspondente.
-- Código só é escrito (ou ajustado) quando o usuário pedir; ao criar exemplos, preferir o estilo simples do usuário.
+- `3-Árvores/1-arvore-avl.md` — Exemplos 1–5; o **Exemplo 5** é o exemplo completo do professor (`7, 31, 14, 8, 13, 21; rem 14, 8; i23, 58, 24; i5, 8, 17, 22; rem 31, 24; em ordem`) em **figuras SVG**.
+- `3-Árvores/2-arvore-rubro-negra.md` — regras, inserção 1–5, remoção 1-rem…6-rem, casos simples, R1–R5, **exemplo consolidado (texto, sucessor)** e **exemplo do professor (35 figuras, predecessor)**.
+- `3-Árvores/2.1-arvore-rubro-negra.md` — **exercício completo** com a sequência do consolidado (`i25, i40, r25, r40, i77, i13, i30, i40, r30, r13, r77, i91, i34, i78, i97, i44, r34, r40, r97, r91, i90, i72, i68, i25, r90`), em **52 figuras** passo a passo, remoções com **predecessor**; cobre todos os casos; em ordem final `25, 44, 68, 72, 78`.
 
-## Git
+---
 
-- Repositório privado: **https://github.com/IsaacLusca/EDA-2-Resumos** (remote `origin`, branch `main`).
-- Fluxo: `git add .` -> `git commit -m "..."` -> `git push` — **somente quando o usuário pedir**.
-- `.gitignore` ignora binários compilados; executáveis de teste não devem ser versionados.
+## 5. AVL — convenções
 
-## Estado atual (out/2026)
+- **`FB = Hd − He`** (altura direita menos esquerda), conforme os exemplos do material.
+- Alturas: `nil = 0`, folha = 1, nó = `1 + max(He, Hd)`. (Em arestas: `nil = −1`, folha = 0; a diferença e o sinal não mudam.)
+- AVL exige **FB ∈ {−1, 0, +1}** em todo nó; **|FB| ≥ 2** desbalanceou.
+- Depois de inserir/remover, subir do nó alterado: o **primeiro** ancestral com |FB| ≥ 2 é o nó a corrigir.
+- **FB = +2** (direita pesada): filho direito com FB ≥ 0 → **simples à esquerda**; FB < 0 → **dupla** (direita no filho, esquerda no nó).
+- **FB = −2** (esquerda pesada): filho esquerdo com FB ≤ 0 → **simples à direita**; FB > 0 → **dupla** (esquerda no filho, direita no nó).
+- Na dupla, quem sobe é o **neto** (mediano dos três); na simples, o **filho**.
+- Inserção: uma rotação (simples ou dupla) no primeiro nó desbalanceado resolve. Remoção: pode precisar repetir em ancestrais.
+- Remoções do exemplo do professor: **predecessor** (maior da subárvore esquerda).
+- **Figuras:** círculo só com a chave; alturas das subárvores ao lado das linhas (esquerda/direita), perto do nó; acima **`Hd − He = FB`**; vermelho = desbalanceado, laranja = filho na direção do peso, verde = nova raiz local; pares antes/depois nas rotações. Imagens em `resumos/img/avl/avl-ex5-*`.
+- Resumo: `resumos/8-Arvore AVL.md`.
 
-- Resumos prontos:
-  - `1-ICC2_12_Busca.md` — completo (sequencial, binária, interpolação, árvores, hashing)
-  - `2-Algoritmos de Ordenação 1.md` — selection, insertion, bubble
-  - `3-Algoritmos de Ordenação 2.md` — shell, bucket, quick
-  - `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + seção MSD complementar)
-  - `8-Arvore AVL.md` — AVL (definição, FB, rotações, casos 1 e 2)
-  - `9-Árvore Vermelho e Preto.md` — rubro-negra (propriedades, rotações, inserção com casos 1–3, remoção resumida)
-  - `Prova 1.md` — questões da prova resolvidas (hashing com remoção; shell 16 simplificado)
-- Passo-a-passo: 5 arquivos de busca, 11 de ordenação e 2 de árvores (pasta `3-Árvores/`), **todos com bloco "Fórmulas importantes"** e traços validados por simulação.
-  - Hashing: inserção com colisão, string, **busca+remoção (lápide)**, busca mal-sucedida, **hash duplo**, **encadeamento** e **dinâmico/extensível**.
-  - Interpolação: exemplo de chave **fora do intervalo** (`x < V[inf]`).
-  - Busca em árvores: BST, fator AVL e **busca em árvore-B**.
-  - Heap: build, ordenação e **inserção (subir)**.
-  - Árvores AVL: rotação simples (casos espelhados) e dupla. Rubro-negra: inserção com casos 1, 2 e 3 (incluindo espelhados).
-- Exercícios 1–23 com pastas criadas; implementados pelo usuário até agora: `exercicio-2-busca-sequencial/`.
+---
+
+## 6. Rubro-Negra — convenções e casos
+
+### Regras (ordem do professor — decorar)
+
+1. Todo nó é **vermelho ou preto**.
+2. Toda folha **`nil` é preta**.
+3. A **raiz é preta**.
+4. **Vermelho não pode ter filho vermelho**.
+5. Todo caminho de um nó até as folhas tem o **mesmo nº de nós pretos**.
+
+> `nil` é o sentinela preto; **na prova, desenhe os `nil`**. O professor comentou que `null` é "ruim".
+
+### Inserção (Wikipedia, 5 casos)
+
+- **N = nó recém-inserido** (o `z`); ele entra **vermelho**.
+- **1:** N é a raiz → pinta de preto.
+- **2:** pai preto → nada.
+- **3:** tio vermelho → pai/tio pretos, avô vermelho, sobe para o avô.
+- **4:** tio preto e N é filho interno → rotação no pai → vira 5.
+- **5:** tio preto e N é filho externo → pai preto, avô vermelho, rotação no avô → termina.
+- Espelhados para pai à direita. A versão compacta do Cormen chama 3/4/5 de 1/2/3.
+
+### Remoção (Wikipedia, 6 casos + simples)
+
+- **M** = nó removido; **C** = filho que sobe; **N** = C na nova posição (muitas vezes `nil`, o "buraco"); **P** = pai; **S** = irmão; **SL/SR** = filhos de S.
+- **M vermelho** → nada.
+- **M preto + C vermelho** → repinta C de preto.
+- **M e C pretos** → casos:
+
+| Caso | Situação | Ação |
+|---|---|---|
+| **1-rem** | N é a nova raiz | termina |
+| **2-rem** | S vermelho | troca cores P/S + rotação em P (esquerda se N filho esquerdo; direita se direito); **vai para 4/5/6** (P fica vermelho, então o 3-rem não se aplica) |
+| **3-rem** | P, S e filhos de S pretos | S vira vermelho; o problema sobe para P e **recomeça no caso 1** com P |
+| **4-rem** | S e filhos pretos, P vermelho | troca cores S/P → termina |
+| **5-rem** | S preto, SL vermelho, SR preto (N filho esquerdo) | rotação à direita em S + troca cores de S com o novo pai (SL) → vira 6-rem |
+| **6-rem** | S preto, SR vermelho (N filho esquerdo) | rotação à esquerda em P + troca cores P/S + SR vira preto → termina |
+
+- **N filho direito:** casos 2/5/6 espelhados.
+- O **caso 3 é o único que repete** (sobe o problema); no máximo 3 rotações no total.
+- **Letras do professor:** só temos evidência de **A** (M preto com filho/sucessor vermelho) e **C** (o caso complexo, ex.: N é a raiz); **B não foi confirmado**. Na prova, o seguro é seguir a numeração **1-rem…6-rem** da Wikipedia.
+- **Convenção de remoção:** o exemplo consolidado (texto) em `2-` usa **sucessor**; o exemplo do professor e o `2.1` usam **predecessor**. Isso muda qual nó é removido fisicamente, **não** a definição dos casos.
+- **N na inserção** = nó inserido; **N na remoção** = substituto/deficit (C na nova posição; frequentemente `nil`); **M** = removido.
+
+### Exemplos e figuras
+
+- **Exemplo do professor** (`2-`, seção "Exemplo do professor — trace gráfico"): `i25, i40, r25, r40, i77, i13, i30, i42, r30, r77, i50, i22, i33, i48, i49, r13, r22, r42`; remoções com **predecessor**; 35 figuras `resumos/img/rb/rb-prof-*`.
+- **Exercício 2.1** (`2.1-arvore-rubro-negra.md`): sequência do consolidado; **predecessor**; 52 figuras `resumos/img/rb/rb-ex21-*`; todos os casos; em ordem final `25, 44, 68, 72, 78`.
+- **Estilo das figuras RB:** círculo com a chave; **vermelho/preto** = cor; **`nil`** = bolinha preta "nil"; **borda azul** = nó recém-inserido; **borda laranja** = nós do caso atual. Passo a passo: primeiro o nó entrando **vermelho**, depois **cada caso** aplicado (não mostrar só o estado final).
+- Resumo: `resumos/9-Árvore Vermelho e Preto.md` (§4.3 inserção, §5.1 remoção).
+
+---
+
+## 7. Figuras SVG — como gerar e validar
+
+- As figuras são **SVG** (texto, nítido, escala). O preview do VS Code renderiza; o GitHub também.
+- **Não editar SVG à mão**: se o traço mudar, regenerar a partir da simulação.
+- **Como foram geradas:** simulador Python (AVL/RB) produz os estados; um renderizador Python desenha círculos/arestas/cores; salva em `resumos/img/avl/` ou `resumos/img/rb/`; o `.md` referencia as imagens.
+- **Nomes:** `avl-ex5-XX-<passo>.svg`; `rb-prof-XX-<op>-<tag>.svg`; `rb-ex21-XX-<op>-<tag>.svg`.
+- **Validação:** conferir XML (`xml.etree.ElementTree`), referências do `.md` (todas existem) e renderizar algumas com **Edge headless** (`msedge --headless=new --screenshot=... "file:///..."`) para inspeção visual. O Playwright pode falhar com `file://` neste ambiente.
+- **Geradores:** os scripts usados ficaram em `C:\Users\lucas\AppData\Local\Temp\opencode\m3\` (não versionados). Para regenerar, recriar o simulador/renderizador seguindo as convenções acima; se o usuário quiser, versionar os scripts em `resumos/img/...` (adaptar caminhos absolutos).
+- **Tamanho:** as figuras têm `nil` (RB) e podem ficar largas; é normal. Mantê-las em uma figura por operação/caso, não em painel único.
+
+---
+
+## 8. Exercícios (`resumos/codigo/`)
+
+- Uma pasta `exercicio-N-<tema>/` por exercício, referenciada no resumo.
+- Código só é escrito/ajustado quando o usuário pedir; preferir o estilo simples do usuário.
+- Exercícios 1–23 com pastas criadas; implementado pelo usuário: `exercicio-2-busca-sequencial/`.
+
+---
+
+## 9. Git
+
+- Repositório privado: **https://github.com/IsaacLusca/EDA-2-Resumos** (`origin`, branch `main`).
+- Fluxo: `git add ...` -> `git commit -m "..."` -> `git push` — **somente quando o usuário pedir**.
+- Mensagens de commit curtas, em pt-BR sem acentos (estilo do repo), descrevendo o material.
+- `.gitignore` ignora **binários compilados** (`*.exe`, `*.o`, `*.obj`, `*.out`, `*.class`), arquivos de sistema (`Thumbs.db`, `.DS_Store`) e `.playwright-mcp/` (logs locais). **Nada importante está ignorado**: os `.cpp` dos exercícios, os materiais, os `.md` e os SVGs são versionados; os `.exe` são apenas build local.
+- Antes de commitar: `git status --short`, conferir referências de imagens, fences dos `.md`, e validar os traços.
+- Depois do push: conferir `git status` limpo e informar o hash.
+
+---
+
+## 10. Estado atual (nov/2026)
+
+- **Resumos:** `1-ICC2_12_Busca.md` (completo), `2-Algoritmos de Ordenação 1.md`, `3-Algoritmos de Ordenação 2.md`, `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + MSD complementar), `8-Arvore AVL.md`, `9-Árvore Vermelho e Preto.md`, `Prova 1.md`.
+- **Passo-a-passo:** 5 de busca, 11 de ordenação e 3 de árvores:
+  - `1-arvore-avl.md` — Exemplos 1–5; **23 SVGs** em `resumos/img/avl/` (`avl-ex5-*`).
+  - `2-arvore-rubro-negra.md` — tabela de inserção 1–5 e remoção 1-rem…6-rem; R1–R5; consolidado (texto, sucessor); exemplo do professor (35 SVGs `rb-prof-*`, predecessor).
+  - `2.1-arvore-rubro-negra.md` — exercício completo (52 SVGs `rb-ex21-*`, predecessor; em ordem `25, 44, 68, 72, 78`).
+- **Figuras:** 23 AVL + 35 RB (professor) + 52 RB (2.1) em SVG; além das PNG/GIF/JPG extraídas em `resumos/img/`.
+- **Exercícios:** 1–23 com pastas; implementado: `exercicio-2-busca-sequencial/`.
 - **Pendente de material:** Radix Sort MSD (o professor só forneceu LSD); Módulo 4 (Grafos) do plano de ensino.
+- **Opcional (não pedido):** aplicar o estilo SVG aos Exemplos 1–4 do AVL e aos R1–R5 do RB; versionar os geradores.
+
+---
+
+## 11. Fluxo desta conversa (decisões)
+
+1. O material começou pelos resumos e traços em texto; o foco da prova é o **traço à mão**.
+2. Para o RB, o professor passou a usar a **Wikipedia (oldid 921353757)**; os slides têm só 4 casos e omitem detalhes. A tabela de remoção foi refeita com os **6 casos** da Wikipedia.
+3. Foi criado um **exemplo consolidado** com todos os casos (inserção 1–5 e remoção 1-rem…6-rem, com espelhados), texto e validação por simulação.
+4. O usuário pediu para trocar o texto por **figuras SVG** com bolinhas, cores e números — primeiro no AVL, depois no RB.
+5. No AVL, o estilo final é: círculo só com a chave; alturas das subárvores nas arestas; `Hd − He = FB` acima; antes/depois nas rotações.
+6. No RB, o estilo final é: círculo com a chave; vermelho/preto; `nil` como bolinha preta; borda azul no nó inserido; laranja nos nós do caso; **passo a passo** (insere vermelho → cada caso; remoção → cada caso).
+7. O usuário pediu **predecessor** nas remoções do exemplo do professor e do 2.1; o consolidado em texto ficou com sucessor. A definição dos casos não muda.
+8. Foi feito o **2.1** (`2.1-arvore-rubro-negra.md`) com a sequência do consolidado, 52 figuras e todos os casos.
+9. Auditoria dos 6 casos contra a Wikipedia: corrigido o **caso 2 → 4/5/6** (não 3); explicitados o caso 3 (recomeça no 1), o caso 5 (troca S com o novo pai/SL) e o caso 6 (SR preto); removida a suposição da letra **B**.
+10. O usuário pediu um `AGENTS.md` completo e o commit/push.
+
+---
+
+## 12. Checklist para o próximo agente
+
+1. Ler este arquivo, a seção "Estado atual" e os arquivos que vai alterar.
+2. Consultar `material-base/` e a fonte correta (Wikipedia para RB; PDF para AVL).
+3. Simular o traço e conferir: AVL (FB/alturas), RB (5 regras após cada operação).
+4. Não inventar casos/letras; se algo não estiver confirmado, perguntar.
+5. Se for mexer em figuras, manter o estilo e regenerar a partir da simulação; conferir XML e referências.
+6. Não implementar código de exercício sem pedido.
+7. Não commitar/pushar sem pedido; quando pedido, seguir a seção 9.
+8. Atualizar "Estado atual" e "Fluxo desta conversa" ao terminar.
