@@ -28,6 +28,7 @@ material-base/            <- materiais originais (não modificar), por módulo:
   1-Algoritmos-de-Busca/
   2-Algoritmos-de-Ordenação/
   3-Árvores/              <- AVL, rubro-negra (PDF, ZIP, Wikipedia + figuras)
+  4-Grafos/               <- graphs.pdf (BFS, DFS, flood fill, SCC, topológica)
   Plano_de_Ensino...pdf
 resumos/
   <N>-<nome>.md           <- um resumo por material, prefixo na ordem de estudo
@@ -38,9 +39,16 @@ resumos/
       1-arvore-avl.md
       2-arvore-rubro-negra.md       <- consolidação (texto) + exemplo do professor (figuras)
       2.1-arvore-rubro-negra.md     <- exercício completo (todos os casos, figuras)
+    4-Grafos/
+      1-bfs.md
+      2-dfs.md
+      3-flood-fill.md
+      4-ordenacao-topologica.md
+      5-grafos-fortemente-conectados.md
   img/
     avl/                  <- SVGs do Exemplo 5 do AVL (avl-ex5-*)
     rb/                   <- SVGs do RB (rb-prof-*, rb-ex21-*)
+    grafos/               <- PNGs extraídas do graphs.pdf (grafos e grade do flood fill)
     *.png/.gif/.jpg       <- figuras extraídas dos materiais
   codigo/
     exercicio-N-<tema>/   <- uma pasta por exercício de fixação
@@ -53,8 +61,8 @@ resumos/
 - **Materiais:** `material-base/` por módulo; o plano de ensino fica na raiz. Não alterar os originais.
 - **Rubro-Negra:** a referência dos casos é a **Wikipedia em inglês, versão 15/10/2019 (oldid 921353757)**, salva em `material-base/3-Árvores/Red–black tree - Wikipedia.htm`. Os slides `08rb.pdf` só citam "4 casos" (Cormen) e omitem detalhes — **para RB, não usar os slides como base dos casos**.
 - **AVL:** `material-base/3-Árvores/Arvore AVL.pdf`; convenção dos exemplos: **`FB = Hd − He`** (altura direita menos esquerda), `nil = 0`, folha = 1, nó = `1 + max(He, Hd)`.
-- **Ferramentas:** PyMuPDF (`fitz`) para PDF; ODP é ZIP (`content.xml`); OCR com `pytesseract` + Tesseract (`C:\Program Files\Tesseract-OCR\tesseract.exe`, upscaling 3–6x); Pillow disponível. **Não há Graphviz nem Mermaid** no ambiente: as figuras são **SVG geradas por Python**. Para conferir visualmente, usar **Edge headless** (`msedge --headless=new --screenshot=...`); o Playwright pode dar timeout para `file://`.
-- **Imagens:** vão para `resumos/img/` (ou subpastas `avl/` e `rb/`) com nomes descritivos; nos `.md` de `resumos/` usar `img/...`; nos de `resumos/passo-a-passo/3-Árvores/` usar `../../img/...`.
+- **Ferramentas:** PyMuPDF (`pymupdf`; `fitz` ainda funciona, mas está depreciado) para PDF; ODP é ZIP (`content.xml`); OCR com `pytesseract` + Tesseract (`C:\Program Files\Tesseract-OCR\tesseract.exe`, upscaling 3–6x); Pillow disponível. **Não há Graphviz nem Mermaid** no ambiente: as figuras são **SVG geradas por Python**. Para conferir visualmente, usar **Edge headless** (`msedge --headless=new --screenshot=...`); o Playwright pode dar timeout para `file://`.
+- **Imagens:** vão para `resumos/img/` (ou subpastas `avl/`, `rb/` e `grafos/`) com nomes descritivos; nos `.md` de `resumos/` usar `img/...`; nos de `resumos/passo-a-passo/3-Árvores/` ou `4-Grafos/` usar `../../img/...`.
 
 ---
 
@@ -175,7 +183,7 @@ resumos/
 
 - Uma pasta `exercicio-N-<tema>/` por exercício, referenciada no resumo.
 - Código só é escrito/ajustado quando o usuário pedir; preferir o estilo simples do usuário.
-- Exercícios 1–23 com pastas criadas; implementado pelo usuário: `exercicio-2-busca-sequencial/`.
+- Exercícios 1–24 referenciados nos resumos; `exercicio-24-grafos/` criado com `README.md` (roteiro, sem código); implementado pelo usuário: `exercicio-2-busca-sequencial/`.
 
 ---
 
@@ -185,6 +193,7 @@ resumos/
 - Fluxo: `git add ...` -> `git commit -m "..."` -> `git push` — **somente quando o usuário pedir**.
 - Mensagens de commit curtas, em pt-BR sem acentos (estilo do repo), descrevendo o material.
 - `.gitignore` ignora **binários compilados** (`*.exe`, `*.o`, `*.obj`, `*.out`, `*.class`), arquivos de sistema (`Thumbs.db`, `.DS_Store`) e `.playwright-mcp/` (logs locais). **Nada importante está ignorado**: os `.cpp` dos exercícios, os materiais, os `.md` e os SVGs são versionados; os `.exe` são apenas build local.
+- **Vídeos:** o zip `material-base/4-Grafos/OneDrive_1_27-11-2026.zip` (~1,4 GB, 8 aulas de grafos) **não deve ser commitado** (acima do limite do GitHub); mantenha-o local. O `graphs.pdf` (~1,4 MB) é material normal e pode ser versionado.
 - Antes de commitar: `git status --short`, conferir referências de imagens, fences dos `.md`, e validar os traços.
 - Depois do push: conferir `git status` limpo e informar o hash.
 
@@ -192,14 +201,21 @@ resumos/
 
 ## 10. Estado atual (nov/2026)
 
-- **Resumos:** `1-ICC2_12_Busca.md` (completo), `2-Algoritmos de Ordenação 1.md`, `3-Algoritmos de Ordenação 2.md`, `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + MSD complementar), `8-Arvore AVL.md`, `9-Árvore Vermelho e Preto.md`, `Prova 1.md`.
-- **Passo-a-passo:** 5 de busca, 11 de ordenação e 3 de árvores:
+- **Resumos:** `1-ICC2_12_Busca.md` (completo), `2-Algoritmos de Ordenação 1.md`, `3-Algoritmos de Ordenação 2.md`, `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + MSD complementar), `8-Arvore AVL.md`, `9-Árvore Vermelho e Preto.md`, `10-Grafos.md` (BFS, DFS, flood fill, SCC e ordenação topológica), `Prova 1.md`.
+- **Passo-a-passo:** 5 de busca, 11 de ordenação, 3 de árvores e 5 de grafos:
   - `1-arvore-avl.md` — Exemplos 1–5; **23 SVGs** em `resumos/img/avl/` (`avl-ex5-*`).
   - `2-arvore-rubro-negra.md` — tabela de inserção 1–5 e remoção 1-rem…6-rem; R1–R5; consolidado (texto, sucessor); exemplo do professor (35 SVGs `rb-prof-*`, predecessor).
   - `2.1-arvore-rubro-negra.md` — exercício completo (52 SVGs `rb-ex21-*`, predecessor; em ordem `25, 44, 68, 72, 78`).
-- **Figuras:** 23 AVL + 35 RB (professor) + 52 RB (2.1) em SVG; além das PNG/GIF/JPG extraídas em `resumos/img/`.
-- **Exercícios:** 1–23 com pastas; implementado: `exercicio-2-busca-sequencial/`.
-- **Pendente de material:** Radix Sort MSD (o professor só forneceu LSD); Módulo 4 (Grafos) do plano de ensino.
+  - `4-Grafos/1-bfs.md` — BFS no grafo de 7 nós; exemplos a partir de 1 e 4; fila, camadas e árvore; cores e camadas do CLRS.
+  - `4-Grafos/2-dfs.md` — DFS no mesmo grafo; exemplos a partir de 1 e 2; "abre/fecha DFS-Visit", árvore e arestas não utilizadas; `d/f` opcional.
+  - `4-Grafos/3-flood-fill.md` — grade 7×5 do slide; BFS e DFS **construídos** (a aula não traça), com o problema do olho e a nota de terminologia.
+  - `4-Grafos/4-ordenacao-topologica.md` — DAG v1–v7 (sem `v4→v7`); indução, contadores e candidatos; duas ordens e ciclo como extras.
+  - `4-Grafos/5-grafos-fortemente-conectados.md` — Kosaraju no grafo a–h (do PDF, não da aula), teste de conectividade de 5 nós e construção de `G^R`.
+- **Figuras:** 23 AVL + 35 RB (professor) + 52 RB (2.1) em SVG; 9 PNGs em `resumos/img/grafos/` (`grafo-bfs-dfs`, `grafo-topologico`, `grafo-topologico-final`, `grafo-scc`, `grafo-scc-tempos`, `flood-fill-grade`, `flood-fill-grade-verde`, `bfs-camadas`, `grafo-13-componentes`); além das PNG/GIF/JPG extraídas em `resumos/img/`.
+- **Exercícios:** `exercicio-24-grafos/` criado com `README.md` (roteiro, sem código); implementado: `exercicio-2-busca-sequencial/`.
+- **Grafos:** `material-base/4-Grafos/graphs.pdf` disponível e resumido/traçado. **Bipartição (3.4)** e **Dijkstra (4.4)** existem no PDF, mas **não estão na lista da prova** e ficaram fora.
+- **Vídeos de grafos:** zip `OneDrive_1_27-11-2026.zip` (8 aulas, ~1,4 GB) **transcrito e analisado**. Achados: BFS (16:20–29:00) e DFS (03:57–13:10) resolvem o **mesmo grafo de 7 nós** dos traços; topológica resolve o **mesmo DAG v1–v7** (três versões: indução, contadores e candidatos; **sem `v4→v7`**); flood fill e componentes são **conceituais** (sem traço numérico); SCC/Kosaraju **não** foi dado (Aula 08 só cobre conectividade forte/grafo reverso; **Aula 07 ausente**).
+- **Pendente de material:** Radix Sort MSD (o professor só forneceu LSD); **Aula 07 de grafos** (provável SCC/Kosaraju) não está no zip.
 - **Opcional (não pedido):** aplicar o estilo SVG aos Exemplos 1–4 do AVL e aos R1–R5 do RB; versionar os geradores.
 
 ---
@@ -216,6 +232,9 @@ resumos/
 8. Foi feito o **2.1** (`2.1-arvore-rubro-negra.md`) com a sequência do consolidado, 52 figuras e todos os casos.
 9. Auditoria dos 6 casos contra a Wikipedia: corrigido o **caso 2 → 4/5/6** (não 3); explicitados o caso 3 (recomeça no 1), o caso 5 (troca S com o novo pai/SL) e o caso 6 (SR preto); removida a suposição da letra **B**.
 10. O usuário pediu um `AGENTS.md` completo e o commit/push.
+11. O repositório foi atualizado para o `origin/main` (`d593210`) e o novo `AGENTS.md` foi lido; as alterações locais antigas (fórmulas no `0-macetes.md`, que foi removido no remoto) foram descartadas.
+12. O usuário pediu o material de **grafos** da próxima prova (BFS, DFS, flood fill, SCC e ordenação topológica), filtrando AVL/RB. Foram criados `10-Grafos.md`, os 5 traços em `4-Grafos/`, 9 figuras em `img/grafos/` e o `exercicio-24-grafos/` (roteiro, sem código). Bipartição e Dijkstra ficaram fora por não estarem na lista.
+13. O usuário pediu para **transcrever os vídeos e localizar exemplos resolvidos**. As 8 aulas foram transcritas em paralelo (subagentes). BFS/DFS/topológica usam o **mesmo exemplo** dos traços; flood fill/componentes não têm traço; SCC não foi dado (Aula 07 ausente). Foram incorporados: legenda de cores, "abre/fecha DFS-Visit", "aresta não utilizada", as três versões da topológica (com a correção `v4→v5`), o teste de conectividade forte, a construção de `G^R`, a seção de componentes e a nota de que flood fill/componentes são conceituais.
 
 ---
 
