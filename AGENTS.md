@@ -40,6 +40,7 @@ resumos/
       1.1-arvore-avl.md             <- exercícios (3 sequências + gabarito com SVGs)
       2-arvore-rubro-negra.md       <- consolidação (texto) + exemplo do professor (figuras)
       2.1-arvore-rubro-negra.md     <- exercício completo (todos os casos, figuras)
+      2.2-arvore-rubro-negra.md     <- a sequência do 2.1 em 3 blocos de treino
     4-Grafos/
       1-bfs.md
       2-dfs.md
@@ -203,18 +204,19 @@ resumos/
 
 ## 10. Estado atual (nov/2026)
 
-- **Resumos:** `1-ICC2_12_Busca.md` (completo), `2-Algoritmos de Ordenação 1.md`, `3-Algoritmos de Ordenação 2.md`, `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + MSD complementar), `8-Arvore AVL.md`, `9-Árvore Vermelho e Preto.md`, `10-Grafos.md` (BFS, DFS, flood fill, SCC e ordenação topológica), `Prova 1.md`.
-- **Passo-a-passo:** 5 de busca, 11 de ordenação, 4 de árvores e 5 de grafos:
+- **Resumos:** `1-ICC2_12_Busca.md` (completo), `2-Algoritmos de Ordenação 1.md`, `3-Algoritmos de Ordenação 2.md`, `4-Heap Sort.md`, `5-Merge Sort.md`, `6-Counting Sort.md`, `7-Radix Sort.md` (LSD + MSD complementar), `8-Arvore AVL.md`, `9-Árvore Vermelho e Preto.md`, `10-Grafos.md` (BFS, DFS, flood fill, SCC e ordenação topológica), `Prova 1.md`, `Prova 2 - Grafos.md` (simulado com gabarito).
+- **Passo-a-passo:** 5 de busca, 11 de ordenação, 5 de árvores e 5 de grafos:
   - `1-arvore-avl.md` — Exemplos 1–5; **23 SVGs** em `resumos/img/avl/` (`avl-ex5-*`).
   - `1.1-arvore-avl.md` — **3 exercícios mistos** (inserções + remoções; simples, dupla, FB 0, propagação) com sequências, gabarito passo a passo e **67 SVGs** (`avl-ex11-*`).
   - `2-arvore-rubro-negra.md` — tabela de inserção 1–5 e remoção 1-rem…6-rem; R1–R5; consolidado (texto, sucessor); exemplo do professor (35 SVGs `rb-prof-*`, predecessor).
   - `2.1-arvore-rubro-negra.md` — exercício completo (52 SVGs `rb-ex21-*`, predecessor; em ordem `25, 44, 68, 72, 78`).
+  - `2.2-arvore-rubro-negra.md` — a mesma sequência do 2.1 em **3 blocos de treino**, com árvores iniciais limpas (`rb-ex22-inicial-2/3`, `rb-ex22-final`) e gabarito usando os 52 SVGs.
   - `4-Grafos/1-bfs.md` — BFS no grafo de 7 nós; exemplos a partir de 1 e 4; fila, camadas e árvore; cores e camadas do CLRS.
   - `4-Grafos/2-dfs.md` — DFS no mesmo grafo; exemplos a partir de 1 e 2; "abre/fecha DFS-Visit", árvore e arestas não utilizadas; `d/f` opcional.
   - `4-Grafos/3-flood-fill.md` — grade 7×5 do slide; BFS e DFS **construídos** (a aula não traça), com o problema do olho e a nota de terminologia.
   - `4-Grafos/4-ordenacao-topologica.md` — DAG v1–v7 (sem `v4→v7`); indução, contadores e candidatos; duas ordens e ciclo como extras.
   - `4-Grafos/5-grafos-fortemente-conectados.md` — Kosaraju no grafo a–h (do PDF, não da aula), teste de conectividade de 5 nós e construção de `G^R`.
-- **Figuras:** 90 AVL (23 do Exemplo 5 + 67 dos exercícios 1.1) + 35 RB (professor) + 52 RB (2.1) em SVG; 9 PNGs em `resumos/img/grafos/` (`grafo-bfs-dfs`, `grafo-topologico`, `grafo-topologico-final`, `grafo-scc`, `grafo-scc-tempos`, `flood-fill-grade`, `flood-fill-grade-verde`, `bfs-camadas`, `grafo-13-componentes`); além das PNG/GIF/JPG extraídas em `resumos/img/`.
+- **Figuras:** 90 AVL (23 do Exemplo 5 + 67 dos exercícios 1.1) + 90 RB (35 do professor + 52 do 2.1 + 3 do 2.2) em SVG; 9 PNGs em `resumos/img/grafos/` (`grafo-bfs-dfs`, `grafo-topologico`, `grafo-topologico-final`, `grafo-scc`, `grafo-scc-tempos`, `flood-fill-grade`, `flood-fill-grade-verde`, `bfs-camadas`, `grafo-13-componentes`); além das PNG/GIF/JPG extraídas em `resumos/img/`.
 - **Exercícios:** `exercicio-24-grafos/` criado com `README.md` (roteiro, sem código); implementado: `exercicio-2-busca-sequencial/`.
 - **Grafos:** `material-base/4-Grafos/graphs.pdf` disponível e resumido/traçado. **Bipartição (3.4)** e **Dijkstra (4.4)** existem no PDF, mas **não estão na lista da prova** e ficaram fora.
 - **Vídeos de grafos:** zip `OneDrive_1_27-11-2026.zip` (8 aulas, ~1,4 GB) **transcrito e analisado**. Achados: BFS (16:20–29:00) e DFS (03:57–13:10) resolvem o **mesmo grafo de 7 nós** dos traços; topológica resolve o **mesmo DAG v1–v7** (três versões: indução, contadores e candidatos; **sem `v4→v7`**); flood fill e componentes são **conceituais** (sem traço numérico); SCC/Kosaraju **não** foi dado (Aula 08 só cobre conectividade forte/grafo reverso; **Aula 07 ausente**).
@@ -239,6 +241,7 @@ resumos/
 12. O usuário pediu o material de **grafos** da próxima prova (BFS, DFS, flood fill, SCC e ordenação topológica), filtrando AVL/RB. Foram criados `10-Grafos.md`, os 5 traços em `4-Grafos/`, 9 figuras em `img/grafos/` e o `exercicio-24-grafos/` (roteiro, sem código). Bipartição e Dijkstra ficaram fora por não estarem na lista.
 13. O usuário pediu para **transcrever os vídeos e localizar exemplos resolvidos**. As 8 aulas foram transcritas em paralelo (subagentes). BFS/DFS/topológica usam o **mesmo exemplo** dos traços; flood fill/componentes não têm traço; SCC não foi dado (Aula 07 ausente). Foram incorporados: legenda de cores, "abre/fecha DFS-Visit", "aresta não utilizada", as três versões da topológica (com a correção `v4→v5`), o teste de conectividade forte, a construção de `G^R`, a seção de componentes e a nota de que flood fill/componentes são conceituais.
 14. O usuário pediu o **1.1 do AVL** com sequências **mistas** (inserções + remoções intercaladas). São 3 exercícios: (1) todas as rotações de inserção + remoções que pedem simples/dupla; (2) remoções de folha/1 filho/2 filhos com simples e dupla após a remoção; (3) raiz, propagação e dupla. O gabarito tem **67 SVGs** (`avl-ex11-*`) gerados por simulador/renderizador Python no estilo do Exemplo 5 (FB, He/Hd, cores).
+15. O usuário pediu o mesmo formato para **RB** e **grafos**. RB: `2.2` divide a sequência do `2.1` em **3 blocos** (com árvores iniciais limpas e os 52 SVGs existentes). Grafos: `Prova 2 - Grafos.md`, simulado com 5 questões de traço + 1 conceitual e gabarito (BFS, DFS, topológica, SCC e flood fill).
 
 ---
 

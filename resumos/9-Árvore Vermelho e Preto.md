@@ -228,6 +228,8 @@ Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` 
 ![Remoção — caso 6 (Wikipedia)](img/rb-wiki-delete-caso6.png)
 
 > **Traços prontos para a prova:** `passo-a-passo/3-Árvores/2-arvore-rubro-negra.md` — exemplo consolidado (inserção 1–5 + remoção: simples, 1-rem…6-rem), casos simples (M vermelho; M preto + C vermelho), R1/R2 (2-rem+4-rem espelhados e não espelhados), R3 (3-rem+6-rem) e R4/R5 (5-rem+6-rem não espelhados e espelhados), com as árvores redesenhadas a cada passo.
+>
+> **Treino em 3 blocos:** [`passo-a-passo/3-Árvores/2.2-arvore-rubro-negra.md`](passo-a-passo/3-Árvores/2.2-arvore-rubro-negra.md) — a mesma sequência dividida em 3 exercícios, com gabarito.
 
 > **Exemplo de rubro-negra (Wikipedia):**
 ![Exemplo de árvore rubro-negra (Wikipedia)](img/rb-wiki-exemplo.png)

@@ -40,6 +40,8 @@
 
 > **Resumo:** BFS, DFS e topológica têm exemplo do professor **igual ao nosso** (só mudou a notação). Flood fill e componentes são **conceituais** — os traços numéricos são construção nossa, marcados como tal. SCC/Kosaraju está no **PDF**, não em vídeo; a Aula 07 não veio no pacote.
 
+> **Simulado com gabarito:** [`Prova 2 - Grafos.md`](Prova%202%20-%20Grafos.md) — 5 questões de traço (BFS, DFS, topológica, SCC, flood fill) + 1 conceitual, no formato da prova.
+
 ---
 
 ## 1. Fundamentos
