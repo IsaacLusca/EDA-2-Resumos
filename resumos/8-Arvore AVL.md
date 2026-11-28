@@ -186,3 +186,5 @@ PASSO 2: rotação à ESQUERDA no 52 (61 vira a raiz):
 **Ideia:** insira em sequência `30, 20, 40, 10, 25, 5` em uma AVL e trace: a cada inserção, calcule o **FB de cada nó** (He e Hd), identifique o primeiro nó com |FB| > 1 e diga **qual caso** (1 ou 2) e **qual rotação** resolve. Depois (opcional) implemente no diretório abaixo e imprima a árvore + FBs a cada passo.
 
 **Onde escrever o código:** `resumos/codigo/exercicio-22-arvore-avl/`
+
+> **Mais exercícios:** o arquivo [`passo-a-passo/3-Árvores/1.1-arvore-avl.md`](passo-a-passo/3-Árvores/1.1-arvore-avl.md) tem 3 sequências (inserções, remoções e misto) com gabarito completo em SVGs.

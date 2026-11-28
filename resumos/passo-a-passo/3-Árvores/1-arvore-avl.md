@@ -1,5 +1,7 @@
 # Árvore AVL — passo a passo
 
+> **Exercícios:** para treinar inserções e remoções com gabarito, veja [`1.1-arvore-avl.md`](1.1-arvore-avl.md).
+
 **Como funciona:** insere como BST; subindo do nó inserido, calcula o **FB** dos nós; o primeiro com **|FB| > 1** é o desbalanceado; resolve com **rotação simples** (mesmo sinal) ou **dupla** (sinais trocados).
 
 **Fórmulas importantes:**
