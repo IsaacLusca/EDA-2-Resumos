@@ -178,11 +178,11 @@ RB-insert-fixup(T, z):
 | **4** | `P` vermelho e **`U` preto**, com `N` **interno** | **rotaciona `P`** (esquerda/direita) para `N` virar externo; cai no caso 5 | compacto 2 |
 | **5** | `N` **externo** (após o caso 4) | **rotaciona `G`** e troca as cores de `P` e `G` → termina | compacto 3 |
 
-> Na inserção, `N` é o **nó recém-inserido** (o `z`); na remoção, `N` é o **substituto** (o `C` na nova posição, muitas vezes o `nil`).
+> Na inserção, `N` é o **nó recém-inserido** (o `z`); na remoção, `N` é o **substituto** (o filho que sobe na nova posição, muitas vezes o `nil`).
 
-![Inserção — caso 3 da Wikipedia (tio vermelho)](img/rb-wiki-insert-caso3.png)
-![Inserção — caso 4 da Wikipedia (rotação no pai)](img/rb-wiki-insert-caso4.png)
-![Inserção — caso 5 da Wikipedia (rotação no avô)](img/rb-wiki-insert-caso5.png)
+![Inserção — caso 3 da Wikipedia (tio vermelho)](img/rb-caso1.png)
+![Inserção — caso 4 da Wikipedia (rotação no pai)](img/rb-caso2.png)
+![Inserção — caso 5 da Wikipedia (rotação no avô)](img/rb-caso3.png)
 
 > **Observações da página (traduzidas para a ordem do professor — na Wikipedia, raiz = 2 e folhas = 3):** as regras **1 e 2 valem sempre**; a **3** é corrigida quando `z` chega à raiz (caso 1) ou no fim (raiz pintada de preto); a **4** só é ameaçada ao **adicionar um nó vermelho, repintar ou rotacionar**; a **5** só é ameaçada ao **adicionar um nó preto, repintar ou rotacionar**. No código dela, o caso 3 é uma chamada **tail-recursive** (o único laço) — por isso o número de rotações é **constante**.
 
@@ -200,13 +200,35 @@ RB-insert-fixup(T, z):
 - No fim chama **`RB-delete-fixup`**, que muda cores e faz rotações — **mais complexo que a inserção**; a Wikipedia (versão do professor) detalha **6 casos** (**1-rem … 6-rem**), incluindo o trivial da raiz;
 - Também é **O(log n)**.
 
+## 5.0 Casos A, B e C (material do aluno/professor)
+
+![Casos A, B e C no quadro do professor](img/rb/rb-casos-abc-quadro.jpg)
+
+Antes dos casos 1…6, o professor separa a remoção em **três letras**:
+
+| Caso | Situação | Solução |
+|---|---|---|
+| **A** | o nó removido é **vermelho** | remove; **nada** precisa ser feito |
+| **B** | o nó removido é **preto** e o **filho que sobe** é **vermelho** | **repinta o filho de preto** (restaura a regra 5) |
+| **C** | o nó removido e o filho são **pretos** | há **déficit de preto**; aplica-se um dos **6 casos** abaixo (C1…C6) |
+
+> **Notação:** `N` = nó na nova posição (o “buraco”, muitas vezes `nil`); `P` = pai; `S` = irmão; `SL`/`SR` = filhos do irmão. É a notação do PDF do aluno (p. 20–23); o nó removido é o que leva **X**.
+>
+> **Nomes:** o PDF do aluno chama os sub-casos de **Caso 1…6**; aqui uso **C1…C6** para não confundir com a inserção 1–5. Na prova, **C5 = Caso 5**, **C6 = Caso 6** etc.
+
+> **Na prova:** numere o caso como o professor pede — **A, B ou C**; dentro de **C**, use **C1…C6** (a Wikipedia chama de 1-rem…6-rem). As letras **A e B** são os casos “simples”; a letra **C** é o caso complexo.
+>
+> **Cuidado com uma confusão comum:** o **C6 isolado é uma rotação simples em `P`**, não uma dupla. A “dupla” é a **sequência C5 → C6**: primeiro rotaciona `S`, depois rotaciona `P`. O material do aluno chama o conjunto de “rotação dupla”; o C6 sozinho é simples.
+>
+> **No exemplo do professor (2.1/2.2):** a remoção **troca a chave** do alvo com o predecessor (ou com o filho, se houver um só) até virar **folha**, marca **X** e classifica **A/B/C**. Por isso só aparecem **A** (folha vermelha) e **C** (folha preta). O **B** é teórico (nó removido preto + filho que sobe vermelho). Dentro de C, os passos usam **C1…C6**; a Wikipedia chama de 1-rem…6-rem.
+
 ## 5.1 Remoção na Wikipedia (versão do professor: 15/10/2019, oldid 921353757)
 
-Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` na nova posição; `P` = pai; `S` = irmão ("sibling"); `SL`/`SR` = filhos do irmão.
+Convenções: **nó removido** = o que sai; **filho que sobe** = o que toma o lugar; `N` = o filho na nova posição; `P` = pai; `S` = irmão ("sibling"); `SL`/`SR` = filhos do irmão.
 
-- **`M` vermelho** → basta substituí-lo pelo filho (`C`, preto) — nada viola;
-- **`M` preto e `C` vermelho** → **repinta `C` de preto** (restaura as regras 4 e 5);
-- **`M` e `C` pretos** → o caso complexo (`C` é folha): aplica-se:
+- **nó removido vermelho** → basta substituí-lo pelo filho que sobe (preto) — nada viola;
+- **nó removido preto e filho que sobe vermelho** → **repinta o filho de preto** (restaura as regras 4 e 5);
+- **nó removido e filho pretos** → o caso complexo (o filho é folha): aplica-se:
 
 | Caso (rem) | Situação | Ação |
 |---|---|---|
@@ -219,15 +241,18 @@ Convenções da página: `M` = nó a **remover**; `C` = filho de `M`; `N` = `C` 
 
 > (Para `N` como filho direito, tudo é **espelhado**.)
 
-> **Numeração:** **1-rem … 6-rem** é a da Wikipedia (para não confundir com os casos 1–5 da inserção). O professor usa **letras** na remoção; vimos **A** = M preto com filho/sucessor vermelho e **C** = o caso complexo (ex.: N é a raiz); **B** não foi confirmado. Na prova, o seguro é seguir a numeração da Wikipedia.
+> **Numeração:** **1-rem … 6-rem** é a da Wikipedia (para não confundir com os casos 1–5 da inserção). O professor usa **letras** na remoção: **A** = nó removido vermelho; **B** = nó removido preto com filho que sobe vermelho; **C** = nó removido e filho pretos (aí entram os casos 1…6). No quadro, os sub-casos aparecem como **C1…C6**, sem o sufixo “-rem”. O material do aluno confirma as três letras.
 
+> **Caso 1-rem:** é o caso trivial — `N` é a nova raiz e o ajuste termina. A figura abaixo é só para deixar isso explícito; não há irmão nem rotação.
+
+![Remoção — caso 1 (Wikipedia): N é a nova raiz](img/rb-wiki-delete-caso1.svg)
 ![Remoção — caso 2 (Wikipedia)](img/rb-wiki-delete-caso2.png)
 ![Remoção — caso 3 (Wikipedia)](img/rb-wiki-delete-caso3.png)
 ![Remoção — caso 4 (Wikipedia)](img/rb-wiki-delete-caso4.png)
 ![Remoção — caso 5 (Wikipedia)](img/rb-wiki-delete-caso5.png)
 ![Remoção — caso 6 (Wikipedia)](img/rb-wiki-delete-caso6.png)
 
-> **Traços prontos para a prova:** `passo-a-passo/3-Árvores/2-arvore-rubro-negra.md` — exemplo consolidado (inserção 1–5 + remoção: simples, 1-rem…6-rem), casos simples (M vermelho; M preto + C vermelho), R1/R2 (2-rem+4-rem espelhados e não espelhados), R3 (3-rem+6-rem) e R4/R5 (5-rem+6-rem não espelhados e espelhados), com as árvores redesenhadas a cada passo.
+> **Traços prontos para a prova:** `passo-a-passo/3-Árvores/2.1-arvore-rubro-negra.md` — exercício completo no **estilo do quadro**: troca do alvo até folha, **X** no removido, **A/B/C** e, dentro de C, **C1…C6**; 52 figuras com etiquetas `N/P/G/U` (inserção) e `N/P/S/SL/SR` (remoção). O `2.2` divide a mesma sequência em **3 blocos**. O `2-` tem a teoria (R1–R5 em texto) e o **exemplo gráfico do professor** (35 figuras) no mesmo estilo.
 >
 > **Treino em 3 blocos:** [`passo-a-passo/3-Árvores/2.2-arvore-rubro-negra.md`](passo-a-passo/3-Árvores/2.2-arvore-rubro-negra.md) — a mesma sequência dividida em 3 exercícios, com gabarito.
 

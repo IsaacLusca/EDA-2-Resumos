@@ -1,14 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="402" height="323" viewBox="0 0 402 323">
-<rect x="0" y="0" width="402" height="323" fill="#ffffff"/>
-<rect x="1" y="1" width="400" height="321" rx="10" fill="none" stroke="#e0e0e0"/>
-<text x="45" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#222">r25 — remove</text>
-<text x="45" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555">remove 25; N = 40 — M preto + C vermelho</text>
-<line x1="196" y1="161" x2="81" y2="237" stroke="#aaa" stroke-width="1.8"/>
-<line x1="196" y1="161" x2="311" y2="237" stroke="#aaa" stroke-width="1.8"/>
-<circle cx="81" cy="247" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
-<text x="81" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
-<circle cx="196" cy="135" r="26" fill="#e53935" stroke="#1565c0" stroke-width="3.5"/>
-<text x="196" y="141" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">40</text>
-<circle cx="311" cy="247" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
-<text x="311" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="410" viewBox="0 0 580 410">
+<rect x="0" y="0" width="580" height="410" fill="#ffffff"/>
+<rect x="1" y="1" width="578" height="408" rx="10" fill="none" stroke="#e0e0e0"/>
+<text x="45" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#222">r25 — troca (Caso A)</text>
+<text x="45" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555">25 ↔ 40: 40 sobe preto, 25 desce vermelho → Caso A</text>
+<line x1="165" y1="120" x2="70" y2="225" stroke="#aaa" stroke-width="1.8"/>
+<line x1="165" y1="120" x2="355" y2="225" stroke="#aaa" stroke-width="1.8"/>
+<line x1="355" y1="225" x2="260" y2="330" stroke="#aaa" stroke-width="1.8"/>
+<line x1="355" y1="225" x2="450" y2="330" stroke="#aaa" stroke-width="1.8"/>
+<circle cx="70" cy="225" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="70" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<circle cx="165" cy="120" r="26" fill="#212121" stroke="green" stroke-width="3.5"/>
+<text x="165" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">40</text>
+<circle cx="260" cy="330" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="260" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<circle cx="355" cy="225" r="26" fill="#e53935" stroke="red" stroke-width="3.5"/>
+<text x="355" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">25</text>
+<circle cx="450" cy="330" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<line x1="325" y1="195" x2="385" y2="255" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<line x1="325" y1="255" x2="385" y2="195" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<line x1="325" y1="195" x2="385" y2="255" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
+<line x1="325" y1="255" x2="385" y2="195" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
+<rect x="506.0" y="12" width="60.0" height="22" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="536.0" y="27" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b5e20" text-anchor="middle">CASO A</text>
 </svg>
