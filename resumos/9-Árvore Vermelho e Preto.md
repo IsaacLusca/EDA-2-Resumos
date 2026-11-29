@@ -178,6 +178,8 @@ RB-insert-fixup(T, z):
 | **4** | `P` vermelho e **`U` preto**, com `N` **interno** | **rotaciona `P`** (esquerda/direita) para `N` virar externo; cai no caso 5 | compacto 2 |
 | **5** | `N` **externo** (após o caso 4) | **rotaciona `G`** e troca as cores de `P` e `G` → termina | compacto 3 |
 
+> **Caso 4 → 5 (importante):** depois da rotação do caso 4, o nó que subiu passa a ser `P` e o antigo pai passa a ser `N` (é o `z = p` do CLRS). O caso 5 é aplicado nessa nova configuração. Ex.: no `i30`, depois do caso 4, `N=13`, `P=30`, `G=77`.
+>
 > Na inserção, `N` é o **nó recém-inserido** (o `z`); na remoção, `N` é o **substituto** (o filho que sobe na nova posição, muitas vezes o `nil`).
 
 ![Inserção — caso 3 da Wikipedia (tio vermelho)](img/rb-caso1.png)
@@ -252,7 +254,7 @@ Convenções: **nó removido** = o que sai; **filho que sobe** = o que toma o lu
 ![Remoção — caso 5 (Wikipedia)](img/rb-wiki-delete-caso5.png)
 ![Remoção — caso 6 (Wikipedia)](img/rb-wiki-delete-caso6.png)
 
-> **Traços prontos para a prova:** `passo-a-passo/3-Árvores/2.1-arvore-rubro-negra.md` — exercício completo no **estilo do quadro**: troca do alvo até folha, **X** no removido, **A/B/C** e, dentro de C, **C1…C6**; 52 figuras com etiquetas `N/P/G/U` (inserção) e `N/P/S/SL/SR` (remoção). O `2.2` divide a mesma sequência em **3 blocos**. O `2-` tem a teoria (R1–R5 em texto) e o **exemplo gráfico do professor** (35 figuras) no mesmo estilo.
+> **Traços prontos para a prova:** `passo-a-passo/3-Árvores/2.1-arvore-rubro-negra.md` — exercício completo no **estilo do quadro**: troca do alvo até folha, **X** no removido, **A/B/C** e, dentro de C, **C1…C6**; 52 figuras com etiquetas `N/P/G/U` (inserção) e `N/P/S/SL/SR` (remoção). O `2.2` divide a mesma sequência em **3 blocos**. O `2-` tem a teoria (R1–R5 em texto) e o **exemplo gráfico do professor** (35 figuras) no mesmo estilo. O [`2.3`](passo-a-passo/3-Árvores/2.3-arvore-rubro-negra.md) traz esse exemplo do professor como passo a passo standalone, com as explicações “Por quê?”. O [`2.4`](passo-a-passo/3-Árvores/2.4-padroes-rubro-negra.md) mostra os **padrões antes/depois** de todos os casos, sem sequência.
 >
 > **Treino em 3 blocos:** [`passo-a-passo/3-Árvores/2.2-arvore-rubro-negra.md`](passo-a-passo/3-Árvores/2.2-arvore-rubro-negra.md) — a mesma sequência dividida em 3 exercícios, com gabarito.
 

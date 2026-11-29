@@ -2,7 +2,7 @@
 <rect x="0" y="0" width="1530" height="620" fill="#ffffff"/>
 <rect x="1" y="1" width="1528" height="618" rx="10" fill="none" stroke="#e0e0e0"/>
 <text x="45" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#222">i49 — Caso 4</text>
-<text x="45" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555">Caso 4 (interno): rotação à esquerda no pai 48</text>
+<text x="45" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555">Caso 4 (interno): rotação no pai 48; agora N = 48 e P = 49</text>
 <line x1="735" y1="120" x2="355" y2="225" stroke="#aaa" stroke-width="1.8"/>
 <line x1="355" y1="225" x2="165" y2="330" stroke="#aaa" stroke-width="1.8"/>
 <line x1="165" y1="330" x2="70" y2="435" stroke="#aaa" stroke-width="1.8"/>
@@ -47,10 +47,10 @@
 <text x="1305" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">50</text>
 <circle cx="1400" cy="330" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
 <text x="1400" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
-<rect x="1135.0" y="291.0" width="26" height="18" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.6"/>
-<text x="1148" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2e7d32" text-anchor="middle">N</text>
-<rect x="879.0" y="396.0" width="26" height="18" rx="5" fill="#ffffff" stroke="#1565c0" stroke-width="1.6"/>
-<text x="892" y="409" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1565c0" text-anchor="middle">P</text>
+<rect x="945.0" y="396.0" width="26" height="18" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="958" y="409" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2e7d32" text-anchor="middle">N</text>
+<rect x="1069.0" y="291.0" width="26" height="18" rx="5" fill="#ffffff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1082" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1565c0" text-anchor="middle">P</text>
 <rect x="1292.0" y="170.0" width="26" height="18" rx="5" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.6"/>
 <text x="1305" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6a1b9a" text-anchor="middle">G</text>
 <rect x="1407.0" y="307.0" width="26" height="18" rx="5" fill="#ffffff" stroke="#ef6c00" stroke-width="1.6"/>

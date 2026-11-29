@@ -40,7 +40,9 @@
 
 > **Resumo:** BFS, DFS e topológica têm exemplo do professor **igual ao nosso** (só mudou a notação). Flood fill e componentes são **conceituais** — os traços numéricos são construção nossa, marcados como tal. SCC/Kosaraju está no **PDF**, não em vídeo; a Aula 07 não veio no pacote.
 
-> **Simulado com gabarito:** [`Prova 2 - Grafos.md`](Prova%202%20-%20Grafos.md) — 5 questões de traço (BFS, DFS, topológica, SCC, flood fill) + 1 conceitual, no formato da prova.
+> **Simulado com gabarito:** [`passo-a-passo/4-Grafos/6-simulado-grafos.md`](passo-a-passo/4-Grafos/6-simulado-grafos.md) — 5 questões de traço (BFS, DFS, topológica, SCC, flood fill) + 1 conceitual, no formato da prova.
+>
+> **Versão enxuta:** [`passo-a-passo/4-Grafos/6.1-grafos-enxuto.md`](passo-a-passo/4-Grafos/6.1-grafos-enxuto.md) — receita + traço mínimo de cada algoritmo.
 
 ---
 
@@ -307,7 +309,7 @@ nova raiz 3: entra 3 (d=11); 3 -> 7 (árvore); entra 7 (d=12);
 - **Hierarquia:** `1` é raiz; `4` é filho de `1`; `5` e `2` são filhos de `4`; `6` é filho de `2`; a segunda árvore tem raiz `3` e filho `7`.
 - **DFS não dá menor caminho:** até `5`, a árvore dá `1-4-5` (2 arestas), mas existe `1-5` (1 aresta).
 
-O traço completo (com a segunda execução começando em 2) está em [`passo-a-passo/4-Grafos/2-dfs.md`](passo-a-passo/4-Grafos/2-dfs.md).
+O traço completo, no grafo da aula e no exemplo do quadro, está em [`passo-a-passo/4-Grafos/2-dfs.md`](passo-a-passo/4-Grafos/2-dfs.md).
 
 ### Complexidade
 
@@ -534,7 +536,7 @@ h → f
 - `{a}` e `{d,f,g,h}` são **fontes** (ninguém entra).
 - `{b,e}` é **sorvedouro** (ninguém sai).
 
-O traço completo, com a segunda DFS passo a passo e um segundo exemplo, está em [`passo-a-passo/4-Grafos/5-grafos-fortemente-conectados.md`](passo-a-passo/4-Grafos/5-grafos-fortemente-conectados.md).
+O traço completo, com as duas DFS passo a passo, está em [`passo-a-passo/4-Grafos/5-grafos-fortemente-conectados.md`](passo-a-passo/4-Grafos/5-grafos-fortemente-conectados.md).
 
 ### Como cai na prova
 
@@ -642,7 +644,7 @@ remove v7 -> ordem=[v1,v2,v3,v4,v5,v6,v7]
 
 **Outra ordem válida (variação nossa, não é da aula):** começando por `v2`, obtemos `v2, v1, v3, v4, v5, v6, v7`. As duas respeitam todas as arestas; a ordem não é única.
 
-O traço completo, com as duas ordens, está em [`passo-a-passo/4-Grafos/4-ordenacao-topologica.md`](passo-a-passo/4-Grafos/4-ordenacao-topologica.md).
+O traço completo, com a ordem e a detecção de ciclo, está em [`passo-a-passo/4-Grafos/4-ordenacao-topologica.md`](passo-a-passo/4-Grafos/4-ordenacao-topologica.md).
 
 ### Como cai na prova
 

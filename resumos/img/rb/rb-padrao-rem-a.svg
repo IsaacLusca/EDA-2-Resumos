@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="742" height="351" viewBox="0 0 742 351">
+<rect x="0" y="0" width="742" height="351" fill="#ffffff"/>
+<rect x="1" y="1" width="740" height="349" rx="10" fill="none" stroke="#e0e0e0"/>
+<text x="30" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#222">Remoção — Caso A (nó removido vermelho)</text>
+<text x="30" y="85" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">ANTES</text>
+<line x1="266" y1="105" x2="142" y2="183" stroke="#aaa" stroke-width="1.7"/>
+<line x1="142" y1="183" x2="80" y2="261" stroke="#aaa" stroke-width="1.7"/>
+<line x1="142" y1="183" x2="204" y2="261" stroke="#aaa" stroke-width="1.7"/>
+<line x1="266" y1="105" x2="328" y2="183" stroke="#aaa" stroke-width="1.7"/>
+<circle cx="80" cy="261" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="80" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<circle cx="142" cy="183" r="25" fill="#e53935" stroke="#333" stroke-width="1.5"/>
+<text x="142" y="189" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">20</text>
+<circle cx="204" cy="261" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="204" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<circle cx="266" cy="105" r="25" fill="#212121" stroke="#333" stroke-width="1.5"/>
+<text x="266" y="111" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">30</text>
+<circle cx="328" cy="183" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="328" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<line x1="113" y1="154" x2="171" y2="212" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<line x1="113" y1="212" x2="171" y2="154" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<line x1="113" y1="154" x2="171" y2="212" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
+<line x1="113" y1="212" x2="171" y2="154" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
+<text x="458" y="85" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#555">DEPOIS</text>
+<line x1="570" y1="105" x2="508" y2="183" stroke="#aaa" stroke-width="1.7"/>
+<line x1="570" y1="105" x2="632" y2="183" stroke="#aaa" stroke-width="1.7"/>
+<circle cx="508" cy="183" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="508" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<circle cx="570" cy="105" r="25" fill="#212121" stroke="#333" stroke-width="1.5"/>
+<text x="570" y="111" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">30</text>
+<circle cx="632" cy="183" r="10" fill="#212121" stroke="#000" stroke-width="1.5"/>
+<text x="632" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" fill="#fff" text-anchor="middle">nil</text>
+<rect x="668.0" y="12" width="60.0" height="22" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="698.0" y="27" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b5e20" text-anchor="middle">CASO A</text>
+</svg>

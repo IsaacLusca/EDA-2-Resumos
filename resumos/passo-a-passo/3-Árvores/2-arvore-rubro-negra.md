@@ -16,7 +16,7 @@
 | **1** | `N` é a raiz | pinta `N` de **preto** |
 | **2** | pai `P` é preto | nada |
 | **3** | tio `U` vermelho | `P` e `U` pretos, avô `G` vermelho; sobe `N = G` e repete |
-| **4** | tio preto e `N` é filho **interno** | rotação no pai; vira o caso 5 |
+| **4** | tio preto e `N` é filho **interno** | rotação no pai; **depois da rotação, `N` passa a ser o antigo pai e `P` o nó que subiu**; vira o caso 5 |
 | **5** | tio preto e `N` é filho **externo** | `P` preto, `G` vermelho, rotação no avô; termina |
 
 > Pai de `N` à direita: casos **3/4/5 espelhados**.
@@ -544,6 +544,8 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 ## Exemplo do professor — trace gráfico: `i25, i40, r25, r40, i77, i13, i30, i42, r30, r77, i50, i22, i33, i48, i49, r13, r22, r42`
 
+> **Versão standalone:** o mesmo exemplo, com as explicações “Por quê?”, está no [`2.3-arvore-rubro-negra.md`](2.3-arvore-rubro-negra.md). Os **padrões antes/depois** de cada caso estão no [`2.4-padroes-rubro-negra.md`](2.4-padroes-rubro-negra.md).
+
 > **Como ler:** cada operação mostra o estado **passo a passo**: primeiro o nó entrando **vermelho**; depois cada caso aplicado. Círculo = chave; **vermelho/preto** = cor; **`nil`** = folha preta; **borda azul** = nó recém-inserido; **borda verde** = nó que subiu na troca; **borda laranja** = nós do caso atual; **X vermelho** = nó removido.
 >
 > **Etiquetas:** inserção `N`/`P`/`G`/`U`; remoção `N` (déficit/nil), `P`/`S`/`SL`/`SR`.
@@ -554,7 +556,7 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 25 (vermelho) — raiz**
 
-> **Por quê?** N = 25 vermelho e é a raiz → Caso 1.
+> **Por quê?** 25 entra vermelho e é a raiz → Caso 1: pinta de preto.
 
 ![i25 — insere](../../img/rb/rb-prof-01-i25-insere.svg)
 
@@ -568,7 +570,7 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 40 (vermelho) — Caso 2: pai 25 preto (nada)**
 
-> **Por quê?** N = 40 vermelho, pai 25 preto → Caso 2: nada a fazer.
+> **Por quê?** 40 entra vermelho, mas o pai (25) é preto → Caso 2: nada a fazer.
 
 ![i40 — insere](../../img/rb/rb-prof-03-i40-insere.svg)
 
@@ -576,13 +578,13 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **25 ↔ 40: 40 sobe preto, 25 desce vermelho → Caso A**
 
-> **Por quê?** O nó removido troca de lugar e desce vermelho; é uma folha vermelha → Caso A: nada a fazer.
+> **Por quê?** 25 troca de lugar e desce vermelho; é uma folha vermelha → Caso A: nada a fazer.
 
 ![r25 — troca (Caso A)](../../img/rb/rb-prof-04-r25-remove.svg)
 
 **Caso A: 25 removido; 40 (preto) é a raiz**
 
-> **Por quê?** Caso A: o nó removido era vermelho; a árvore continua válida.
+> **Por quê?** Caso A: o 25 saiu; a árvore continua válida.
 
 ![r25 — fim (Caso A)](../../img/rb/rb-prof-05-r25-fim.svg)
 
@@ -590,7 +592,7 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **remove 40 (preto, folha); o filho que sobe é nil (preto) → Caso C; N = nil é a nova raiz**
 
-> **Por quê?** O nó removido é uma folha preta; N = nil vira a raiz → C1: termina.
+> **Por quê?** 40 é uma folha preta; o buraco N = nil vira a raiz → C1: termina.
 
 ![r40 — remove (Caso C)](../../img/rb/rb-prof-06-r40-remove.svg)
 
@@ -598,7 +600,7 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 77 (vermelho) — raiz**
 
-> **Por quê?** N = 77 vermelho e é a raiz → Caso 1.
+> **Por quê?** 77 entra vermelho e é a raiz → Caso 1: pinta de preto.
 
 ![i77 — insere](../../img/rb/rb-prof-07-i77-insere.svg)
 
@@ -612,7 +614,7 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 13 (vermelho) — Caso 2: pai 77 preto (nada)**
 
-> **Por quê?** N = 13 vermelho, pai 77 preto → Caso 2: nada a fazer.
+> **Por quê?** 13 entra vermelho, mas o pai (77) é preto → Caso 2: nada a fazer.
 
 ![i13 — insere](../../img/rb/rb-prof-09-i13-insere.svg)
 
@@ -620,39 +622,39 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 30 (vermelho); pai 13 vermelho, avô 77, tio nil**
 
-> **Por quê?** N = 30 vermelho, pai 13 vermelho, avô 77 preto, tio nil preto; N é filho interno → cai no Caso 4.
+> **Por quê?** 30 entra vermelho. O pai (13) é vermelho e o tio (nil) é preto. O 30 é filho interno → Caso 4.
 
 ![i30 — insere](../../img/rb/rb-prof-10-i30-insere.svg)
 
-**Caso 4 (interno): rotação à esquerda no pai 13**
+**Caso 4 (interno): rotação no pai 13; agora N = 13 e P = 30**
 
-> **Por quê?** N = 30 vermelho, pai 13 vermelho, tio nil preto; N é filho interno → Caso 4: rotação no pai; N sobe e o pai desce.
+> **Por quê?** Antes da rotação: N = 30 (vermelho), P = 13 (vermelho) e tio nil (preto); 30 é filho interno → Caso 4: rotaciona no pai 13. Depois da rotação, os papéis viram: N = 13 e P = 30.
 
-![i30 — Caso 4](../../img/rb/rb-prof-11-i30-caso4.svg)
+![i30 — Caso 4](../../img/rb/rb-prof-11-i30-caso4-np.svg)
 
-**Caso 5 (externo): P 13 preto, G 77 vermelho, rotação à direita no avô 77**
+**Caso 5 (externo): P 30 preto, G 77 vermelho, rotação à direita no avô 77**
 
-> **Por quê?** Depois do Caso 4, N = 30 ficou vermelho e o novo pai (77) também; N é filho externo → Caso 5: pai preto, avô vermelho, rotação no avô. (Na figura, P e G são os nós do caso anterior.)
+> **Por quê?** Depois do Caso 4, o 30 subiu e o 13 desceu. Agora o vermelho-vermelho é entre o N=13 (vermelho) e o P=30 (vermelho); o G=77 é preto. O 13 é filho externo → Caso 5: P=30 fica preto, G=77 fica vermelho e a rotação à direita no avô deixa o 30 na raiz.
 
-![i30 — Caso 5](../../img/rb/rb-prof-12-i30-caso5.svg)
+![i30 — Caso 5](../../img/rb/rb-prof-12-i30-caso5-np.svg)
 
 ### Passo 8 — `i42`
 
 **insere 42 (vermelho); pai 77 vermelho, avô 30, tio 13 vermelho**
 
-> **Por quê?** N = 42 vermelho, pai 77 vermelho, avô 30 preto, tio 13 vermelho → cai no Caso 3.
+> **Por quê?** 42 entra vermelho. O pai (77) é vermelho e o tio (13) também é vermelho → Caso 3.
 
 ![i42 — insere](../../img/rb/rb-prof-13-i42-insere.svg)
 
 **Caso 3e: tio 13 vermelho → P/U pretos, G vermelho; N sobe para 30**
 
-> **Por quê?** N = 42 vermelho, pai 77 vermelho, tio 13 vermelho → Caso 3: pai e tio pretos, avô 30 vermelho; N sobe para 30.
+> **Por quê?** O pai (77) e o tio (13) são vermelhos → Caso 3: os dois ficam pretos, o avô (30) fica vermelho e o 42 sobe para o avô.
 
 ![i42 — Caso 3e](../../img/rb/rb-prof-14-i42-caso3e.svg)
 
 **Caso 1: raiz 30 preta**
 
-> **Por quê?** O N subiu para 30, que é a raiz e está vermelho → Caso 1: pinta de preto.
+> **Por quê?** O 30 subiu para a raiz e está vermelho → Caso 1: pinta de preto.
 
 ![i42 — Caso 1](../../img/rb/rb-prof-15-i42-caso1.svg)
 
@@ -660,19 +662,19 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **30 troca com o predecessor 13: 13 sobe, 30 desce preto → Caso C**
 
-> **Por quê?** O nó removido é uma folha preta; sobra N = nil preto → Caso C.
+> **Por quê?** 30 é uma folha preta; sobra um buraco N = nil preto → Caso C.
 
 ![r30 — troca (Caso C)](../../img/rb/rb-prof-16-r30-remove.svg)
 
 **CASO C5:** N = nil, P = 13, S = 77, SL = 42 vermelho → rotação à direita em S
 
-> **Por quê?** Depois do Caso 4, N = nil ficou vermelho e o novo pai (?) também; N é filho externo → Caso 5: pai preto, avô vermelho, rotação no avô. (Na figura, P e G são os nós do caso anterior.)
+> **Por quê?** O irmão (S = 77) é preto e o filho esquerdo dele (SL = 42) é vermelho → C5: rotaciona no irmão; depois cai no C6.
 
 ![r30 — C5](../../img/rb/rb-prof-17-r30-caso5.svg)
 
 **CASO C6:** rotação à esquerda em P; S = 42 assume a cor de P; SR = 77 preto
 
-> **Por quê?** N = nil, P = 13, S = 42 preto, SR = 77 vermelho → C6: rotação à esquerda em P; termina.
+> **Por quê?** Depois do C5, o irmão (S = 42) é preto e o filho direito dele (SR = 77) é vermelho → C6: rotaciona no pai; termina.
 
 ![r30 — C6](../../img/rb/rb-prof-18-r30-caso6.svg)
 
@@ -680,13 +682,13 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **remove 77 (preto, folha); o filho que sobe é nil (preto) → Caso C**
 
-> **Por quê?** O nó removido é uma folha preta; sobra N = nil preto → Caso C.
+> **Por quê?** 77 é uma folha preta; sobra um buraco N = nil preto → Caso C.
 
 ![r77 — remove (Caso C)](../../img/rb/rb-prof-19-r77-remove.svg)
 
 **CASO C3e:** N = 42 (raiz); o antigo S (13) fica vermelho; termina
 
-> **Por quê?** N = 42 é a raiz; o antigo S ficou vermelho; termina.
+> **Por quê?** O antigo pai e o irmão eram pretos → C3e: o irmão fica vermelho; o problema sobe para a raiz e termina.
 
 ![r77 — C3e](../../img/rb/rb-prof-20-r77-caso3e.svg)
 
@@ -694,7 +696,7 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 50 (vermelho) — Caso 2: pai 42 preto (nada)**
 
-> **Por quê?** N = 50 vermelho, pai 42 preto → Caso 2: nada a fazer.
+> **Por quê?** 50 entra vermelho, mas o pai (42) é preto → Caso 2: nada a fazer.
 
 ![i50 — insere](../../img/rb/rb-prof-21-i50-insere.svg)
 
@@ -702,19 +704,19 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 22 (vermelho); pai 13 vermelho, avô 42, tio 50 vermelho**
 
-> **Por quê?** N = 22 vermelho, pai 13 vermelho, avô 42 preto, tio 50 vermelho → cai no Caso 3.
+> **Por quê?** 22 entra vermelho. O pai (13) é vermelho e o tio (50) também é vermelho → Caso 3.
 
 ![i22 — insere](../../img/rb/rb-prof-22-i22-insere.svg)
 
 **Caso 3: tio 50 vermelho → P/U pretos, G vermelho; N sobe para 42**
 
-> **Por quê?** N = 22 vermelho, pai 13 vermelho, tio 50 vermelho → Caso 3: pai e tio pretos, avô 42 vermelho; N sobe para 42.
+> **Por quê?** O pai (13) e o tio (50) são vermelhos → Caso 3: os dois ficam pretos, o avô (42) fica vermelho e o 22 sobe para o avô.
 
 ![i22 — Caso 3](../../img/rb/rb-prof-23-i22-caso3.svg)
 
 **Caso 1: raiz 42 preta**
 
-> **Por quê?** O N subiu para 42, que é a raiz e está vermelho → Caso 1: pinta de preto.
+> **Por quê?** O 42 subiu para a raiz e está vermelho → Caso 1: pinta de preto.
 
 ![i22 — Caso 1](../../img/rb/rb-prof-24-i22-caso1.svg)
 
@@ -722,13 +724,13 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 33 (vermelho); pai 22 vermelho, avô 13, tio nil**
 
-> **Por quê?** N = 33 vermelho, pai 22 vermelho, avô 13 preto, tio nil preto; N é filho externo → cai no Caso 5.
+> **Por quê?** 33 entra vermelho. O pai (22) é vermelho e o tio (nil) é preto. O 33 é filho externo → Caso 5.
 
 ![i33 — insere](../../img/rb/rb-prof-25-i33-insere.svg)
 
 **Caso 5e (externo): P 22 preto, G 13 vermelho, rotação à esquerda no avô 13**
 
-> **Por quê?** Depois do Caso 4, N = 33 ficou vermelho e o novo pai (13) também; N é filho externo → Caso 5: pai preto, avô vermelho, rotação no avô. (Na figura, P e G são os nós do caso anterior.)
+> **Por quê?** O pai (22) é vermelho, o tio (nil) é preto e o 33 é filho externo → Caso 5: o pai fica preto, o avô fica vermelho e a rotação no avô deixa o 33 no lugar.
 
 ![i33 — Caso 5e](../../img/rb/rb-prof-26-i33-caso5e.svg)
 
@@ -736,7 +738,7 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 48 (vermelho) — Caso 2: pai 50 preto (nada)**
 
-> **Por quê?** N = 48 vermelho, pai 50 preto → Caso 2: nada a fazer.
+> **Por quê?** 48 entra vermelho, mas o pai (50) é preto → Caso 2: nada a fazer.
 
 ![i48 — insere](../../img/rb/rb-prof-27-i48-insere.svg)
 
@@ -744,27 +746,27 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **insere 49 (vermelho); pai 48 vermelho, avô 50, tio nil**
 
-> **Por quê?** N = 49 vermelho, pai 48 vermelho, avô 50 preto, tio nil preto; N é filho interno → cai no Caso 4.
+> **Por quê?** 49 entra vermelho. O pai (48) é vermelho e o tio (nil) é preto. O 49 é filho interno → Caso 4.
 
 ![i49 — insere](../../img/rb/rb-prof-28-i49-insere.svg)
 
-**Caso 4 (interno): rotação à esquerda no pai 48**
+**Caso 4 (interno): rotação no pai 48; agora N = 48 e P = 49**
 
-> **Por quê?** N = 49 vermelho, pai 48 vermelho, tio nil preto; N é filho interno → Caso 4: rotação no pai; N sobe e o pai desce.
+> **Por quê?** Antes da rotação: N = 49 (vermelho), P = 48 (vermelho) e tio nil (preto); 49 é filho interno → Caso 4: rotaciona no pai 48. Depois da rotação, os papéis viram: N = 48 e P = 49.
 
-![i49 — Caso 4](../../img/rb/rb-prof-29-i49-caso4.svg)
+![i49 — Caso 4](../../img/rb/rb-prof-29-i49-caso4-np.svg)
 
-**Caso 5 (externo): P 48 preto, G 50 vermelho, rotação à direita no avô 50**
+**Caso 5 (externo): P 49 preto, G 50 vermelho, rotação à direita no avô 50**
 
-> **Por quê?** Depois do Caso 4, N = 49 ficou vermelho e o novo pai (50) também; N é filho externo → Caso 5: pai preto, avô vermelho, rotação no avô. (Na figura, P e G são os nós do caso anterior.)
+> **Por quê?** Depois do Caso 4, o 49 subiu e o 48 desceu. Agora o vermelho-vermelho é entre o N=48 (vermelho) e o P=49 (vermelho); o G=50 é preto. O 48 é filho externo → Caso 5: P=49 fica preto, G=50 fica vermelho e a rotação à direita no avô deixa o 49 na raiz.
 
-![i49 — Caso 5](../../img/rb/rb-prof-30-i49-caso5.svg)
+![i49 — Caso 5](../../img/rb/rb-prof-30-i49-caso5-np.svg)
 
 ### Passo 16 — `r13`
 
 **remove 13 (vermelho, folha); o filho que sobe é nil (preto) → Caso A; nada a fazer**
 
-> **Por quê?** O nó removido é uma folha vermelha → Caso A: nada a fazer.
+> **Por quê?** 13 é uma folha vermelha → Caso A: nada a fazer.
 
 ![r13 — remove (Caso A)](../../img/rb/rb-prof-31-r13-remove.svg)
 
@@ -772,13 +774,13 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **22 ↔ 33: 33 sobe, 22 desce vermelho → Caso A; nada a fazer**
 
-> **Por quê?** O nó removido troca de lugar e desce vermelho; é uma folha vermelha → Caso A: nada a fazer.
+> **Por quê?** 22 troca de lugar e desce vermelho; é uma folha vermelha → Caso A: nada a fazer.
 
 ![r22 — troca (Caso A)](../../img/rb/rb-prof-32-r22-remove.svg)
 
 **Caso A: 22 removido; a árvore continua válida**
 
-> **Por quê?** Caso A: o nó removido era vermelho; a árvore continua válida.
+> **Por quê?** Caso A: o 22 saiu; a árvore continua válida.
 
 ![r22 — fim (Caso A)](../../img/rb/rb-prof-33-r22-fim.svg)
 
@@ -786,13 +788,13 @@ O passo a passo completo da **sequência do consolidado**, com **52 figuras** e 
 
 **42 troca com o predecessor 33: 33 sobe, 42 desce preto → Caso C**
 
-> **Por quê?** O nó removido é uma folha preta; sobra N = nil preto → Caso C.
+> **Por quê?** 42 é uma folha preta; sobra um buraco N = nil preto → Caso C.
 
 ![r42 — troca (Caso C)](../../img/rb/rb-prof-34-r42-remove.svg)
 
 **CASO C6:** rotação à esquerda em P; S = 49 assume a cor de P; SR = 50 preto
 
-> **Por quê?** N = nil, P = 33, S = 49 preto, SR = 50 vermelho → C6: rotação à esquerda em P; termina.
+> **Por quê?** Depois do C5, o irmão (S = 49) é preto e o filho direito dele (SR = 50) é vermelho → C6: rotaciona no pai; termina.
 
 ![r42 — C6](../../img/rb/rb-prof-35-r42-caso6.svg)
 
