@@ -26,6 +26,8 @@ Adj[6] = [2]
 Adj[7] = [3]
 ```
 
+![Grafo do BFS/DFS](../../img/grafos/grafo-bfs-dfs.png)
+
 Faça a BFS **a partir de 4**. Mostre:
 1. a fila `Q` passo a passo;
 2. a ordem de visita;
@@ -60,6 +62,8 @@ v5 → v6, v7
 v6 → v7
 ```
 
+![DAG do exemplo](../../img/grafos/grafo-topologico.png)
+
 1. Calcule os indegrees (`count`) e faça a ordenação topológica usando o conjunto `S` de candidatos.
 2. Mostre a ordem final.
 3. Acrescente a aresta `v7 → v1` e mostre em que ponto o algoritmo detecta o ciclo.
@@ -82,6 +86,8 @@ g → d
 h → f
 ```
 
+![Grafo dirigido do exemplo de SCC](../../img/grafos/grafo-scc.png)
+
 1. Faça a 1ª DFS e mostre `d/f` (ou `pre/post`) de cada vértice.
 2. Liste `post` em ordem decrescente.
 3. Construa `G^R`.
@@ -98,8 +104,10 @@ Grade **5 linhas × 7 colunas** (linha 0 no topo, coluna 0 à esquerda). A manch
 (1,2), (1,3), (1,4), (2,2), (2,3), (3,2), (3,3)
 ```
 
+![Grade 7×5 do flood fill](../../img/grafos/flood-fill-grade.png)
+
 1. Faça o flood fill com **BFS** a partir de `(1,3)`, usando vizinhos **cima, baixo, esquerda, direita**. Mostre a fila e a ordem dos pixels pintados.
-2. Faça com **DFS** a partir de `(3,2)`. Mostre a pilha e a ordem.
+2. Faça com **DFS** a partir de `(3,2)`. Mostre as chamadas (pilha) e a ordem.
 3. Explique por que uma segunda mancha da mesma cor, mas separada, não é pintada.
 
 ---
@@ -268,33 +276,38 @@ h: [f]
 
 **BFS a partir de `(1,3)`:**
 
+| passo | `u` | `Adj[u]` | entra | `Q` depois | ordem |
+|---|---|---|---|---|---|
+| 1 | (1,3) | (0,3)#, (2,3)., (1,2)., (1,4). | (2,3), (1,2), (1,4) | `[(2,3),(1,2),(1,4)]` | (1,3) |
+| 2 | (2,3) | (1,3)B, (3,3)., (2,2)., (2,4)# | (3,3), (2,2) | `[(1,2),(1,4),(3,3),(2,2)]` | (1,3),(2,3) |
+| 3 | (1,2) | (0,2)#, (2,2) já na fila, (1,1)#, (1,3)B | — | `[(1,4),(3,3),(2,2)]` | (1,3),(2,3),(1,2) |
+| 4 | (1,4) | (0,4)#, (2,4)#, (1,3)B, (1,5)# | — | `[(3,3),(2,2)]` | (1,3),(2,3),(1,2),(1,4) |
+| 5 | (3,3) | (2,3)B, (4,3)#, (3,2)., (3,4)# | (3,2) | `[(2,2),(3,2)]` | (1,3),(2,3),(1,2),(1,4),(3,3) |
+| 6 | (2,2) | (1,2)B, (3,2) já na fila, (2,1)#, (2,3)B | — | `[(3,2)]` | (1,3),(2,3),(1,2),(1,4),(3,3),(2,2) |
+| 7 | (3,2) | (2,2)B, (4,2)#, (3,1)#, (3,3)B | — | `[]` | (1,3),(2,3),(1,2),(1,4),(3,3),(2,2),(3,2) |
+
+**Ordem BFS:** `(1,3), (2,3), (1,2), (1,4), (3,3), (2,2), (3,2)`.
+
+**DFS a partir de `(3,2)` (recursiva):**
+
 ```
-Q=[(1,3)]
-(1,3): pinta; (0,3)#, (2,3)., (1,2)., (1,4). -> Q=[(2,3),(1,2),(1,4)]
-(2,3): pinta; (1,3)B, (3,3)., (2,2)., (2,4)# -> Q=[(1,2),(1,4),(3,3),(2,2)]
-(1,2): pinta; (0,2)#, (2,2) já na fila, (1,1)#, (1,3)B -> Q=[(1,4),(3,3),(2,2)]
-(1,4): pinta; (0,4)#, (2,4)#, (1,3)B, (1,5)# -> Q=[(3,3),(2,2)]
-(3,3): pinta; (2,3)B, (4,3)#, (3,2)., (3,4)# -> Q=[(2,2),(3,2)]
-(2,2): pinta; (1,2)B, (3,2) já na fila, (2,1)#, (2,3)B -> Q=[(3,2)]
-(3,2): pinta; (2,2)B, (4,2)#, (3,1)#, (3,3)B -> Q=[]
+FloodFill(3,2)      pinta (3,2)
+  ↓ FloodFill(2,2)      pinta (2,2)
+    ↓ FloodFill(1,2)      pinta (1,2)
+      ↓ FloodFill(1,3)      pinta (1,3)
+        ↓ FloodFill(2,3)      pinta (2,3)
+          ↓ FloodFill(3,3)      pinta (3,3)
+          ↑ volta de (3,3)
+        ↑ volta de (2,3)
+        ↓ FloodFill(1,4)      pinta (1,4)
+        ↑ volta de (1,4)
+      ↑ volta de (1,3)
+    ↑ volta de (1,2)
+  ↑ volta de (2,2)
+↑ volta de (3,2)
 ```
 
-**Ordem:** `(1,3), (2,3), (1,2), (1,4), (3,3), (2,2), (3,2)`.
-
-**DFS a partir de `(3,2)`:**
-
-```
-P=[(3,2)]
-(3,2): pinta; (2,2). -> P=[(2,2)]; (3,3). -> P=[(2,2),(3,3)]
-(3,3): pinta; (2,3). -> P=[(2,2),(2,3)]
-(2,3): pinta; (1,3). -> P=[(2,2),(1,3)]
-(1,3): pinta; (1,2). -> P=[(2,2),(1,2)]; (1,4). -> P=[(2,2),(1,2),(1,4)]
-(1,4): pinta; nenhum novo -> P=[(2,2),(1,2)]
-(1,2): pinta; (2,2) já na pilha -> P=[(2,2)]
-(2,2): pinta; nenhum novo -> P=[]
-```
-
-**Ordem:** `(3,2), (3,3), (2,3), (1,3), (1,4), (1,2), (2,2)`.
+**Ordem DFS:** `(3,2), (2,2), (1,2), (1,3), (2,3), (3,3), (1,4)`.
 
 **Segunda mancha:** flood fill só alcança a **componente conexa** do pixel inicial; uma mancha separada, mesmo com a mesma cor, não tem aresta ligando à primeira.
 

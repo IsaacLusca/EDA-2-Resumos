@@ -10,6 +10,8 @@
 
 ## Exercício 1 (o da aula)
 
+**Enunciado:** no grafo abaixo, faça a DFS a partir de `1`. Mostre as chamadas (pilha/lista de acesso), a ordem de visita, a árvore DFS, as arestas não utilizadas e a floresta.
+
 > **Fonte:** slide `EDA2/grafos.pdf`, página 43.
 
 ```
@@ -24,6 +26,8 @@ Adj[5] = [1, 4]
 Adj[6] = [2]
 Adj[7] = [3]
 ```
+
+![Grafo do exemplo de DFS](../../img/grafos/grafo-bfs-dfs.png)
 
 **DFS a partir de 1.**
 
@@ -68,6 +72,8 @@ DFS(G)
 
 ## Exercício 2 (o do quadro)
 
+**Enunciado:** no grafo dirigido do quadro, faça a DFS a partir de `1`. Mostre as chamadas, a ordem, a árvore e as arestas não utilizadas.
+
 Grafo **dirigido**:
 
 ```
@@ -79,6 +85,8 @@ Grafo **dirigido**:
 6 → (nada)
 7 → 3
 ```
+
+![Grafo do quadro: 1→4, 4→5, 4→2, 2→6, 7→3](../../img/grafos/grafo-dfs-quadro.svg)
 
 **DFS a partir de 1.**
 

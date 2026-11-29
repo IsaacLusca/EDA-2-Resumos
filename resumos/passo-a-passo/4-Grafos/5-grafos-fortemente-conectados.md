@@ -12,6 +12,8 @@
 
 ## Exercício (grafo `a–h` do slide)
 
+**Enunciado:** no grafo abaixo, faça a 1ª DFS e mostre `d/f`, a ordem decrescente de `post`, o grafo reverso `G^R`, a 2ª DFS e as SCCs. Se pedirem, desenhe o grafo das SCCs.
+
 ```
 V = {a, b, c, d, e, f, g, h}
 
@@ -36,6 +38,8 @@ f: [g, h, e]
 g: [d]
 h: [f]
 ```
+
+![Grafo dirigido do exemplo de SCC](../../img/grafos/grafo-scc.png)
 
 ## Receita
 
@@ -73,6 +77,8 @@ fecha d(16)
 | f | 10 | 15 |
 | g | 11 | 12 |
 | h | 13 | 14 |
+
+![Tempos de descoberta e término no exemplo de SCC](../../img/grafos/grafo-scc-tempos.png)
 
 - **Árvore:** `a-b, b-e, d-f, f-g, f-h`.
 - **Retorno:** `e-b, c-c, g-d, h-f`.

@@ -10,6 +10,8 @@
 
 ## Exercício (DAG do professor)
 
+**Enunciado:** calcule os indegrees do DAG abaixo e faça a ordenação topológica usando o conjunto `S` de candidatos. Mostre `count`, `S`, a ordem final e confira as arestas.
+
 ```
 V = {v1, v2, v3, v4, v5, v6, v7}
 
@@ -20,6 +22,8 @@ v4 → v5
 v5 → v6, v7
 v6 → v7
 ```
+
+![DAG do exemplo de ordenação topológica](../../img/grafos/grafo-topologico.png)
 
 `count` inicial:
 
@@ -59,6 +63,8 @@ v6 → v7
   - `v4` antes de `v5` ✓
   - `v5` antes de `v6, v7` ✓
   - `v6` antes de `v7` ✓
+
+![Ordem topológica final e o mesmo DAG](../../img/grafos/grafo-topologico-final.png)
 
 > **A ordem não é única.** Se você escolher `v2` antes de `v1`, uma ordem válida é `v2, v1, v3, v4, v5, v6, v7`.
 
