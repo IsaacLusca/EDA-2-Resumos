@@ -252,22 +252,22 @@ h: [f]
 
 **2ª DFS:**
 
-- `d → g → f → h` → `{d,f,g,h}`;
+- `d → g → f → h` → `{d,g,f,h}`;
 - `c` → `{c}`;
 - `a` → `{a}`;
 - `b ↔ e` → `{b,e}`.
 
-**SCCs:** `{d,f,g,h}`, `{c}`, `{a}`, `{b,e}`.
+**SCCs:** `{d,g,f,h}`, `{c}`, `{a}`, `{b,e}`.
 
 **Grafo das SCCs:**
 
 ```
 {a} -> {b,e}
 {c} -> {b,e}
-{d,f,g,h} -> {b,e}, {c}
+{d,g,f,h} -> {b,e}, {c}
 ```
 
-- Fontes: `{a}` e `{d,f,g,h}`.
+- Fontes: `{a}` e `{d,g,f,h}`.
 - Sorvedouro: `{b,e}`.
 
 ---

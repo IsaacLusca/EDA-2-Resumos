@@ -518,22 +518,22 @@ h → f
 **Post em ordem decrescente:** `d (16), f (15), h (14), g (12), c (8), a (6), b (5), e (4)`.
 
 **2ª DFS em `G^R`** nessa ordem:
-- a partir de `d`: `d → g → f → h` (e volta) → SCC `{d, f, g, h}`;
+- a partir de `d`: `d → g → f → h` (e volta) → SCC `{d, g, f, h}`;
 - a partir de `c`: `c` → SCC `{c}`;
 - a partir de `a`: `a` → SCC `{a}`;
 - a partir de `b`: `b ↔ e` → SCC `{b, e}`.
 
-**SCCs:** `{d, f, g, h}`, `{c}`, `{a}`, `{b, e}`.
+**SCCs:** `{d, g, f, h}`, `{c}`, `{a}`, `{b, e}`.
 
 **Grafo das SCCs:**
 
 ```
 {a} → {b,e}
 {c} → {b,e}
-{d,f,g,h} → {b,e}, {c}
+{d,g,f,h} → {b,e}, {c}
 ```
 
-- `{a}` e `{d,f,g,h}` são **fontes** (ninguém entra).
+- `{a}` e `{d,g,f,h}` são **fontes** (ninguém entra).
 - `{b,e}` é **sorvedouro** (ninguém sai).
 
 O traço completo, com as duas DFS passo a passo, está em [`passo-a-passo/4-Grafos/5-grafos-fortemente-conectados.md`](passo-a-passo/4-Grafos/5-grafos-fortemente-conectados.md).

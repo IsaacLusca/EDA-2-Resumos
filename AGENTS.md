@@ -234,7 +234,7 @@ resumos/
   - `4-Grafos/1-bfs.md` — BFS no grafo de 7 nós; exercícios a partir de 1 e 4; tabela da fila com `d[u]`/`entra (d)`, esquema `bfs-esquema.svg` e, no fim, o traço no estilo do DFS com `→` (entra na fila) e `←` (sai da fila).
   - `4-Grafos/2-dfs.md` — DFS no grafo de 7 nós e no exemplo do quadro (dirigido); traço em setas `↓`/`↑`; árvore, não utilizadas, floresta e `d/f` opcional.
   - `4-Grafos/3-flood-fill.md` — grade 7×5 do slide; traços BFS e DFS em fila/pilha; ordem de pintura e grade final.
-  - `4-Grafos/4-ordenacao-topologica.md` — DAG v1–v7 (sem `v4→v7`); tabela de `count`/`S`; ciclo no bloco “Se pedir”.
+  - `4-Grafos/4-ordenacao-topologica.md` — DAG v1–v7 (sem `v4→v7`); tabela de `count`/`S`; ciclo no bloco “Se pedir”; e as versões “fila de zeros” e “DFS + término” no fim.
   - `4-Grafos/5-grafos-fortemente-conectados.md` — Kosaraju no grafo a–h; 1ª DFS com `d/f`, `post`, `G^R`, 2ª DFS e grafo das SCCs.
   - `4-Grafos/6-simulado-grafos.md` — **simulado**: 5 questões de traço (BFS, DFS, topológica, SCC, flood fill) + 1 conceitual, com gabarito; o antigo `Prova 2 - Grafos.md` virou um ponteiro para ele.
   - `4-Grafos/6.1-grafos-enxuto.md` — **versão enxuta**: receita + exercício pequeno + traço + resposta de BFS, DFS, topológica, SCC e flood fill, sem excesso de figuras; a DFS usa o **exemplo do quadro** com setas `↓` (chamada) e `↑` (retorno).
@@ -273,6 +273,7 @@ resumos/
 22. O usuário pediu para **simplificar e unificar** os 5 traços de grafos no padrão do `6.1`: título, **A ideia em uma frase**, **Exercício**, **Receita**, **Traço**, **Resposta** e **Se pedir**, com as figuras principais dos exercícios. BFS/topológica usam tabela; DFS usa setas `↓`/`↑`; flood fill usa fila/pilha; SCC usa fases. O gabarito do simulado também foi padronizado (tabela na BFS/topológica, setas na DFS, fila/pilha no flood fill).
 23. O usuário questionou a remoção das imagens e pediu para restaurá-las; as figuras principais voltaram aos 5 traços e ao simulado. Foram criadas 3 SVGs novas: `grafo-dfs-quadro` (grafo dirigido `1→4, 4→5, 4→2, 2→6, 7→3`), `grafo-bfs-5` (grafo pequeno da BFS do `6.1`) e `grafo-scc-6` (as duas SCCs do exemplo do `6.1`).
 24. O usuário pediu um traço de BFS **no estilo do DFS** para comparar. No fim de `1-bfs.md` foi adicionado o bloco “A BFS no estilo do DFS (fila)”: `→` = entra no fim da fila, `←` = sai do início, indentação = camada (`d`), com a coluna `Q`; a explicação destaca que `← 1` vem antes de `→ 4,5,2` (a BFS desenfileira o pai antes de enfileirar os filhos). Também foi criado o esquema `bfs-esquema.svg` (L0/L1/L2, árvore cheia, não usadas tracejadas, distâncias e floresta) e as tabelas da BFS ganharam `d[u]`/`entra (d)`.
+25. O usuário pediu versões “sem tabela” no fim de `1-bfs` (fila desenhada), `3-flood-fill` (fila desenhada), `4-ordenacao-topologica` (fila de zeros e **DFS + término**) e `5-grafos-fortemente-conectados` (DFS com setas). Também foi corrigida a imagem `grafo-scc.png`, que estava sem a seta `f→e`; o texto já tinha `f→e` e a imagem de tempos também.
 
 ---
 

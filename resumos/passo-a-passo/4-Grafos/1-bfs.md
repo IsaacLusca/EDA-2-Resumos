@@ -150,6 +150,23 @@ BFS(G)
 
 ## Outra forma: fila desenhada (sem tabela)
 
+**Enunciado:** no grafo abaixo, faça a BFS a partir de `1`. Mostre a fila `Q` passo a passo, a ordem, as camadas, a árvore, as arestas não utilizadas, as distâncias e a floresta.
+
+![Grafo do exemplo de BFS/DFS](../../img/grafos/grafo-bfs-dfs.png)
+
+```
+V = {1, 2, 3, 4, 5, 6, 7}
+E = {1-4, 1-5, 1-2, 4-2, 4-5, 2-6, 3-7}
+
+Adj[1] = [4, 5, 2]
+Adj[2] = [1, 4, 6]
+Adj[3] = [7]
+Adj[4] = [1, 5, 2]
+Adj[5] = [1, 4]
+Adj[6] = [2]
+Adj[7] = [3]
+```
+
 A mesma BFS, só escrevendo a fila a cada passo:
 
 ```

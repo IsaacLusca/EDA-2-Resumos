@@ -107,6 +107,23 @@ FloodFill(3,2)      pinta (3,2)
 
 ## Outra forma: fila desenhada (sem tabela)
 
+**Enunciado:** faça o flood fill na grade abaixo com **BFS** a partir de `(1,3)`, usando vizinhos cima, baixo, esquerda, direita. Mostre a fila e a ordem de pintura.
+
+![Grade 7×5 do slide, com a mancha verde original](../../img/grafos/flood-fill-grade-verde.png)
+
+```
+7 colunas (0..6), 5 linhas (0..4)
+
+linha 0:  # # # # # # #
+linha 1:  # # . . . # #
+linha 2:  # # . . # # #
+linha 3:  # # . . # # #
+linha 4:  # # # # # # #
+```
+
+- **Pixels da mancha:** `(1,2), (1,3), (1,4), (2,2), (2,3), (3,2), (3,3)`.
+- **Vizinhos:** cima, baixo, esquerda, direita.
+
 A mesma **BFS** do traço acima, só escrevendo a fila a cada passo:
 
 ```
